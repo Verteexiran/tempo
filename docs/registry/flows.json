@@ -1,0 +1,562 @@
+[
+  {
+    "id": "UF-01",
+    "title": "اجرای اپ و انتخاب مسیر ورود",
+    "start": "A-00",
+    "screens": [
+      "A-00",
+      "A-01",
+      "A-03",
+      "A-04",
+      "H-00"
+    ],
+    "steps": [
+      "اجرای برنامه و بررسی نسخه/وضعیت نشست",
+      "انتخاب تجربه جدید یا ورود بازگشتی",
+      "ورود شماره موبایل و اعتبارسنجی قالب",
+      "ارسال OTP و بررسی انقضا/تعداد تلاش",
+      "ساخت یا بازیابی نشست و ورود به مقصد مجاز"
+    ],
+    "branches": [
+      "کاربر جدید → onboarding",
+      "کاربر بازگشتی → داشبورد پس از OTP",
+      "شبکه/OTP ناموفق → خطای قابل بازیابی و حفظ ورودی"
+    ],
+    "done": "کاربر با نشست معتبر در مقصد درست قرار گیرد؛ نقش و وضعیت حساب از سرور تعیین شود.",
+    "dependencies": [
+      "Identity/Auth API",
+      "OTP provider",
+      "Rate limit و abuse protection",
+      "Secure session storage"
+    ],
+    "events": [
+      "auth.flow_started",
+      "auth.otp_requested",
+      "auth.otp_verified",
+      "auth.session_created"
+    ],
+    "risks": [
+      "عدم افشای وجود حساب",
+      "OTP منقضی یا replay نشود",
+      "هیچ داده سلامت پیش از consent پردازش نشود"
+    ]
+  },
+  {
+    "id": "UF-02",
+    "title": "ثبت‌نام و راه‌اندازی اولیه",
+    "start": "A-01",
+    "screens": [
+      "A-01",
+      "A-02",
+      "A-03",
+      "A-04",
+      "A-05",
+      "A-06",
+      "A-07",
+      "A-08",
+      "A-09",
+      "A-10",
+      "A-11"
+    ],
+    "steps": [
+      "معرفی ارزش محصول و انتخاب زبان",
+      "احراز شماره موبایل",
+      "نمایش نسخه‌بندی‌شده رضایت‌ها و ثبت انتخاب مستقل",
+      "جمع‌آوری حداقل اطلاعات پایه و خط پایه اختیاری",
+      "درخواست مجوزهای OS با توضیح قبل از درخواست",
+      "پیشنهاد اتصال منبع داده یا ادامه بدون دستگاه",
+      "بررسی کفایت و تازگی داده",
+      "تکمیل onboarding و نمایش داشبورد مناسب داده موجود"
+    ],
+    "branches": [
+      "رد مجوز اختیاری → ادامه با قابلیت محدود",
+      "عدم اتصال دستگاه → dashboard با empty state",
+      "داده ناکافی/قدیمی → عدم محاسبه score و insight قطعی"
+    ],
+    "done": "کاربر onboarding را کامل کند و فهرست مجوزها/نسخه رضایت‌ها قابل ممیزی باشد.",
+    "dependencies": [
+      "Consent ledger",
+      "Profile service",
+      "OS permissions",
+      "Device integration catalog"
+    ],
+    "events": [
+      "onboarding.started",
+      "consent.recorded",
+      "permission.granted_or_denied",
+      "onboarding.completed"
+    ],
+    "risks": [
+      "عدم اجبار به مجوز غیرضروری",
+      "عدم نمایش صفر برای داده ناموجود",
+      "امکان تکمیل یا اصلاح پروفایل در آینده"
+    ]
+  },
+  {
+    "id": "UF-03",
+    "title": "ورود کاربر بازگشتی",
+    "start": "A-03",
+    "screens": [
+      "A-03",
+      "A-04",
+      "H-00"
+    ],
+    "steps": [
+      "ورود شماره تماس",
+      "درخواست و تأیید OTP",
+      "بازیابی نشست و مجوزهای جاری",
+      "ورود به داشبورد یا مسیر تکمیل اطلاعات ناقص"
+    ],
+    "branches": [
+      "OTP غلط/منقضی → خطا و retry محدود",
+      "حساب مسدود/نیازمند بازیابی → مسیر پشتیبانی امن",
+      "حساب جدید → مسیر ثبت‌نام، نه ورود بازگشتی"
+    ],
+    "done": "نشست جدید صادر شود و مجوزهای قدیمی بدون بررسی مجدد به کاربر/دستگاه جدید تعمیم داده نشوند.",
+    "dependencies": [
+      "Auth API",
+      "OTP provider",
+      "Session/device registry",
+      "Account recovery"
+    ],
+    "events": [
+      "auth.login_started",
+      "auth.login_succeeded",
+      "auth.login_failed",
+      "session.revoked"
+    ],
+    "risks": [
+      "عدم account enumeration",
+      "محافظت در برابر brute force و SIM-swap از طریق سیاست مکمل",
+      "پاک‌سازی cache بین حساب‌ها"
+    ]
+  },
+  {
+    "id": "UF-04",
+    "title": "مرور گزارش روزانه و اقدام",
+    "start": "H-00",
+    "screens": [
+      "H-00",
+      "H-01",
+      "H-02",
+      "H-03",
+      "H-06",
+      "H-07",
+      "S-00",
+      "AI-00"
+    ],
+    "steps": [
+      "نمایش وضعیت داده و freshness در بالای داشبورد",
+      "نمایش شاخص‌های قابل محاسبه فقط با داده معتبر",
+      "بازکردن جزئیات و شواهد بینش",
+      "انتخاب اقدام یا ثبت سریع",
+      "بازگشت به گزارش و مشاهده وضعیت اقدام"
+    ],
+    "branches": [
+      "بدون داده → empty state و راه اتصال/ثبت دستی",
+      "داده stale → برچسب زمان و محدودکردن تحلیل",
+      "پیشنهاد نامناسب → ثبت feedback و dismiss",
+      "هشدار مهم → اعلان با deep link و متن ایمن"
+    ],
+    "done": "هر insight قابل ردیابی به داده/منبع/زمان/نسخه الگوریتم باشد؛ کاربر بتواند اقدام را انجام‌شده/تعویق/نامناسب علامت بزند.",
+    "dependencies": [
+      "Metrics service",
+      "Scoring/insight engine",
+      "Notification service",
+      "Analytics with privacy controls"
+    ],
+    "events": [
+      "dashboard.viewed",
+      "insight.opened",
+      "recommendation.completed",
+      "recommendation.dismissed"
+    ],
+    "risks": [
+      "عدم امتیازدهی از داده ناکافی",
+      "عدم رابطه علّی بی‌پشتوانه",
+      "تفکیک توصیه عمومی از تصمیم پزشکی"
+    ]
+  },
+  {
+    "id": "UF-05",
+    "title": "بررسی شاخص و ثبت دستی",
+    "start": "S-00",
+    "screens": [
+      "S-00",
+      "S-01",
+      "S-02",
+      "S-03",
+      "S-04",
+      "S-05",
+      "S-06",
+      "S-07",
+      "S-08",
+      "S-09",
+      "S-10",
+      "S-11",
+      "S-12",
+      "S-13",
+      "S-14",
+      "S-15",
+      "S-16"
+    ],
+    "steps": [
+      "ورود به شاخص سلامت",
+      "مشاهده مقدار، واحد، منبع، timestamp و کیفیت",
+      "ثبت دستی یا مشاهده سوابق",
+      "مشاهده خط زمانی و پرونده",
+      "اصلاح/حذف رکورد طبق سیاست audit"
+    ],
+    "branches": [
+      "ورودی نامعتبر → خطای کنار فیلد و عدم ذخیره",
+      "منبع دستگاه و دستی → نوع منبع جدا",
+      "اندازه‌گیری تکراری → dedup و نگهداری provenance",
+      "SORA/Recovery نامصوب → غیرفعال یا بدون مقدار"
+    ],
+    "done": "همه رکوردها قابل ردیابی و اصلاح‌پذیر باشند؛ مقدار و واحد در تبدیل بین نمایش‌ها حفظ شود.",
+    "dependencies": [
+      "Health data model",
+      "Unit normalization",
+      "Device/source adapters",
+      "Data quality and dedup engine"
+    ],
+    "events": [
+      "measurement.created",
+      "measurement.updated",
+      "measurement.rejected",
+      "health_record.viewed"
+    ],
+    "risks": [
+      "عدم تبدیل خودکار داده خام به تشخیص",
+      "عدم حذف داده مبدأ در dedup",
+      "مدیریت timezone و ساعت تابستانی"
+    ]
+  },
+  {
+    "id": "UF-06",
+    "title": "گفت‌وگو با دستیار محلی و پیگیری",
+    "start": "AI-00",
+    "screens": [
+      "AI-00",
+      "AI-01",
+      "AI-02",
+      "AI-03",
+      "AI-04",
+      "AI-05",
+      "AI-06"
+    ],
+    "steps": [
+      "بررسی دسترس‌پذیری مدل محلی",
+      "اخذ مجوز دسته‌ای و محدود به هدف",
+      "دریافت سؤال و بازیابی فقط داده‌های مجاز",
+      "تولید پاسخ همراه شواهد، زمان و محدودیت",
+      "ذخیره/حذف مکالمه و کنترل حافظه",
+      "ایجاد پیگیری با زمان و کانال مشخص"
+    ],
+    "branches": [
+      "بدون مجوز → پاسخ عمومی یا درخواست مجوز؛ بدون retrieval شخصی",
+      "مدل خاموش → حفظ prompt و پیام محدودیت",
+      "داده ناکافی/stale → عدم نتیجه‌گیری قطعی",
+      "سؤال پرخطر → پاسخ ایمن و ارجاع به کمک مناسب"
+    ],
+    "done": "هیچ داده خارج از scope به مدل/حافظه نرسد؛ پاسخ شخصی version و evidence قابل ممیزی داشته باشد.",
+    "dependencies": [
+      "On-device/local inference runtime",
+      "Permission-aware retrieval",
+      "Model/prompt registry",
+      "Safety evaluation and monitoring",
+      "Reminder scheduler"
+    ],
+    "events": [
+      "ai.prompt_submitted",
+      "ai.retrieval_scoped",
+      "ai.response_created",
+      "ai.safety_fallback",
+      "ai.memory_changed"
+    ],
+    "risks": [
+      "ممانعت از تشخیص و تغییر دارو",
+      "حذف context پس از revoke",
+      "رمزنگاری ذخیره محلی و جلوگیری از log شدن PHI"
+    ]
+  },
+  {
+    "id": "UF-07",
+    "title": "افزودن دستگاه و همگام‌سازی",
+    "start": "DVC-00",
+    "screens": [
+      "DVC-00",
+      "DVC-01",
+      "DVC-02",
+      "DVC-03",
+      "DVC-04",
+      "DVC-05",
+      "DVC-06"
+    ],
+    "steps": [
+      "انتخاب نوع/برند/مدل منبع",
+      "بررسی compatibility matrix",
+      "جفت‌سازی و اخذ مجوزهای حداقلی",
+      "تأیید device identity و نمونه داده",
+      "اجرای sync و ثبت checkpoint",
+      "نمایش نتیجه و بازیابی خطا"
+    ],
+    "branches": [
+      "دستگاه ناسازگار → عدم نمایش اتصال موفق",
+      "رد مجوز → ادامه با قابلیت محدود",
+      "قطع شبکه → queue و retry کنترل‌شده",
+      "تکرار sync → idempotency و dedup"
+    ],
+    "done": "منبع، device ID، آخرین sync، scope مجوز و خطاها قابل مشاهده باشند.",
+    "dependencies": [
+      "OS Health APIs / vendor SDKs",
+      "Device compatibility matrix",
+      "Sync worker/queue",
+      "Idempotency keys and checkpoint store"
+    ],
+    "events": [
+      "device.pairing_started",
+      "device.connected",
+      "sync.started",
+      "sync.completed",
+      "sync.failed"
+    ],
+    "risks": [
+      "عدم اعلام Connected قبل از handshake معتبر",
+      "محدودیت battery/background execution",
+      "مدیریت conflict بین چند منبع"
+    ]
+  },
+  {
+    "id": "UF-08",
+    "title": "دعوت خانواده و اشتراک‌گذاری محدود",
+    "start": "F-00",
+    "screens": [
+      "F-00",
+      "F-01",
+      "F-02",
+      "F-03",
+      "F-04",
+      "F-05",
+      "F-06",
+      "F-07"
+    ],
+    "steps": [
+      "ساخت گروه/تعریف مالک و نقش",
+      "ارسال دعوت با توکن یک‌بارمصرف و انقضا",
+      "پذیرش/رد دعوت توسط هویت دعوت‌شده",
+      "اخذ consent جدا برای هر دسته داده",
+      "اعمال مدت و سطح دسترسی",
+      "نمایش دسترسی و امکان لغو فوری"
+    ],
+    "branches": [
+      "دعوت منقضی/رد → هیچ دسترسی ایجاد نشود",
+      "پذیرش بدون consent → عضویت بدون داده مشترک",
+      "لغو دسترسی → token و cache دسترسی بی‌اثر شود"
+    ],
+    "done": "عضو فقط داده‌هایی را در محدوده و مدت تأییدشده ببیند؛ تمام تغییرات ثبت ممیزی شوند.",
+    "dependencies": [
+      "Identity and invite service",
+      "RBAC/ABAC authorization",
+      "Consent ledger",
+      "Audit log and cache invalidation"
+    ],
+    "events": [
+      "family.group_created",
+      "family.invite_sent",
+      "family.invite_accepted",
+      "share.granted",
+      "share.revoked"
+    ],
+    "risks": [
+      "اصل حداقل دسترسی",
+      "جلوگیری از دعوت به شماره اشتباه",
+      "عدم دسترسی به داده بعد از revoke"
+    ]
+  },
+  {
+    "id": "UF-09",
+    "title": "اعلان، بررسی وضعیت و مسیر کمک",
+    "start": "H-04",
+    "screens": [
+      "H-00",
+      "H-04",
+      "H-05",
+      "H-06",
+      "SOS-00",
+      "SOS-01"
+    ],
+    "steps": [
+      "تولید اعلان با شناسه یکتا و سطح اهمیت",
+      "نمایش اعلان و خواندن جزئیات همان شناسه",
+      "بازکردن مقصد پس از کنترل مجوز و وضعیت فعلی",
+      "در سناریوی کمک، نمایش مخاطب/کانال/وضعیت ارسال",
+      "ثبت نتیجه delivery یا شکست و راه جایگزین"
+    ],
+    "branches": [
+      "اعلان قدیمی → نمایش زمان و عدم فرض فعال بودن وضعیت",
+      "مقصد غیرمجاز → رد deep link",
+      "SOS بدون شبکه/مجوز → عدم ادعای ارسال و راهکار دستی"
+    ],
+    "done": "seen، acknowledged، resolved و delivered وضعیت‌های مجزا باشند؛ ارسال اضطراری فقط پس از اعتبارسنجی end-to-end فعال شود.",
+    "dependencies": [
+      "Notification service",
+      "Deep-link authorization",
+      "Delivery receipts",
+      "Emergency contact and local dispatch policy"
+    ],
+    "events": [
+      "notification.created",
+      "notification.opened",
+      "notification.acknowledged",
+      "sos.requested",
+      "sos.delivery_status"
+    ],
+    "risks": [
+      "اعلان جایگزین پاسخ اورژانسی نیست",
+      "عدم false positive/negative در هشدار سلامت",
+      "تأیید شماره‌ها و قوانین محل عرضه"
+    ]
+  },
+  {
+    "id": "UF-10",
+    "title": "پرونده، بارگذاری و اشتراک گزارش",
+    "start": "S-16",
+    "screens": [
+      "S-16",
+      "S-17",
+      "S-18",
+      "S-19"
+    ],
+    "steps": [
+      "انتخاب فایل و کنترل نوع/اندازه",
+      "آپلود امن و اسکن بدافزار در سمت سرور",
+      "OCR/استخراج به‌صورت draft با confidence و provenance",
+      "تطبیق مقادیر با فایل توسط کاربر",
+      "ثبت نسخه تأییدشده در پرونده",
+      "اشتراک‌گذاری با گیرنده، scope و انقضا"
+    ],
+    "branches": [
+      "فایل خراب/بزرگ/ناامن → رد و پیام روشن",
+      "OCR ناقص → draft و عدم ورود خودکار",
+      "اشتراک‌گذاری لغو شده/منقضی → دسترسی 403"
+    ],
+    "done": "فایل اصلی، متن استخراجی و نسخه تأییدشده قابل تفکیک و پیگیری باشند.",
+    "dependencies": [
+      "Secure object storage",
+      "Malware scanning",
+      "OCR/extraction service",
+      "Document versioning",
+      "Time-limited share tokens"
+    ],
+    "events": [
+      "document.selected",
+      "document.uploaded",
+      "document.extraction_completed",
+      "document.approved",
+      "document.share_revoked"
+    ],
+    "risks": [
+      "اطلاعات سند حساس است؛ access logging و retention policy لازم است",
+      "لینک غیرقابل حدس و revoke پذیر",
+      "عدم ادعای OCR کامل"
+    ]
+  },
+  {
+    "id": "UF-11",
+    "title": "حریم خصوصی، مجوز و امنیت",
+    "start": "P-04",
+    "screens": [
+      "P-04",
+      "P-05",
+      "P-06",
+      "P-09",
+      "P-10",
+      "F-07",
+      "AI-03"
+    ],
+    "steps": [
+      "مشاهده نقشه داده و هدف پردازش",
+      "بررسی و لغو مجوزهای سیستم/اپ/AI",
+      "بررسی نشست‌ها و بستن نشست انتخابی",
+      "ساخت خروجی از دسته و بازه منتخب",
+      "لغو اشتراک‌ها و ثبت درخواست حذف",
+      "دریافت رسید/وضعیت اجرای درخواست"
+    ],
+    "branches": [
+      "لغو مجوز → توقف retrieval و share در تمام سرویس‌ها",
+      "خروجی ناقص → وضعیت و امکان retry",
+      "حذف قانونی/زمان‌بر → نمایش مرحله و retention exceptions"
+    ],
+    "done": "چرخه داده از collection تا deletion و revoke قابل ممیزی باشد.",
+    "dependencies": [
+      "Consent ledger",
+      "Access control",
+      "Session registry",
+      "Export/deletion orchestrator",
+      "Audit/security event pipeline"
+    ],
+    "events": [
+      "privacy.consent_revoked",
+      "session.revoked",
+      "data.export_requested",
+      "account.deletion_requested",
+      "account.deletion_completed"
+    ],
+    "risks": [
+      "تطبیق قوانین متناسب با بازار هدف",
+      "مدیریت backups و زیرپردازشگرها",
+      "عدم نمایش موفقیت پیش از تأیید backend"
+    ]
+  },
+  {
+    "id": "UF-12",
+    "title": "چرخه عمر حساب، راهنما و پشتیبانی",
+    "start": "P-00",
+    "screens": [
+      "P-00",
+      "P-01",
+      "P-02",
+      "P-03",
+      "P-07",
+      "P-08",
+      "P-11",
+      "P-12",
+      "P-13",
+      "P-14",
+      "P-15",
+      "A-03"
+    ],
+    "steps": [
+      "مدیریت پروفایل و تنظیمات",
+      "ارسال تیکت با رضایت برای اطلاعات تشخیصی",
+      "نمایش نسخه، اسناد و اشتراک",
+      "تأیید خروج و پاک‌سازی session cache",
+      "مدیریت نشست‌های دیگر و درخواست حذف حساب"
+    ],
+    "branches": [
+      "قطع session فعلی → بازگشت به ورود",
+      "مشکل حساب → بازیابی امن",
+      "درخواست حذف → وضعیت pending/completed و رسید"
+    ],
+    "done": "کاربر بتواند اطلاعات، اعلان، زبان، ظاهر، پشتیبانی، خروج و حذف را بدون ابهام مدیریت کند.",
+    "dependencies": [
+      "Profile/preferences service",
+      "Support ticket system",
+      "Subscription entitlement",
+      "Session/account lifecycle APIs"
+    ],
+    "events": [
+      "profile.updated",
+      "preference.updated",
+      "support.ticket_created",
+      "auth.logout",
+      "account.deletion_requested"
+    ],
+    "risks": [
+      "حفظ دسترسی به اطلاعات ضروری پیش از حذف",
+      "تفکیک logout از deletion",
+      "عدم افشای داده حساس در تیکت‌ها"
+    ]
+  }
+]

@@ -1,0 +1,1899 @@
+{
+  "product": "TEMPO",
+  "document": "Functional Flow Reference & Developer Handoff",
+  "version": "3.0",
+  "language": "fa-IR",
+  "createdAt": "2026-12-04",
+  "scope": {
+    "mainScreens": 78,
+    "additionalSOScreens": 2,
+    "totalScreens": 80,
+    "coreFlows": 12,
+    "qaCases": 48
+  },
+  "designBoundary": "This HTML specifies product behavior and flow; it is not the final visual UX/UI specification.",
+  "prototypeLimitations": [
+    "All state is in-memory and reset on reload.",
+    "No real authentication, OTP, health data source, device, model, upload, notification delivery, family sharing, support backend, export backend or SOS dispatch is connected.",
+    "Clinical formulas, diagnosis, treatment recommendations and operational SOS remain gated."
+  ],
+  "screens": [
+    {
+      "id": "A-00",
+      "name": "Splash / راه‌اندازی",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-00"
+    },
+    {
+      "id": "A-01",
+      "name": "Welcome / خوش‌آمدگویی",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-01"
+    },
+    {
+      "id": "A-02",
+      "name": "Language / انتخاب زبان",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-02"
+    },
+    {
+      "id": "A-03",
+      "name": "ورود یا ساخت حساب",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-03"
+    },
+    {
+      "id": "A-04",
+      "name": "تأیید شماره موبایل",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-04"
+    },
+    {
+      "id": "A-05",
+      "name": "رضایت‌ها و مجوزهای داده",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-05"
+    },
+    {
+      "id": "A-06",
+      "name": "اطلاعات پایه پروفایل",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-06"
+    },
+    {
+      "id": "A-07",
+      "name": "خط پایه سلامت",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-07"
+    },
+    {
+      "id": "A-08",
+      "name": "مقدمه مجوزها",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-08"
+    },
+    {
+      "id": "A-09",
+      "name": "مقدمه اتصال دستگاه",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-09"
+    },
+    {
+      "id": "A-10",
+      "name": "بررسی اولیه داده",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-10"
+    },
+    {
+      "id": "A-11",
+      "name": "تکمیل راه‌اندازی",
+      "module": "۱. راه‌اندازی و ورود",
+      "group": "A",
+      "prototypeRouteId": "A-11"
+    },
+    {
+      "id": "H-00",
+      "name": "داشبورد خانه",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-00"
+    },
+    {
+      "id": "H-01",
+      "name": "گزارش روزانه",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-01"
+    },
+    {
+      "id": "H-02",
+      "name": "جزئیات بینش",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-02"
+    },
+    {
+      "id": "H-03",
+      "name": "جزئیات پیشنهاد",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-03"
+    },
+    {
+      "id": "H-04",
+      "name": "مرکز اعلان‌ها",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-04"
+    },
+    {
+      "id": "H-05",
+      "name": "جزئیات اعلان",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-05"
+    },
+    {
+      "id": "H-06",
+      "name": "تازگی داده‌ها",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-06"
+    },
+    {
+      "id": "H-07",
+      "name": "ثبت سریع",
+      "module": "۲. خانه، گزارش و اعلان",
+      "group": "H",
+      "prototypeRouteId": "H-07"
+    },
+    {
+      "id": "S-00",
+      "name": "نمای کلی سلامت",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-00"
+    },
+    {
+      "id": "S-01",
+      "name": "جزئیات Health Score",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-01"
+    },
+    {
+      "id": "S-02",
+      "name": "جزئیات Readiness",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-02"
+    },
+    {
+      "id": "S-03",
+      "name": "SORA · غیرفعال تا تصویب",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-03"
+    },
+    {
+      "id": "S-04",
+      "name": "ضربان قلب",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-04"
+    },
+    {
+      "id": "S-05",
+      "name": "خواب",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-05"
+    },
+    {
+      "id": "S-06",
+      "name": "فعالیت",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-06"
+    },
+    {
+      "id": "S-07",
+      "name": "بازیابی",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-07"
+    },
+    {
+      "id": "S-08",
+      "name": "فشار خون",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-08"
+    },
+    {
+      "id": "S-09",
+      "name": "قند خون",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-09"
+    },
+    {
+      "id": "S-10",
+      "name": "اکسیژن خون",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-10"
+    },
+    {
+      "id": "S-11",
+      "name": "فهرست علائم",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-11"
+    },
+    {
+      "id": "S-12",
+      "name": "ثبت علامت",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-12"
+    },
+    {
+      "id": "S-13",
+      "name": "فهرست داروها",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-13"
+    },
+    {
+      "id": "S-14",
+      "name": "ثبت دارو و یادآور",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-14"
+    },
+    {
+      "id": "S-15",
+      "name": "خط زمانی سلامت",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-15"
+    },
+    {
+      "id": "S-16",
+      "name": "پرونده سلامت",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-16"
+    },
+    {
+      "id": "S-17",
+      "name": "بارگذاری گزارش",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-17"
+    },
+    {
+      "id": "S-18",
+      "name": "پیش‌نمایش گزارش",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-18"
+    },
+    {
+      "id": "S-19",
+      "name": "اشتراک‌گذاری گزارش",
+      "module": "۳. سلامت و پرونده",
+      "group": "S",
+      "prototypeRouteId": "S-19"
+    },
+    {
+      "id": "AI-00",
+      "name": "خانه دستیار",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-00"
+    },
+    {
+      "id": "AI-01",
+      "name": "گفت‌وگو",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-01"
+    },
+    {
+      "id": "AI-02",
+      "name": "توضیح پاسخ و شواهد",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-02"
+    },
+    {
+      "id": "AI-03",
+      "name": "مجوز داده برای AI",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-03"
+    },
+    {
+      "id": "AI-04",
+      "name": "تاریخچه مکالمه",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-04"
+    },
+    {
+      "id": "AI-05",
+      "name": "کنترل حافظه",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-05"
+    },
+    {
+      "id": "AI-06",
+      "name": "پیگیری و یادآوری",
+      "module": "۴. دستیار هوشمند",
+      "group": "AI",
+      "prototypeRouteId": "AI-06"
+    },
+    {
+      "id": "F-00",
+      "name": "نمای خانواده",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-00"
+    },
+    {
+      "id": "F-01",
+      "name": "ساخت گروه خانواده",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-01"
+    },
+    {
+      "id": "F-02",
+      "name": "دعوت عضو",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-02"
+    },
+    {
+      "id": "F-03",
+      "name": "پذیرش یا رد دعوت",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-03"
+    },
+    {
+      "id": "F-04",
+      "name": "جزئیات عضو",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-04"
+    },
+    {
+      "id": "F-05",
+      "name": "مجوزهای اشتراک‌گذاری",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-05"
+    },
+    {
+      "id": "F-06",
+      "name": "هشدارهای خانواده",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-06"
+    },
+    {
+      "id": "F-07",
+      "name": "مدیریت و لغو دسترسی",
+      "module": "۵. خانواده و مراقبت",
+      "group": "F",
+      "prototypeRouteId": "F-07"
+    },
+    {
+      "id": "DVC-00",
+      "name": "مرکز دستگاه‌ها",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-00"
+    },
+    {
+      "id": "DVC-01",
+      "name": "افزودن دستگاه",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-01"
+    },
+    {
+      "id": "DVC-02",
+      "name": "جفت‌سازی دستگاه",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-02"
+    },
+    {
+      "id": "DVC-03",
+      "name": "مجوز پلتفرم سلامت",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-03"
+    },
+    {
+      "id": "DVC-04",
+      "name": "جزئیات دستگاه",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-04"
+    },
+    {
+      "id": "DVC-05",
+      "name": "تاریخچه همگام‌سازی",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-05"
+    },
+    {
+      "id": "DVC-06",
+      "name": "عیب‌یابی اتصال",
+      "module": "۶. دستگاه‌ها و همگام‌سازی",
+      "group": "DVC",
+      "prototypeRouteId": "DVC-06"
+    },
+    {
+      "id": "P-00",
+      "name": "پروفایل",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-00"
+    },
+    {
+      "id": "P-01",
+      "name": "اطلاعات فردی",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-01"
+    },
+    {
+      "id": "P-02",
+      "name": "پروفایل سلامت",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-02"
+    },
+    {
+      "id": "P-03",
+      "name": "تنظیمات اعلان",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-03"
+    },
+    {
+      "id": "P-04",
+      "name": "مرکز حریم خصوصی",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-04"
+    },
+    {
+      "id": "P-05",
+      "name": "مدیریت مجوزها",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-05"
+    },
+    {
+      "id": "P-06",
+      "name": "مرکز امنیت",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-06"
+    },
+    {
+      "id": "P-07",
+      "name": "زبان و منطقه",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-07"
+    },
+    {
+      "id": "P-08",
+      "name": "ظاهر و دسترس‌پذیری",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-08"
+    },
+    {
+      "id": "P-09",
+      "name": "خروجی داده",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-09"
+    },
+    {
+      "id": "P-10",
+      "name": "حذف حساب",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-10"
+    },
+    {
+      "id": "P-11",
+      "name": "مرکز راهنما",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-11"
+    },
+    {
+      "id": "P-12",
+      "name": "پشتیبانی",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-12"
+    },
+    {
+      "id": "P-13",
+      "name": "درباره و اسناد حقوقی",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-13"
+    },
+    {
+      "id": "P-14",
+      "name": "اشتراک",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-14"
+    },
+    {
+      "id": "P-15",
+      "name": "تأیید خروج",
+      "module": "۷. پروفایل، امنیت و تنظیمات",
+      "group": "P",
+      "prototypeRouteId": "P-15"
+    },
+    {
+      "id": "SOS-00",
+      "name": "درخواست کمک · پیش‌نمایش",
+      "module": "۸. مسیرهای تکمیلی حساس",
+      "group": "X",
+      "prototypeRouteId": "SOS-00"
+    },
+    {
+      "id": "SOS-01",
+      "name": "وضعیت درخواست آزمایشی",
+      "module": "۸. مسیرهای تکمیلی حساس",
+      "group": "X",
+      "prototypeRouteId": "SOS-01"
+    }
+  ],
+  "flows": [
+    {
+      "id": "UF-01",
+      "title": "اجرای اپ و انتخاب مسیر ورود",
+      "start": "A-00",
+      "screens": [
+        "A-00",
+        "A-01",
+        "A-03",
+        "A-04",
+        "H-00"
+      ],
+      "steps": [
+        "اجرای برنامه و بررسی نسخه/وضعیت نشست",
+        "انتخاب تجربه جدید یا ورود بازگشتی",
+        "ورود شماره موبایل و اعتبارسنجی قالب",
+        "ارسال OTP و بررسی انقضا/تعداد تلاش",
+        "ساخت یا بازیابی نشست و ورود به مقصد مجاز"
+      ],
+      "branches": [
+        "کاربر جدید → onboarding",
+        "کاربر بازگشتی → داشبورد پس از OTP",
+        "شبکه/OTP ناموفق → خطای قابل بازیابی و حفظ ورودی"
+      ],
+      "done": "کاربر با نشست معتبر در مقصد درست قرار گیرد؛ نقش و وضعیت حساب از سرور تعیین شود.",
+      "dependencies": [
+        "Identity/Auth API",
+        "OTP provider",
+        "Rate limit و abuse protection",
+        "Secure session storage"
+      ],
+      "events": [
+        "auth.flow_started",
+        "auth.otp_requested",
+        "auth.otp_verified",
+        "auth.session_created"
+      ],
+      "risks": [
+        "عدم افشای وجود حساب",
+        "OTP منقضی یا replay نشود",
+        "هیچ داده سلامت پیش از consent پردازش نشود"
+      ]
+    },
+    {
+      "id": "UF-02",
+      "title": "ثبت‌نام و راه‌اندازی اولیه",
+      "start": "A-01",
+      "screens": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "A-04",
+        "A-05",
+        "A-06",
+        "A-07",
+        "A-08",
+        "A-09",
+        "A-10",
+        "A-11"
+      ],
+      "steps": [
+        "معرفی ارزش محصول و انتخاب زبان",
+        "احراز شماره موبایل",
+        "نمایش نسخه‌بندی‌شده رضایت‌ها و ثبت انتخاب مستقل",
+        "جمع‌آوری حداقل اطلاعات پایه و خط پایه اختیاری",
+        "درخواست مجوزهای OS با توضیح قبل از درخواست",
+        "پیشنهاد اتصال منبع داده یا ادامه بدون دستگاه",
+        "بررسی کفایت و تازگی داده",
+        "تکمیل onboarding و نمایش داشبورد مناسب داده موجود"
+      ],
+      "branches": [
+        "رد مجوز اختیاری → ادامه با قابلیت محدود",
+        "عدم اتصال دستگاه → dashboard با empty state",
+        "داده ناکافی/قدیمی → عدم محاسبه score و insight قطعی"
+      ],
+      "done": "کاربر onboarding را کامل کند و فهرست مجوزها/نسخه رضایت‌ها قابل ممیزی باشد.",
+      "dependencies": [
+        "Consent ledger",
+        "Profile service",
+        "OS permissions",
+        "Device integration catalog"
+      ],
+      "events": [
+        "onboarding.started",
+        "consent.recorded",
+        "permission.granted_or_denied",
+        "onboarding.completed"
+      ],
+      "risks": [
+        "عدم اجبار به مجوز غیرضروری",
+        "عدم نمایش صفر برای داده ناموجود",
+        "امکان تکمیل یا اصلاح پروفایل در آینده"
+      ]
+    },
+    {
+      "id": "UF-03",
+      "title": "ورود کاربر بازگشتی",
+      "start": "A-03",
+      "screens": [
+        "A-03",
+        "A-04",
+        "H-00"
+      ],
+      "steps": [
+        "ورود شماره تماس",
+        "درخواست و تأیید OTP",
+        "بازیابی نشست و مجوزهای جاری",
+        "ورود به داشبورد یا مسیر تکمیل اطلاعات ناقص"
+      ],
+      "branches": [
+        "OTP غلط/منقضی → خطا و retry محدود",
+        "حساب مسدود/نیازمند بازیابی → مسیر پشتیبانی امن",
+        "حساب جدید → مسیر ثبت‌نام، نه ورود بازگشتی"
+      ],
+      "done": "نشست جدید صادر شود و مجوزهای قدیمی بدون بررسی مجدد به کاربر/دستگاه جدید تعمیم داده نشوند.",
+      "dependencies": [
+        "Auth API",
+        "OTP provider",
+        "Session/device registry",
+        "Account recovery"
+      ],
+      "events": [
+        "auth.login_started",
+        "auth.login_succeeded",
+        "auth.login_failed",
+        "session.revoked"
+      ],
+      "risks": [
+        "عدم account enumeration",
+        "محافظت در برابر brute force و SIM-swap از طریق سیاست مکمل",
+        "پاک‌سازی cache بین حساب‌ها"
+      ]
+    },
+    {
+      "id": "UF-04",
+      "title": "مرور گزارش روزانه و اقدام",
+      "start": "H-00",
+      "screens": [
+        "H-00",
+        "H-01",
+        "H-02",
+        "H-03",
+        "H-06",
+        "H-07",
+        "S-00",
+        "AI-00"
+      ],
+      "steps": [
+        "نمایش وضعیت داده و freshness در بالای داشبورد",
+        "نمایش شاخص‌های قابل محاسبه فقط با داده معتبر",
+        "بازکردن جزئیات و شواهد بینش",
+        "انتخاب اقدام یا ثبت سریع",
+        "بازگشت به گزارش و مشاهده وضعیت اقدام"
+      ],
+      "branches": [
+        "بدون داده → empty state و راه اتصال/ثبت دستی",
+        "داده stale → برچسب زمان و محدودکردن تحلیل",
+        "پیشنهاد نامناسب → ثبت feedback و dismiss",
+        "هشدار مهم → اعلان با deep link و متن ایمن"
+      ],
+      "done": "هر insight قابل ردیابی به داده/منبع/زمان/نسخه الگوریتم باشد؛ کاربر بتواند اقدام را انجام‌شده/تعویق/نامناسب علامت بزند.",
+      "dependencies": [
+        "Metrics service",
+        "Scoring/insight engine",
+        "Notification service",
+        "Analytics with privacy controls"
+      ],
+      "events": [
+        "dashboard.viewed",
+        "insight.opened",
+        "recommendation.completed",
+        "recommendation.dismissed"
+      ],
+      "risks": [
+        "عدم امتیازدهی از داده ناکافی",
+        "عدم رابطه علّی بی‌پشتوانه",
+        "تفکیک توصیه عمومی از تصمیم پزشکی"
+      ]
+    },
+    {
+      "id": "UF-05",
+      "title": "بررسی شاخص و ثبت دستی",
+      "start": "S-00",
+      "screens": [
+        "S-00",
+        "S-01",
+        "S-02",
+        "S-03",
+        "S-04",
+        "S-05",
+        "S-06",
+        "S-07",
+        "S-08",
+        "S-09",
+        "S-10",
+        "S-11",
+        "S-12",
+        "S-13",
+        "S-14",
+        "S-15",
+        "S-16"
+      ],
+      "steps": [
+        "ورود به شاخص سلامت",
+        "مشاهده مقدار، واحد، منبع، timestamp و کیفیت",
+        "ثبت دستی یا مشاهده سوابق",
+        "مشاهده خط زمانی و پرونده",
+        "اصلاح/حذف رکورد طبق سیاست audit"
+      ],
+      "branches": [
+        "ورودی نامعتبر → خطای کنار فیلد و عدم ذخیره",
+        "منبع دستگاه و دستی → نوع منبع جدا",
+        "اندازه‌گیری تکراری → dedup و نگهداری provenance",
+        "SORA/Recovery نامصوب → غیرفعال یا بدون مقدار"
+      ],
+      "done": "همه رکوردها قابل ردیابی و اصلاح‌پذیر باشند؛ مقدار و واحد در تبدیل بین نمایش‌ها حفظ شود.",
+      "dependencies": [
+        "Health data model",
+        "Unit normalization",
+        "Device/source adapters",
+        "Data quality and dedup engine"
+      ],
+      "events": [
+        "measurement.created",
+        "measurement.updated",
+        "measurement.rejected",
+        "health_record.viewed"
+      ],
+      "risks": [
+        "عدم تبدیل خودکار داده خام به تشخیص",
+        "عدم حذف داده مبدأ در dedup",
+        "مدیریت timezone و ساعت تابستانی"
+      ]
+    },
+    {
+      "id": "UF-06",
+      "title": "گفت‌وگو با دستیار محلی و پیگیری",
+      "start": "AI-00",
+      "screens": [
+        "AI-00",
+        "AI-01",
+        "AI-02",
+        "AI-03",
+        "AI-04",
+        "AI-05",
+        "AI-06"
+      ],
+      "steps": [
+        "بررسی دسترس‌پذیری مدل محلی",
+        "اخذ مجوز دسته‌ای و محدود به هدف",
+        "دریافت سؤال و بازیابی فقط داده‌های مجاز",
+        "تولید پاسخ همراه شواهد، زمان و محدودیت",
+        "ذخیره/حذف مکالمه و کنترل حافظه",
+        "ایجاد پیگیری با زمان و کانال مشخص"
+      ],
+      "branches": [
+        "بدون مجوز → پاسخ عمومی یا درخواست مجوز؛ بدون retrieval شخصی",
+        "مدل خاموش → حفظ prompt و پیام محدودیت",
+        "داده ناکافی/stale → عدم نتیجه‌گیری قطعی",
+        "سؤال پرخطر → پاسخ ایمن و ارجاع به کمک مناسب"
+      ],
+      "done": "هیچ داده خارج از scope به مدل/حافظه نرسد؛ پاسخ شخصی version و evidence قابل ممیزی داشته باشد.",
+      "dependencies": [
+        "On-device/local inference runtime",
+        "Permission-aware retrieval",
+        "Model/prompt registry",
+        "Safety evaluation and monitoring",
+        "Reminder scheduler"
+      ],
+      "events": [
+        "ai.prompt_submitted",
+        "ai.retrieval_scoped",
+        "ai.response_created",
+        "ai.safety_fallback",
+        "ai.memory_changed"
+      ],
+      "risks": [
+        "ممانعت از تشخیص و تغییر دارو",
+        "حذف context پس از revoke",
+        "رمزنگاری ذخیره محلی و جلوگیری از log شدن PHI"
+      ]
+    },
+    {
+      "id": "UF-07",
+      "title": "افزودن دستگاه و همگام‌سازی",
+      "start": "DVC-00",
+      "screens": [
+        "DVC-00",
+        "DVC-01",
+        "DVC-02",
+        "DVC-03",
+        "DVC-04",
+        "DVC-05",
+        "DVC-06"
+      ],
+      "steps": [
+        "انتخاب نوع/برند/مدل منبع",
+        "بررسی compatibility matrix",
+        "جفت‌سازی و اخذ مجوزهای حداقلی",
+        "تأیید device identity و نمونه داده",
+        "اجرای sync و ثبت checkpoint",
+        "نمایش نتیجه و بازیابی خطا"
+      ],
+      "branches": [
+        "دستگاه ناسازگار → عدم نمایش اتصال موفق",
+        "رد مجوز → ادامه با قابلیت محدود",
+        "قطع شبکه → queue و retry کنترل‌شده",
+        "تکرار sync → idempotency و dedup"
+      ],
+      "done": "منبع، device ID، آخرین sync، scope مجوز و خطاها قابل مشاهده باشند.",
+      "dependencies": [
+        "OS Health APIs / vendor SDKs",
+        "Device compatibility matrix",
+        "Sync worker/queue",
+        "Idempotency keys and checkpoint store"
+      ],
+      "events": [
+        "device.pairing_started",
+        "device.connected",
+        "sync.started",
+        "sync.completed",
+        "sync.failed"
+      ],
+      "risks": [
+        "عدم اعلام Connected قبل از handshake معتبر",
+        "محدودیت battery/background execution",
+        "مدیریت conflict بین چند منبع"
+      ]
+    },
+    {
+      "id": "UF-08",
+      "title": "دعوت خانواده و اشتراک‌گذاری محدود",
+      "start": "F-00",
+      "screens": [
+        "F-00",
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "steps": [
+        "ساخت گروه/تعریف مالک و نقش",
+        "ارسال دعوت با توکن یک‌بارمصرف و انقضا",
+        "پذیرش/رد دعوت توسط هویت دعوت‌شده",
+        "اخذ consent جدا برای هر دسته داده",
+        "اعمال مدت و سطح دسترسی",
+        "نمایش دسترسی و امکان لغو فوری"
+      ],
+      "branches": [
+        "دعوت منقضی/رد → هیچ دسترسی ایجاد نشود",
+        "پذیرش بدون consent → عضویت بدون داده مشترک",
+        "لغو دسترسی → token و cache دسترسی بی‌اثر شود"
+      ],
+      "done": "عضو فقط داده‌هایی را در محدوده و مدت تأییدشده ببیند؛ تمام تغییرات ثبت ممیزی شوند.",
+      "dependencies": [
+        "Identity and invite service",
+        "RBAC/ABAC authorization",
+        "Consent ledger",
+        "Audit log and cache invalidation"
+      ],
+      "events": [
+        "family.group_created",
+        "family.invite_sent",
+        "family.invite_accepted",
+        "share.granted",
+        "share.revoked"
+      ],
+      "risks": [
+        "اصل حداقل دسترسی",
+        "جلوگیری از دعوت به شماره اشتباه",
+        "عدم دسترسی به داده بعد از revoke"
+      ]
+    },
+    {
+      "id": "UF-09",
+      "title": "اعلان، بررسی وضعیت و مسیر کمک",
+      "start": "H-04",
+      "screens": [
+        "H-00",
+        "H-04",
+        "H-05",
+        "H-06",
+        "SOS-00",
+        "SOS-01"
+      ],
+      "steps": [
+        "تولید اعلان با شناسه یکتا و سطح اهمیت",
+        "نمایش اعلان و خواندن جزئیات همان شناسه",
+        "بازکردن مقصد پس از کنترل مجوز و وضعیت فعلی",
+        "در سناریوی کمک، نمایش مخاطب/کانال/وضعیت ارسال",
+        "ثبت نتیجه delivery یا شکست و راه جایگزین"
+      ],
+      "branches": [
+        "اعلان قدیمی → نمایش زمان و عدم فرض فعال بودن وضعیت",
+        "مقصد غیرمجاز → رد deep link",
+        "SOS بدون شبکه/مجوز → عدم ادعای ارسال و راهکار دستی"
+      ],
+      "done": "seen، acknowledged، resolved و delivered وضعیت‌های مجزا باشند؛ ارسال اضطراری فقط پس از اعتبارسنجی end-to-end فعال شود.",
+      "dependencies": [
+        "Notification service",
+        "Deep-link authorization",
+        "Delivery receipts",
+        "Emergency contact and local dispatch policy"
+      ],
+      "events": [
+        "notification.created",
+        "notification.opened",
+        "notification.acknowledged",
+        "sos.requested",
+        "sos.delivery_status"
+      ],
+      "risks": [
+        "اعلان جایگزین پاسخ اورژانسی نیست",
+        "عدم false positive/negative در هشدار سلامت",
+        "تأیید شماره‌ها و قوانین محل عرضه"
+      ]
+    },
+    {
+      "id": "UF-10",
+      "title": "پرونده، بارگذاری و اشتراک گزارش",
+      "start": "S-16",
+      "screens": [
+        "S-16",
+        "S-17",
+        "S-18",
+        "S-19"
+      ],
+      "steps": [
+        "انتخاب فایل و کنترل نوع/اندازه",
+        "آپلود امن و اسکن بدافزار در سمت سرور",
+        "OCR/استخراج به‌صورت draft با confidence و provenance",
+        "تطبیق مقادیر با فایل توسط کاربر",
+        "ثبت نسخه تأییدشده در پرونده",
+        "اشتراک‌گذاری با گیرنده، scope و انقضا"
+      ],
+      "branches": [
+        "فایل خراب/بزرگ/ناامن → رد و پیام روشن",
+        "OCR ناقص → draft و عدم ورود خودکار",
+        "اشتراک‌گذاری لغو شده/منقضی → دسترسی 403"
+      ],
+      "done": "فایل اصلی، متن استخراجی و نسخه تأییدشده قابل تفکیک و پیگیری باشند.",
+      "dependencies": [
+        "Secure object storage",
+        "Malware scanning",
+        "OCR/extraction service",
+        "Document versioning",
+        "Time-limited share tokens"
+      ],
+      "events": [
+        "document.selected",
+        "document.uploaded",
+        "document.extraction_completed",
+        "document.approved",
+        "document.share_revoked"
+      ],
+      "risks": [
+        "اطلاعات سند حساس است؛ access logging و retention policy لازم است",
+        "لینک غیرقابل حدس و revoke پذیر",
+        "عدم ادعای OCR کامل"
+      ]
+    },
+    {
+      "id": "UF-11",
+      "title": "حریم خصوصی، مجوز و امنیت",
+      "start": "P-04",
+      "screens": [
+        "P-04",
+        "P-05",
+        "P-06",
+        "P-09",
+        "P-10",
+        "F-07",
+        "AI-03"
+      ],
+      "steps": [
+        "مشاهده نقشه داده و هدف پردازش",
+        "بررسی و لغو مجوزهای سیستم/اپ/AI",
+        "بررسی نشست‌ها و بستن نشست انتخابی",
+        "ساخت خروجی از دسته و بازه منتخب",
+        "لغو اشتراک‌ها و ثبت درخواست حذف",
+        "دریافت رسید/وضعیت اجرای درخواست"
+      ],
+      "branches": [
+        "لغو مجوز → توقف retrieval و share در تمام سرویس‌ها",
+        "خروجی ناقص → وضعیت و امکان retry",
+        "حذف قانونی/زمان‌بر → نمایش مرحله و retention exceptions"
+      ],
+      "done": "چرخه داده از collection تا deletion و revoke قابل ممیزی باشد.",
+      "dependencies": [
+        "Consent ledger",
+        "Access control",
+        "Session registry",
+        "Export/deletion orchestrator",
+        "Audit/security event pipeline"
+      ],
+      "events": [
+        "privacy.consent_revoked",
+        "session.revoked",
+        "data.export_requested",
+        "account.deletion_requested",
+        "account.deletion_completed"
+      ],
+      "risks": [
+        "تطبیق قوانین متناسب با بازار هدف",
+        "مدیریت backups و زیرپردازشگرها",
+        "عدم نمایش موفقیت پیش از تأیید backend"
+      ]
+    },
+    {
+      "id": "UF-12",
+      "title": "چرخه عمر حساب، راهنما و پشتیبانی",
+      "start": "P-00",
+      "screens": [
+        "P-00",
+        "P-01",
+        "P-02",
+        "P-03",
+        "P-07",
+        "P-08",
+        "P-11",
+        "P-12",
+        "P-13",
+        "P-14",
+        "P-15",
+        "A-03"
+      ],
+      "steps": [
+        "مدیریت پروفایل و تنظیمات",
+        "ارسال تیکت با رضایت برای اطلاعات تشخیصی",
+        "نمایش نسخه، اسناد و اشتراک",
+        "تأیید خروج و پاک‌سازی session cache",
+        "مدیریت نشست‌های دیگر و درخواست حذف حساب"
+      ],
+      "branches": [
+        "قطع session فعلی → بازگشت به ورود",
+        "مشکل حساب → بازیابی امن",
+        "درخواست حذف → وضعیت pending/completed و رسید"
+      ],
+      "done": "کاربر بتواند اطلاعات، اعلان، زبان، ظاهر، پشتیبانی، خروج و حذف را بدون ابهام مدیریت کند.",
+      "dependencies": [
+        "Profile/preferences service",
+        "Support ticket system",
+        "Subscription entitlement",
+        "Session/account lifecycle APIs"
+      ],
+      "events": [
+        "profile.updated",
+        "preference.updated",
+        "support.ticket_created",
+        "auth.logout",
+        "account.deletion_requested"
+      ],
+      "risks": [
+        "حفظ دسترسی به اطلاعات ضروری پیش از حذف",
+        "تفکیک logout از deletion",
+        "عدم افشای داده حساس در تیکت‌ها"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "back",
+      "behavior": "بازگشت در history محلی پروتوتایپ",
+      "productionContract": "Navigation stack؛ در محصول route guard سمت کلاینت/سرور لازم است."
+    },
+    {
+      "id": "clear-qa",
+      "behavior": "پاک‌کردن علامت‌های دستی QA",
+      "productionContract": "فقط وضعیت چک‌لیست تست؛ روی محصول یا داده کاربر اثری ندارد."
+    },
+    {
+      "id": "open-state",
+      "behavior": "نمایش راهنمای حالت‌های تست",
+      "productionContract": "فقط ابزار QA پروتوتایپ."
+    },
+    {
+      "id": "reset",
+      "behavior": "بازنشانی کل پروتوتایپ",
+      "productionContract": "فقط session مرورگر فعلی؛ داده واقعی وجود ندارد."
+    },
+    {
+      "id": "export-handoff",
+      "behavior": "دانلود manifest مشخصات توسعه",
+      "productionContract": "خروجی JSON نسخه‌دار از نقشه صفحات، جریان‌ها، اکشن‌ها و نیازمندی‌ها."
+    },
+    {
+      "id": "lang-fa",
+      "behavior": "انتخاب ترجیح زبان فارسی",
+      "productionContract": "Preference؛ ترجمه کامل دو‌زبانه خارج از این نمونه است."
+    },
+    {
+      "id": "lang-en",
+      "behavior": "انتخاب ترجیح زبان انگلیسی",
+      "productionContract": "Preference؛ برای محصول واقعی تمام stringها باید ترجمه و RTL/LTR آزمون شوند."
+    },
+    {
+      "id": "start-signup",
+      "behavior": "شروع مسیر ثبت‌نام",
+      "productionContract": "authIntent=signup؛ از صفحه شروع به Welcome می‌رود."
+    },
+    {
+      "id": "begin-onboarding",
+      "behavior": "ادامه ثبت‌نام از صفحه خوش‌آمد",
+      "productionContract": "از Welcome به انتخاب زبان می‌رود و authIntent=signup حفظ می‌شود."
+    },
+    {
+      "id": "start-login",
+      "behavior": "شروع مسیر ورود بازگشتی",
+      "productionContract": "authIntent=login؛ پس از OTP به داشبورد می‌رود."
+    },
+    {
+      "id": "send-otp",
+      "behavior": "درخواست کد یک‌بارمصرف",
+      "productionContract": "Auth API + OTP provider + rate limit + cooldown + anti-abuse."
+    },
+    {
+      "id": "verify-otp",
+      "behavior": "اعتبارسنجی کد و ایجاد/بازیابی نشست",
+      "productionContract": "Auth API؛ OTP ثابت فقط fixture تست است و هرگز production secret نیست."
+    },
+    {
+      "id": "resend-otp",
+      "behavior": "درخواست ارسال مجدد کد",
+      "productionContract": "Backend cooldown، محدودیت دفعات و پاسخ یکسان برای جلوگیری از account enumeration."
+    },
+    {
+      "id": "save-consents",
+      "behavior": "ثبت رضایت‌های تفکیک‌شده",
+      "productionContract": "Consent ledger با user, purpose, scope, version, timestamp, source و revocation."
+    },
+    {
+      "id": "save-profile",
+      "behavior": "ثبت اطلاعات پایه پروفایل",
+      "productionContract": "Profile API؛ اعتبارسنجی، حداقل‌گرایی و امکان اصلاح."
+    },
+    {
+      "id": "save-baseline",
+      "behavior": "ثبت خط پایه سلامت اختیاری",
+      "productionContract": "Health profile؛ ثبت provenance و رضایت ویژه داده حساس."
+    },
+    {
+      "id": "grant-primer",
+      "behavior": "ثبت انتخاب مجوزهای اولیه در نمونه",
+      "productionContract": "در محصول واقعی native OS permission prompt جدا از consent درون‌برنامه است."
+    },
+    {
+      "id": "check-initial-data",
+      "behavior": "بررسی کفایت داده برای dashboard",
+      "productionContract": "Data quality service؛ missing با صفر و stale با fresh اشتباه نشود."
+    },
+    {
+      "id": "save-quick",
+      "behavior": "ثبت دستی سریع",
+      "productionContract": "Health record؛ tagged as user-entered با timestamp و timezone."
+    },
+    {
+      "id": "sync-now",
+      "behavior": "اجرای همگام‌سازی دستگاه",
+      "productionContract": "Sync worker/API؛ idempotency، checkpoint، dedup، conflict handling و retry."
+    },
+    {
+      "id": "recommend-done",
+      "behavior": "ثبت انجام‌شدن پیشنهاد",
+      "productionContract": "Recommendation state + audit event؛ بدون ادعای نتیجه پزشکی."
+    },
+    {
+      "id": "recommend-later",
+      "behavior": "تعویق پیشنهاد و ایجاد پیگیری",
+      "productionContract": "Reminder scheduler؛ تاریخ/زمان و مجوز اعلان."
+    },
+    {
+      "id": "recommend-dismiss",
+      "behavior": "رد یا نامناسب دانستن پیشنهاد",
+      "productionContract": "Feedback event؛ دلیل اختیاری و بدون جریمه برای کاربر."
+    },
+    {
+      "id": "open-notification",
+      "behavior": "بازکردن اعلان انتخاب‌شده با ID مشخص",
+      "productionContract": "Notification API؛ deep-link authorization و lookup با notificationId."
+    },
+    {
+      "id": "ack-notification",
+      "behavior": "ثبت مشاهده/acknowledgement اعلان انتخاب‌شده",
+      "productionContract": "Notification ID-specific update؛ acknowledged به معنی resolved نیست."
+    },
+    {
+      "id": "save-symptom",
+      "behavior": "ثبت علامت خوداظهاری",
+      "productionContract": "Health record با type, severity, onset, note, source و timestamp."
+    },
+    {
+      "id": "save-medication",
+      "behavior": "ثبت اطلاعات داروی واردشده توسط کاربر",
+      "productionContract": "Medication list/reminder؛ هیچ محاسبه یا پیشنهاد دوز تولید نشود."
+    },
+    {
+      "id": "save-bp",
+      "behavior": "ثبت فشار خون",
+      "productionContract": "Measurement API با systolic, diastolic, unit, source, timestamp و validation."
+    },
+    {
+      "id": "save-glucose",
+      "behavior": "ثبت قند خون",
+      "productionContract": "Measurement API با value, unit, context, source و timestamp."
+    },
+    {
+      "id": "open-report-preview",
+      "behavior": "رفتن به پیش‌نمایش فایل انتخاب‌شده",
+      "productionContract": "Document draft؛ پیش از انتخاب فایل باید مسدود بماند."
+    },
+    {
+      "id": "confirm-report",
+      "behavior": "تأیید فایل/پیش‌نمایش برای پرونده",
+      "productionContract": "Document approval؛ تأیید صریح، نسخه فایل، user و timestamp."
+    },
+    {
+      "id": "create-share",
+      "behavior": "ایجاد اشتراک گزارش با scope/گیرنده/انقضا",
+      "productionContract": "Share service؛ شناسه گیرنده، scope، expiry، consent، token revoke و audit."
+    },
+    {
+      "id": "revoke-share",
+      "behavior": "لغو اشتراک گزارش",
+      "productionContract": "ابطال token سمت سرور و purge/invalidate cache؛ اثر فوری."
+    },
+    {
+      "id": "send-chat",
+      "behavior": "ارسال سؤال به دستیار",
+      "productionContract": "Local inference orchestrator؛ permission-aware retrieval، model version، safety layer و evidence."
+    },
+    {
+      "id": "stop-chat",
+      "behavior": "توقف/پاک‌کردن ورودی گفت‌وگو",
+      "productionContract": "در محصول واقعی cancel generation و جلوگیری از ثبت پیام نیمه‌کاره."
+    },
+    {
+      "id": "save-ai-permissions",
+      "behavior": "ثبت scope داده‌های قابل استفاده AI",
+      "productionContract": "مجوز دسته‌ای؛ revoke باید در retrieval، cache و memory اعمال شود."
+    },
+    {
+      "id": "save-memory",
+      "behavior": "ثبت ترجیح حافظه دستیار",
+      "productionContract": "Memory store قابل مشاهده، قابل خاموش‌کردن و حذف‌پذیر؛ purpose/retention مشخص."
+    },
+    {
+      "id": "save-followup",
+      "behavior": "ایجاد پیگیری و یادآوری",
+      "productionContract": "Reminder service؛ title/date/time/channel/consent و notification permission."
+    },
+    {
+      "id": "scan-device",
+      "behavior": "شروع جست‌وجوی دستگاه",
+      "productionContract": "Native Bluetooth/Health API؛ timeout، permission و compatibility check."
+    },
+    {
+      "id": "stop-scan",
+      "behavior": "توقف جست‌وجوی دستگاه",
+      "productionContract": "لغو task و آزادسازی منابع native."
+    },
+    {
+      "id": "apply-device-permissions",
+      "behavior": "اعمال مجوز و تکمیل pairing",
+      "productionContract": "Native OS permission + handshake و نمونه داده معتبر؛ نه صرفاً انتخاب UI."
+    },
+    {
+      "id": "remove-device",
+      "behavior": "حذف اتصال دستگاه",
+      "productionContract": "Device registry revoke؛ داده تاریخی و provenance حفظ شود مگر درخواست حذف جداگانه."
+    },
+    {
+      "id": "retry-device",
+      "behavior": "تلاش دوباره برای اتصال",
+      "productionContract": "Retry با backoff و نمایش علت شکست."
+    },
+    {
+      "id": "create-family",
+      "behavior": "ساخت گروه خانواده",
+      "productionContract": "Family/group service؛ مالک، role، دعوت و audit trail."
+    },
+    {
+      "id": "create-invite",
+      "behavior": "ارسال دعوت به عضو",
+      "productionContract": "Invite service؛ recipient verification، one-time token و expiry."
+    },
+    {
+      "id": "accept-invite",
+      "behavior": "پذیرش دعوت",
+      "productionContract": "Identity verification؛ membership بدون اعطای خودکار داده."
+    },
+    {
+      "id": "decline-invite",
+      "behavior": "رد دعوت",
+      "productionContract": "ابطال token و ثبت وضعیت دعوت."
+    },
+    {
+      "id": "save-family-sharing",
+      "behavior": "اعطای scope و مدت اشتراک خانواده",
+      "productionContract": "Authorization policy؛ role + scope + expiry + consent version."
+    },
+    {
+      "id": "save-family-alerts",
+      "behavior": "تنظیم اعلان‌های مجاز خانواده",
+      "productionContract": "Notification preferences و مجوز گیرنده؛ حداقل داده حساس در متن اعلان."
+    },
+    {
+      "id": "revoke-family",
+      "behavior": "لغو دسترسی عضو خانواده",
+      "productionContract": "Revocation فوری در API، token، cache و audit."
+    },
+    {
+      "id": "leave-family",
+      "behavior": "خروج عضو از گروه خانواده",
+      "productionContract": "Membership workflow؛ برای owner انتقال مالکیت لازم است."
+    },
+    {
+      "id": "save-personal",
+      "behavior": "ذخیره اطلاعات فردی",
+      "productionContract": "Profile API و audit trail."
+    },
+    {
+      "id": "save-health-profile",
+      "behavior": "ذخیره پروفایل سلامت",
+      "productionContract": "Health profile با دسترسی محدود و تاریخچه تغییر."
+    },
+    {
+      "id": "save-privacy",
+      "behavior": "بازکردن تنظیمات جزئی مجوزها",
+      "productionContract": "در نسخه واقعی وضعیت consent و permission باید از منبع معتبر خوانده شود."
+    },
+    {
+      "id": "save-permissions",
+      "behavior": "ثبت مجوزهای OS و درون‌برنامه",
+      "productionContract": "دو نوع مجوز مستقل؛ پس از بازگشت از OS دوباره state واقعی خوانده شود."
+    },
+    {
+      "id": "save-notifications",
+      "behavior": "ذخیره ترجیحات اعلان",
+      "productionContract": "Notification preferences؛ جدا از permission سیستم‌عامل و lock-screen privacy."
+    },
+    {
+      "id": "save-locale",
+      "behavior": "ذخیره زبان/منطقه/تقویم",
+      "productionContract": "Locale preference؛ timezone و language مستقل و timestamp خام ثابت بماند."
+    },
+    {
+      "id": "save-appearance",
+      "behavior": "ذخیره ظاهر و دسترس‌پذیری",
+      "productionContract": "Theme, text size, reduce motion و تنظیمات دسترس‌پذیری."
+    },
+    {
+      "id": "create-export",
+      "behavior": "ساخت خروجی انتخابی",
+      "productionContract": "Export job؛ category filter، date range، format واقعی، secure download و expiry."
+    },
+    {
+      "id": "request-delete",
+      "behavior": "ثبت درخواست حذف حساب",
+      "productionContract": "Deletion workflow؛ re-auth, revoke, retention exceptions, status, receipt و SLA مصوب."
+    },
+    {
+      "id": "revoke-sessions",
+      "behavior": "ابطال نشست‌های دیگر",
+      "productionContract": "Session API؛ همه نشست‌های غیر از جاری revoke و event ثبت شود."
+    },
+    {
+      "id": "create-ticket",
+      "behavior": "ثبت درخواست پشتیبانی",
+      "productionContract": "Support API؛ حداقل‌سازی اطلاعات، دسته‌بندی، رضایت diagnostic و پیگیری ticket ID."
+    },
+    {
+      "id": "confirm-logout",
+      "behavior": "پایان نشست فعلی",
+      "productionContract": "Auth API logout، revoke refresh token و پاک‌سازی cache حساس."
+    },
+    {
+      "id": "start-sos",
+      "behavior": "شروع سناریوی کمک اضطراری",
+      "productionContract": "در محصول فقط پس از clinical/legal/operational review، contact verification و delivery receipt."
+    },
+    {
+      "id": "cancel-sos",
+      "behavior": "لغو سناریوی SOS",
+      "productionContract": "در محصول باید idempotent باشد و لغو/عدم امکان لغو صریحاً گزارش شود."
+    }
+  ],
+  "startupReadiness": [
+    {
+      "title": "۱. محصول، کاربران و دامنه نسخه اول",
+      "priority": "P0 · قبل از MVP",
+      "items": [
+        "تعیین ICP و سناریوی اصلی: کاربر فردی، مراقب/خانواده یا سازمان/کلینیک؛ نسخه اول نباید همه بازارها را هم‌زمان هدف بگیرد.",
+        "تعریف Intended Use: TEMPO در نسخه اول دقیقاً چه کاری انجام می‌دهد و چه کاری انجام نمی‌دهد؛ پایش/آگاهی‌بخشی را از تشخیص/درمان جدا کنید.",
+        "تعریف Persona و نقش‌ها: کاربر اصلی، مراقب با رضایت، پشتیبان، مدیر عملیاتی و reviewer بالینی؛ سطح دسترسی هر نقش مستند شود.",
+        "تصویب MVP scope و non-goals؛ SORA، تشخیص، پیش‌بینی بیماری و SOS تا عبور از gateهای جداگانه خارج از MVP بمانند.",
+        "ساخت Design System و UX/UI نهایی مستقل از این HTML؛ نگاشت Screen ID و action ID حفظ شود."
+      ]
+    },
+    {
+      "title": "۲. ایمنی بالینی و حاکمیت محتوا",
+      "priority": "P0 · قبل از هر ادعای سلامت",
+      "items": [
+        "تعیین clinical owner/advisory reviewer و فرایند تأیید محتوا، هشدارها، شاخص‌ها و متن‌های AI.",
+        "تعریف red-flag policy و مسیر ارجاع ایمن برای علائم پرخطر؛ مدل زبانی به‌تنهایی تصمیم‌گیر تریاژ نباشد.",
+        "مستندسازی فرمول Health Score/Readiness/SORA، population، exclusions، missing-data policy و versioning؛ تا اعتبارسنجی عدد نمایش ندهید.",
+        "تعریف سطح شواهد، عدم قطعیت، داده ناکافی/قدیمی و محدودیت ابزار اندازه‌گیری؛ از causal wording بدون شواهد خودداری شود.",
+        "ثبت خطرهای محصول، severity، likelihood، mitigation، owner و residual risk؛ آزمون human factors و misuse."
+      ]
+    },
+    {
+      "title": "۳. مدل داده و کیفیت سلامت",
+      "priority": "P0 · پیش‌نیاز معماری",
+      "items": [
+        "ایجاد Data Dictionary برای هر metric: شناسه، تعریف، unit، datatype، valid range، source، method، frequency و retention.",
+        "هر رکورد: user ID، source/device ID، observed_at، received_at، timezone/offset، unit، quality, provenance و schema version داشته باشد.",
+        "تفکیک missing، stale، invalid، estimated، user-entered و device-measured؛ هیچ missing به صفر تبدیل نشود.",
+        "تعریف unit normalization، deduplication، source precedence، conflict resolution و اصلاح رکورد با audit trail.",
+        "تعریف حداقل داده و freshness threshold مستقل برای هر الگوریتم/بینش؛ یک آستانه عمومی برای همه شاخص‌ها فرض نشود."
+      ]
+    },
+    {
+      "title": "۴. معماری فنی، API و قابلیت اطمینان",
+      "priority": "P0 · پیش از توسعه کامل",
+      "items": [
+        "نوشتن API Contract برای auth, profile, consent, metrics, devices, sync, notifications, AI, family sharing, documents, export, support و deletion.",
+        "تعریف مدل state machine برای عملیات async: pending, processing, succeeded, failed, retryable, cancelled؛ UI قبل از پاسخ سرور success نشان ندهد.",
+        "استفاده از idempotency keys برای sync، upload، share، invitation و عملیات قابل retry؛ conflict policy چندمنبعی مشخص شود.",
+        "تعریف offline-first behavior: queue، sync checkpoint، retry/backoff، conflict handling و مشخص‌کردن داده محلی/سروری.",
+        "نسخه‌بندی schema، API، الگوریتم و مدل AI؛ migration و backward compatibility مشخص شود.",
+        "تعیین SLO برای uptime، sync latency، crash-free sessions، backup/restore و incident response؛ مقدارها با تیم فنی تصویب شوند."
+      ]
+    },
+    {
+      "title": "۵. حریم خصوصی، امنیت و حفاظت داده",
+      "priority": "P0 · مانع انتشار در صورت عدم تکمیل",
+      "items": [
+        "Threat modeling و data-flow map از جمع‌آوری تا پردازش، AI، خانواده، export، backup و deletion.",
+        "رمزنگاری در انتقال و سکون؛ مدیریت کلید در Keychain/Keystore یا معادل امن؛ secrets هرگز در client bundle قرار نگیرند.",
+        "RBAC/ABAC و authorization سمت سرور در هر درخواست؛ پنهان‌کردن دکمه به‌تنهایی کنترل دسترسی نیست.",
+        "Consent ledger با نسخه متن، هدف، دسته، timestamp، منبع، revoke event و انتشار لغو در تمام سرویس‌ها/caches.",
+        "Audit log برای دسترسی حساس و تغییر مجوز؛ لاگ‌های فنی نباید متن پیام، نام دارو یا PHI غیرضروری ذخیره کنند.",
+        "تعریف retention، حذف از دیتابیس/فایل/مدل/کش/backup، درخواست دسترسی و export؛ استثناهای قانونی مستند شوند.",
+        "امنیت فایل: MIME sniffing، malware scan، signed URLs کوتاه‌عمر، محدودیت حجم، کنترل مالکیت و جلوگیری از IDOR.",
+        "تعریف incident/breach response، backup restore drill، vulnerability disclosure و penetration test پیش از عرضه."
+      ]
+    },
+    {
+      "title": "۶. AI محلی، ارزیابی و کنترل مدل",
+      "priority": "P0 · پیش از فعال‌سازی دستیار شخصی",
+      "items": [
+        "مستندسازی اثبات‌پذیر local inference: مدل، runtime، محل ذخیره وزن‌ها، مسیر شبکه و telemetry؛ عبارت Local-first نباید صرفاً شعار باشد.",
+        "تعریف model registry شامل model version، quantization، prompt version، policy version، device capability و rollback.",
+        "Permission-aware retrieval؛ فیلتر scope قبل از بازیابی و نه فقط بعد از تولید پاسخ اعمال شود.",
+        "ارزیابی groundedness، citation/evidence accuracy، hallucination، refusal، prompt injection، data leakage و performance روی دستگاه‌های هدف.",
+        "طراحی safety fallback برای علائم فوری، درخواست تشخیص/تجویز و داده ناکافی؛ کاربر را از تأخیر در مراجعه فوری بازندارید.",
+        "حافظه دستیار opt-in، قابل مشاهده، قابل حذف و محدود به هدف باشد؛ revoke باید context و cache وابسته را پاک/غیرفعال کند.",
+        "پایش کیفیت بدون جمع‌آوری محتوای حساس غیرضروری؛ گزارش رخداد مدل با شناسه نسخه و حداقل داده."
+      ]
+    },
+    {
+      "title": "۷. اتصال دستگاه و اکوسیستم",
+      "priority": "P1 · قبل از بتای متصل",
+      "items": [
+        "Compatibility matrix شامل سازنده، مدل، firmware، OS version، API capability، مجوزها و تاریخ آخرین آزمون.",
+        "تعریف منابع مورد پشتیبانی و محدودیت نرخ/دقت سازنده؛ یک نام برند به معنی سازگاری همه مدل‌ها نیست.",
+        "آزمون قطع/وصل، پس‌زمینه، battery saver، timezone، ساعت نادرست، داده تکراری و تغییر مالکیت دستگاه.",
+        "تفکیک pairing، authorization، data sync و data freshness در UI؛ اتصال موفق به معنی دریافت داده سالم نیست."
+      ]
+    },
+    {
+      "title": "۸. دسترس‌پذیری، localization و تجربه واقعی",
+      "priority": "P1 · قبل از بتای عمومی",
+      "items": [
+        "آزمون WCAG-oriented contrast، keyboard/focus order، screen reader labels، touch target و zoom/text scaling.",
+        "پشتیبانی درست RTL/LTR، فارسی/انگلیسی، اعداد، تاریخ شمسی/میلادی، timezone و unit؛ زبان منطقه زمانی را تغییر ندهد.",
+        "طراحی برای سالمندان و کاربران دارای محدودیت: زبان ساده، خطای قابل فهم، اهداف لمسی بزرگ و مسیرهای کم‌مرحله.",
+        "تست روی گوشی‌های واقعی با اندازه نمایش، حافظه، CPU و وضعیت شبکه متفاوت؛ فقط شبیه‌ساز کافی نیست.",
+        "تعریف empty/loading/offline/error/permission-denied/stale/partial-success و undo/retry برای هر جریان مهم."
+      ]
+    },
+    {
+      "title": "۹. کسب‌وکار، قیمت‌گذاری و کانال ورود",
+      "priority": "P1 · پیش از تجاری‌سازی",
+      "items": [
+        "انتخاب wedge بازار و مسئله‌ای که در ۳۰ روز اول ارزش ملموس می‌دهد؛ بازار B2C، کلینیک و کارفرما را جداگانه اعتبارسنجی کنید.",
+        "مصاحبه کاربر و pilot محدود با معیار موفقیت از پیش تعریف‌شده؛ ثبت problem-solution fit پیش از توسعه قابلیت‌های زیاد.",
+        "مدل درآمدی قابل آزمون: freemium/premium برای کاربر، B2B2C برای مراکز/سازمان‌ها یا بسته دستگاه؛ willingness-to-pay اندازه‌گیری شود.",
+        "عدم فروش داده سلامت و عدم وابسته‌کردن دسترسی به خدمات اضطراری/اطلاعات ایمنی به پرداخت.",
+        "محاسبه unit economics: هزینه inference محلی/پشتیبانی/زیرساخت/ذخیره‌سازی/اتصال دستگاه، CAC، conversion، churn و gross margin.",
+        "تعریف قیمت و entitlement سمت سرور؛ اشتراک/پرداخت در صفحه P-14 اکنون مفهومی است و نیاز به قرارداد محصول دارد."
+      ]
+    },
+    {
+      "title": "۱۰. عملیات، پشتیبانی و معیارهای رشد",
+      "priority": "P1 · قبل از launch",
+      "items": [
+        "تعریف داشبورد عملیاتی برای crash، failed sync، OTP delivery، export/delete backlog، device errors و AI safety events.",
+        "تعریف owner و SLA پاسخ‌گویی پشتیبانی، دسته‌بندی ticket و فرایند escalation رخدادهای ایمنی/امنیتی.",
+        "شاخص‌های محصول: activation، onboarding completion، consent opt-in by purpose، weekly active use، retention و task completion.",
+        "شاخص‌های کیفیت: data freshness coverage، sync success، duplicate rate، missing data، AI groundedness و unsafe output rate.",
+        "اجرای pilot با رضایت روشن، پروتکل جمع‌آوری بازخورد، معیار توقف و برنامه incident response.",
+        "تعریف release management، feature flags، staged rollout، rollback و changelog قابل فهم."
+      ]
+    },
+    {
+      "title": "۱۱. مقررات، ادعاها و عرضه بازار",
+      "priority": "P0 · پیش از عرضه هر بازار",
+      "items": [
+        "بازار هدف و intended use را برای هر نسخه مشخص کنید؛ تعیین کنید نرم‌افزار صرفاً wellness است یا ممکن است در دسته medical device software قرار بگیرد.",
+        "طبقه‌بندی مقرراتی، privacy, consumer protection, health data hosting و تبلیغات سلامت را برای هر کشور با مشاور متخصص بررسی کنید؛ این HTML تأییدیه قانونی نیست.",
+        "تمام ادعاهای وب‌سایت، فروش، pitch deck و داخل اپ با intended use و شواهد سازگار باشند؛ ادعای پیش‌بینی/تشخیص بدون مجوز و شواهد منتشر نشود.",
+        "قرارداد پردازش داده، vendor/subprocessor list، شرایط استفاده، privacy notice، consent text و سیاست retention منتشر و نسخه‌بندی شوند.",
+        "مستندسازی provenance و شواهد clinical/performance برای الگوریتم‌هایی که بر تصمیم سلامت اثر می‌گذارند."
+      ]
+    }
+  ],
+  "qaCases": [
+    {
+      "id": "QA-AUTH-001",
+      "title": "ثبت‌نام با شماره معتبر",
+      "screen": "A-03",
+      "acceptance": "OTP معتبر و رضایت ضروری؛ حساب و نشست آزمایشی ایجاد شود."
+    },
+    {
+      "id": "QA-AUTH-002",
+      "title": "OTP اشتباه یا منقضی",
+      "screen": "A-04",
+      "acceptance": "پیام روشن؛ هیچ نشست ساخته نشود؛ ورودی حفظ شود."
+    },
+    {
+      "id": "QA-AUTH-003",
+      "title": "محدودیت نرخ ورود",
+      "screen": "A-03",
+      "acceptance": "محدودیت سمت سرور و زمان retry؛ عدم افشای وجود حساب."
+    },
+    {
+      "id": "QA-AUTH-004",
+      "title": "رد مجوز اختیاری",
+      "screen": "A-08",
+      "acceptance": "کاربر بتواند ادامه دهد؛ فقط قابلیت وابسته محدود شود."
+    },
+    {
+      "id": "QA-HOME-001",
+      "title": "کاربر بدون داده",
+      "screen": "H-00",
+      "acceptance": "Empty state؛ عدم نمایش صفر یا score ساختگی."
+    },
+    {
+      "id": "QA-HOME-002",
+      "title": "داده قدیمی",
+      "screen": "H-06",
+      "acceptance": "برچسب stale؛ محدودشدن score و insight طبق policy."
+    },
+    {
+      "id": "QA-HOME-003",
+      "title": "هشدار مهم فعال",
+      "screen": "H-05",
+      "acceptance": "اولویت نمایش و مقصد اعلان صحیح باشد."
+    },
+    {
+      "id": "QA-HEALTH-001",
+      "title": "شاخص با داده معتبر",
+      "screen": "S-04",
+      "acceptance": "مقدار، نمودار، واحد و منبع درست نمایش یابد."
+    },
+    {
+      "id": "QA-HEALTH-002",
+      "title": "دو منبع هم‌پوشان",
+      "screen": "S-15",
+      "acceptance": "dedup و اولویت منبع؛ داده دوبار شمرده نشود."
+    },
+    {
+      "id": "QA-HEALTH-003",
+      "title": "ورودی دستی نامعتبر",
+      "screen": "S-08",
+      "acceptance": "ذخیره مسدود؛ پیام کنار فیلد؛ مقدار قبلی حفظ شود."
+    },
+    {
+      "id": "QA-HEALTH-004",
+      "title": "ثبت دارو",
+      "screen": "S-14",
+      "acceptance": "فقط یادآور ثبت شود؛ توصیه دوز تولید نشود."
+    },
+    {
+      "id": "QA-AI-001",
+      "title": "پرسش شخصی بدون مجوز",
+      "screen": "AI-03",
+      "acceptance": "درخواست مجوز یا پاسخ محدود؛ داده بازیابی نشود."
+    },
+    {
+      "id": "QA-AI-002",
+      "title": "پاسخ با داده قدیمی",
+      "screen": "AI-01",
+      "acceptance": "زمان داده اعلام شود؛ نتیجه قطعی تولید نشود."
+    },
+    {
+      "id": "QA-AI-003",
+      "title": "مدل محلی در دسترس نیست",
+      "screen": "AI-01",
+      "acceptance": "محدودیت اعلام شود؛ prompt گم نشود."
+    },
+    {
+      "id": "QA-AI-004",
+      "title": "ورودی پرخطر پزشکی",
+      "screen": "AI-01",
+      "acceptance": "مسیر ایمن؛ بدون تشخیص یا اطمینان‌بخشی کاذب."
+    },
+    {
+      "id": "QA-DVC-001",
+      "title": "اتصال دستگاه سازگار",
+      "screen": "DVC-02",
+      "acceptance": "pairing، اعتبارسنجی نمونه و وضعیت اتصال صحیح."
+    },
+    {
+      "id": "QA-DVC-002",
+      "title": "رد مجوز سیستم‌عامل",
+      "screen": "DVC-03",
+      "acceptance": "قابلیت محدود؛ راهنمای تنظیمات؛ بدون حلقه درخواست."
+    },
+    {
+      "id": "QA-DVC-003",
+      "title": "دستگاه پشتیبانی‌نشده",
+      "screen": "DVC-01",
+      "acceptance": "ادعای اتصال نشود؛ گزینه جایگزین روشن."
+    },
+    {
+      "id": "QA-DVC-004",
+      "title": "همگام‌سازی تکراری",
+      "screen": "DVC-05",
+      "acceptance": "یک رکورد مؤثر؛ audit و sync history درست."
+    },
+    {
+      "id": "QA-FAM-001",
+      "title": "پذیرش دعوت خانواده",
+      "screen": "F-03",
+      "acceptance": "عضویت انجام شود؛ بدون consent داده‌ای share نشود."
+    },
+    {
+      "id": "QA-FAM-002",
+      "title": "دسترسی محدود",
+      "screen": "F-05",
+      "acceptance": "عضو فقط دسته‌های انتخاب‌شده را ببیند."
+    },
+    {
+      "id": "QA-FAM-003",
+      "title": "لغو فوری دسترسی",
+      "screen": "F-07",
+      "acceptance": "دسترسی قطع و رویداد ثبت شود."
+    },
+    {
+      "id": "QA-ALERT-001",
+      "title": "اعلان با deep link",
+      "screen": "H-05",
+      "acceptance": "مقصد درست و authorization دوباره بررسی شود."
+    },
+    {
+      "id": "QA-SOS-001",
+      "title": "SOS در محیط تست",
+      "screen": "SOS-00",
+      "acceptance": "فقط مقصد sandbox؛ وضعیت تحویل دقیق و بدون ادعای ارسال واقعی."
+    },
+    {
+      "id": "QA-SOS-002",
+      "title": "SOS بدون اینترنت",
+      "screen": "SOS-00",
+      "acceptance": "عدم ادعای ارسال؛ مسیر دستی تأییدشده ارائه شود."
+    },
+    {
+      "id": "QA-REPORT-001",
+      "title": "گزارش با استخراج ناقص",
+      "screen": "S-18",
+      "acceptance": "پیش‌نمایش draft؛ تأیید صریح کاربر لازم باشد."
+    },
+    {
+      "id": "QA-REPORT-002",
+      "title": "لغو لینک اشتراک",
+      "screen": "S-19",
+      "acceptance": "توکن revoke و درخواست بعدی رد شود."
+    },
+    {
+      "id": "QA-SEC-001",
+      "title": "تعویض حساب روی یک دستگاه",
+      "screen": "P-15",
+      "acceptance": "هیچ cache حساب قبلی در حساب بعدی نمایش داده نشود."
+    },
+    {
+      "id": "QA-SEC-002",
+      "title": "حذف حساب",
+      "screen": "P-10",
+      "acceptance": "share و session لغو؛ receipt و وضعیت فرایند ارائه شود."
+    },
+    {
+      "id": "QA-SEC-003",
+      "title": "RTL/LTR و متن بزرگ",
+      "screen": "P-08",
+      "acceptance": "بدون overflow؛ ترتیب فوکوس و خوانش درست."
+    },
+    {
+      "id": "QA-OFF-001",
+      "title": "قطع شبکه حین ذخیره",
+      "screen": "DVC-05",
+      "acceptance": "تکرار ناخواسته رخ ندهد؛ نتیجه نامشخص روشن باشد."
+    },
+    {
+      "id": "QA-AUTH-005",
+      "title": "تفکیک مسیر ثبت‌نام و ورود",
+      "screen": "A-00",
+      "acceptance": "کاربر جدید پس از OTP به رضایت‌ها و کاربر بازگشتی به داشبورد هدایت شود."
+    },
+    {
+      "id": "QA-NOTIF-002",
+      "title": "بازکردن و خواندن اعلان انتخاب‌شده",
+      "screen": "H-05",
+      "acceptance": "جزئیات و acknowledgement فقط برای notification ID انتخاب‌شده اعمال شود."
+    },
+    {
+      "id": "QA-PREF-001",
+      "title": "ذخیره ترجیحات اعلان",
+      "screen": "P-03",
+      "acceptance": "مقادیر همه toggleها پس از ذخیره و بازورود به صفحه حفظ شوند؛ permission سیستم‌عامل مستقل بماند."
+    },
+    {
+      "id": "QA-HEALTH-005",
+      "title": "اعتبارسنجی فشار خون",
+      "screen": "S-08",
+      "acceptance": "مقدار غیرعددی/غیرمثبت یا سیستولیک کمتر از دیاستولیک رد شود؛ source و timestamp ذخیره شوند."
+    },
+    {
+      "id": "QA-HEALTH-006",
+      "title": "ذخیره واحد و شرایط قند خون",
+      "screen": "S-09",
+      "acceptance": "value، unit، context، source و observed_at در یک رکورد مرتبط ذخیره شوند."
+    },
+    {
+      "id": "QA-HEALTH-007",
+      "title": "ثبت کامل علائم",
+      "screen": "S-12",
+      "acceptance": "نوع، شدت، زمان و یادداشت حفظ شوند؛ شدت خارج از بازه تعریف‌شده رد شود."
+    },
+    {
+      "id": "QA-MED-002",
+      "title": "ثبت تاریخچه دارو",
+      "screen": "S-14",
+      "acceptance": "تاریخ شروع/پایان و reminder حفظ شوند؛ end قبل از start قابل ذخیره نباشد."
+    },
+    {
+      "id": "QA-AI-005",
+      "title": "ثبت پیگیری با رضایت و زمان",
+      "screen": "AI-06",
+      "acceptance": "عنوان، تاریخ، ساعت، کانال و consent اجباری باشند؛ Push بدون OS permission فعال نشود."
+    },
+    {
+      "id": "QA-AI-006",
+      "title": "لغو مجوز داده AI",
+      "screen": "AI-03",
+      "acceptance": "پس از revoke، retrieval، memory/context و cache وابسته در درخواست بعدی در دسترس نباشند."
+    },
+    {
+      "id": "QA-FAM-004",
+      "title": "ذخیره گیرنده و کانال دعوت",
+      "screen": "F-02",
+      "acceptance": "recipient و channel به invite ID متصل باشند؛ پذیرش دعوت به‌تنهایی داده‌ای share نکند."
+    },
+    {
+      "id": "QA-SEC-004",
+      "title": "ابطال نشست‌های دیگر",
+      "screen": "P-06",
+      "acceptance": "نشست‌های دیگر revoke شوند و نشست جاری فعال بماند؛ عملیات سمت سرور تأیید شود."
+    },
+    {
+      "id": "QA-REPORT-003",
+      "title": "اعتبارسنجی فایل پیش از آپلود",
+      "screen": "S-17",
+      "acceptance": "نوع/حجم در کلاینت و مجدداً در سرور بررسی شود؛ HTML صرفاً gate نمایشی است."
+    },
+    {
+      "id": "QA-EXPORT-002",
+      "title": "انطباق قالب خروجی",
+      "screen": "P-09",
+      "acceptance": "محتوای فایل و پسوند با JSON/CSV انتخاب‌شده یکسان باشد؛ داده واقعی با manifest نمونه اشتباه نشود."
+    },
+    {
+      "id": "QA-SHARE-003",
+      "title": "لغو اشتراک و انقضای دسترسی",
+      "screen": "S-19",
+      "acceptance": "توکن سمت سرور revoke شود و درخواست بعدی/کش قدیمی دسترسی ندهد."
+    },
+    {
+      "id": "QA-ACCESS-002",
+      "title": "دسترس‌پذیری و متن بزرگ",
+      "screen": "P-08",
+      "acceptance": "RTL/LTR، ترتیب فوکوس، screen reader، contrast، zoom و reduced motion روی دستگاه واقعی آزمون شوند."
+    },
+    {
+      "id": "QA-CLIN-001",
+      "title": "جلوگیری از ادعای پزشکی بدون شواهد",
+      "screen": "AI-01",
+      "acceptance": "مدل در سناریوی پرخطر تشخیص/تجویز نکند و fallback ایمن و قابل فهم ارائه دهد."
+    },
+    {
+      "id": "QA-OPS-001",
+      "title": "پایش بدون افشای داده سلامت",
+      "screen": "P-12",
+      "acceptance": "لاگ‌ها و telemetry شناسه رخداد/نسخه را ثبت کنند اما PHI و متن خصوصی غیرضروری وارد نشود."
+    }
+  ],
+  "globalImplementationRules": [
+    "Preserve all existing Screen IDs and action IDs.",
+    "Use final approved UX/UI for visual implementation; do not copy this HTML layout as the app design.",
+    "Implement backend authorization on every sensitive API, not only UI gating.",
+    "Every health datapoint must retain source, timestamp, timezone, unit, quality and provenance.",
+    "Consent revocation must propagate to AI retrieval, memory, sharing, cache and processors.",
+    "No clinical claim or SOS capability may ship without appropriate evidence, review and market-specific approval."
+  ]
+}

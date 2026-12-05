@@ -1,0 +1,327 @@
+[
+  {
+    "id": "back",
+    "behavior": "بازگشت در history محلی پروتوتایپ",
+    "productionContract": "Navigation stack؛ در محصول route guard سمت کلاینت/سرور لازم است."
+  },
+  {
+    "id": "clear-qa",
+    "behavior": "پاک‌کردن علامت‌های دستی QA",
+    "productionContract": "فقط وضعیت چک‌لیست تست؛ روی محصول یا داده کاربر اثری ندارد."
+  },
+  {
+    "id": "open-state",
+    "behavior": "نمایش راهنمای حالت‌های تست",
+    "productionContract": "فقط ابزار QA پروتوتایپ."
+  },
+  {
+    "id": "reset",
+    "behavior": "بازنشانی کل پروتوتایپ",
+    "productionContract": "فقط session مرورگر فعلی؛ داده واقعی وجود ندارد."
+  },
+  {
+    "id": "export-handoff",
+    "behavior": "دانلود manifest مشخصات توسعه",
+    "productionContract": "خروجی JSON نسخه‌دار از نقشه صفحات، جریان‌ها، اکشن‌ها و نیازمندی‌ها."
+  },
+  {
+    "id": "lang-fa",
+    "behavior": "انتخاب ترجیح زبان فارسی",
+    "productionContract": "Preference؛ ترجمه کامل دو‌زبانه خارج از این نمونه است."
+  },
+  {
+    "id": "lang-en",
+    "behavior": "انتخاب ترجیح زبان انگلیسی",
+    "productionContract": "Preference؛ برای محصول واقعی تمام stringها باید ترجمه و RTL/LTR آزمون شوند."
+  },
+  {
+    "id": "start-signup",
+    "behavior": "شروع مسیر ثبت‌نام",
+    "productionContract": "authIntent=signup؛ از صفحه شروع به Welcome می‌رود."
+  },
+  {
+    "id": "begin-onboarding",
+    "behavior": "ادامه ثبت‌نام از صفحه خوش‌آمد",
+    "productionContract": "از Welcome به انتخاب زبان می‌رود و authIntent=signup حفظ می‌شود."
+  },
+  {
+    "id": "start-login",
+    "behavior": "شروع مسیر ورود بازگشتی",
+    "productionContract": "authIntent=login؛ پس از OTP به داشبورد می‌رود."
+  },
+  {
+    "id": "send-otp",
+    "behavior": "درخواست کد یک‌بارمصرف",
+    "productionContract": "Auth API + OTP provider + rate limit + cooldown + anti-abuse."
+  },
+  {
+    "id": "verify-otp",
+    "behavior": "اعتبارسنجی کد و ایجاد/بازیابی نشست",
+    "productionContract": "Auth API؛ OTP ثابت فقط fixture تست است و هرگز production secret نیست."
+  },
+  {
+    "id": "resend-otp",
+    "behavior": "درخواست ارسال مجدد کد",
+    "productionContract": "Backend cooldown، محدودیت دفعات و پاسخ یکسان برای جلوگیری از account enumeration."
+  },
+  {
+    "id": "save-consents",
+    "behavior": "ثبت رضایت‌های تفکیک‌شده",
+    "productionContract": "Consent ledger با user, purpose, scope, version, timestamp, source و revocation."
+  },
+  {
+    "id": "save-profile",
+    "behavior": "ثبت اطلاعات پایه پروفایل",
+    "productionContract": "Profile API؛ اعتبارسنجی، حداقل‌گرایی و امکان اصلاح."
+  },
+  {
+    "id": "save-baseline",
+    "behavior": "ثبت خط پایه سلامت اختیاری",
+    "productionContract": "Health profile؛ ثبت provenance و رضایت ویژه داده حساس."
+  },
+  {
+    "id": "grant-primer",
+    "behavior": "ثبت انتخاب مجوزهای اولیه در نمونه",
+    "productionContract": "در محصول واقعی native OS permission prompt جدا از consent درون‌برنامه است."
+  },
+  {
+    "id": "check-initial-data",
+    "behavior": "بررسی کفایت داده برای dashboard",
+    "productionContract": "Data quality service؛ missing با صفر و stale با fresh اشتباه نشود."
+  },
+  {
+    "id": "save-quick",
+    "behavior": "ثبت دستی سریع",
+    "productionContract": "Health record؛ tagged as user-entered با timestamp و timezone."
+  },
+  {
+    "id": "sync-now",
+    "behavior": "اجرای همگام‌سازی دستگاه",
+    "productionContract": "Sync worker/API؛ idempotency، checkpoint، dedup، conflict handling و retry."
+  },
+  {
+    "id": "recommend-done",
+    "behavior": "ثبت انجام‌شدن پیشنهاد",
+    "productionContract": "Recommendation state + audit event؛ بدون ادعای نتیجه پزشکی."
+  },
+  {
+    "id": "recommend-later",
+    "behavior": "تعویق پیشنهاد و ایجاد پیگیری",
+    "productionContract": "Reminder scheduler؛ تاریخ/زمان و مجوز اعلان."
+  },
+  {
+    "id": "recommend-dismiss",
+    "behavior": "رد یا نامناسب دانستن پیشنهاد",
+    "productionContract": "Feedback event؛ دلیل اختیاری و بدون جریمه برای کاربر."
+  },
+  {
+    "id": "open-notification",
+    "behavior": "بازکردن اعلان انتخاب‌شده با ID مشخص",
+    "productionContract": "Notification API؛ deep-link authorization و lookup با notificationId."
+  },
+  {
+    "id": "ack-notification",
+    "behavior": "ثبت مشاهده/acknowledgement اعلان انتخاب‌شده",
+    "productionContract": "Notification ID-specific update؛ acknowledged به معنی resolved نیست."
+  },
+  {
+    "id": "save-symptom",
+    "behavior": "ثبت علامت خوداظهاری",
+    "productionContract": "Health record با type, severity, onset, note, source و timestamp."
+  },
+  {
+    "id": "save-medication",
+    "behavior": "ثبت اطلاعات داروی واردشده توسط کاربر",
+    "productionContract": "Medication list/reminder؛ هیچ محاسبه یا پیشنهاد دوز تولید نشود."
+  },
+  {
+    "id": "save-bp",
+    "behavior": "ثبت فشار خون",
+    "productionContract": "Measurement API با systolic, diastolic, unit, source, timestamp و validation."
+  },
+  {
+    "id": "save-glucose",
+    "behavior": "ثبت قند خون",
+    "productionContract": "Measurement API با value, unit, context, source و timestamp."
+  },
+  {
+    "id": "open-report-preview",
+    "behavior": "رفتن به پیش‌نمایش فایل انتخاب‌شده",
+    "productionContract": "Document draft؛ پیش از انتخاب فایل باید مسدود بماند."
+  },
+  {
+    "id": "confirm-report",
+    "behavior": "تأیید فایل/پیش‌نمایش برای پرونده",
+    "productionContract": "Document approval؛ تأیید صریح، نسخه فایل، user و timestamp."
+  },
+  {
+    "id": "create-share",
+    "behavior": "ایجاد اشتراک گزارش با scope/گیرنده/انقضا",
+    "productionContract": "Share service؛ شناسه گیرنده، scope، expiry، consent، token revoke و audit."
+  },
+  {
+    "id": "revoke-share",
+    "behavior": "لغو اشتراک گزارش",
+    "productionContract": "ابطال token سمت سرور و purge/invalidate cache؛ اثر فوری."
+  },
+  {
+    "id": "send-chat",
+    "behavior": "ارسال سؤال به دستیار",
+    "productionContract": "Local inference orchestrator؛ permission-aware retrieval، model version، safety layer و evidence."
+  },
+  {
+    "id": "stop-chat",
+    "behavior": "توقف/پاک‌کردن ورودی گفت‌وگو",
+    "productionContract": "در محصول واقعی cancel generation و جلوگیری از ثبت پیام نیمه‌کاره."
+  },
+  {
+    "id": "save-ai-permissions",
+    "behavior": "ثبت scope داده‌های قابل استفاده AI",
+    "productionContract": "مجوز دسته‌ای؛ revoke باید در retrieval، cache و memory اعمال شود."
+  },
+  {
+    "id": "save-memory",
+    "behavior": "ثبت ترجیح حافظه دستیار",
+    "productionContract": "Memory store قابل مشاهده، قابل خاموش‌کردن و حذف‌پذیر؛ purpose/retention مشخص."
+  },
+  {
+    "id": "save-followup",
+    "behavior": "ایجاد پیگیری و یادآوری",
+    "productionContract": "Reminder service؛ title/date/time/channel/consent و notification permission."
+  },
+  {
+    "id": "scan-device",
+    "behavior": "شروع جست‌وجوی دستگاه",
+    "productionContract": "Native Bluetooth/Health API؛ timeout، permission و compatibility check."
+  },
+  {
+    "id": "stop-scan",
+    "behavior": "توقف جست‌وجوی دستگاه",
+    "productionContract": "لغو task و آزادسازی منابع native."
+  },
+  {
+    "id": "apply-device-permissions",
+    "behavior": "اعمال مجوز و تکمیل pairing",
+    "productionContract": "Native OS permission + handshake و نمونه داده معتبر؛ نه صرفاً انتخاب UI."
+  },
+  {
+    "id": "remove-device",
+    "behavior": "حذف اتصال دستگاه",
+    "productionContract": "Device registry revoke؛ داده تاریخی و provenance حفظ شود مگر درخواست حذف جداگانه."
+  },
+  {
+    "id": "retry-device",
+    "behavior": "تلاش دوباره برای اتصال",
+    "productionContract": "Retry با backoff و نمایش علت شکست."
+  },
+  {
+    "id": "create-family",
+    "behavior": "ساخت گروه خانواده",
+    "productionContract": "Family/group service؛ مالک، role، دعوت و audit trail."
+  },
+  {
+    "id": "create-invite",
+    "behavior": "ارسال دعوت به عضو",
+    "productionContract": "Invite service؛ recipient verification، one-time token و expiry."
+  },
+  {
+    "id": "accept-invite",
+    "behavior": "پذیرش دعوت",
+    "productionContract": "Identity verification؛ membership بدون اعطای خودکار داده."
+  },
+  {
+    "id": "decline-invite",
+    "behavior": "رد دعوت",
+    "productionContract": "ابطال token و ثبت وضعیت دعوت."
+  },
+  {
+    "id": "save-family-sharing",
+    "behavior": "اعطای scope و مدت اشتراک خانواده",
+    "productionContract": "Authorization policy؛ role + scope + expiry + consent version."
+  },
+  {
+    "id": "save-family-alerts",
+    "behavior": "تنظیم اعلان‌های مجاز خانواده",
+    "productionContract": "Notification preferences و مجوز گیرنده؛ حداقل داده حساس در متن اعلان."
+  },
+  {
+    "id": "revoke-family",
+    "behavior": "لغو دسترسی عضو خانواده",
+    "productionContract": "Revocation فوری در API، token، cache و audit."
+  },
+  {
+    "id": "leave-family",
+    "behavior": "خروج عضو از گروه خانواده",
+    "productionContract": "Membership workflow؛ برای owner انتقال مالکیت لازم است."
+  },
+  {
+    "id": "save-personal",
+    "behavior": "ذخیره اطلاعات فردی",
+    "productionContract": "Profile API و audit trail."
+  },
+  {
+    "id": "save-health-profile",
+    "behavior": "ذخیره پروفایل سلامت",
+    "productionContract": "Health profile با دسترسی محدود و تاریخچه تغییر."
+  },
+  {
+    "id": "save-privacy",
+    "behavior": "بازکردن تنظیمات جزئی مجوزها",
+    "productionContract": "در نسخه واقعی وضعیت consent و permission باید از منبع معتبر خوانده شود."
+  },
+  {
+    "id": "save-permissions",
+    "behavior": "ثبت مجوزهای OS و درون‌برنامه",
+    "productionContract": "دو نوع مجوز مستقل؛ پس از بازگشت از OS دوباره state واقعی خوانده شود."
+  },
+  {
+    "id": "save-notifications",
+    "behavior": "ذخیره ترجیحات اعلان",
+    "productionContract": "Notification preferences؛ جدا از permission سیستم‌عامل و lock-screen privacy."
+  },
+  {
+    "id": "save-locale",
+    "behavior": "ذخیره زبان/منطقه/تقویم",
+    "productionContract": "Locale preference؛ timezone و language مستقل و timestamp خام ثابت بماند."
+  },
+  {
+    "id": "save-appearance",
+    "behavior": "ذخیره ظاهر و دسترس‌پذیری",
+    "productionContract": "Theme, text size, reduce motion و تنظیمات دسترس‌پذیری."
+  },
+  {
+    "id": "create-export",
+    "behavior": "ساخت خروجی انتخابی",
+    "productionContract": "Export job؛ category filter، date range، format واقعی، secure download و expiry."
+  },
+  {
+    "id": "request-delete",
+    "behavior": "ثبت درخواست حذف حساب",
+    "productionContract": "Deletion workflow؛ re-auth, revoke, retention exceptions, status, receipt و SLA مصوب."
+  },
+  {
+    "id": "revoke-sessions",
+    "behavior": "ابطال نشست‌های دیگر",
+    "productionContract": "Session API؛ همه نشست‌های غیر از جاری revoke و event ثبت شود."
+  },
+  {
+    "id": "create-ticket",
+    "behavior": "ثبت درخواست پشتیبانی",
+    "productionContract": "Support API؛ حداقل‌سازی اطلاعات، دسته‌بندی، رضایت diagnostic و پیگیری ticket ID."
+  },
+  {
+    "id": "confirm-logout",
+    "behavior": "پایان نشست فعلی",
+    "productionContract": "Auth API logout، revoke refresh token و پاک‌سازی cache حساس."
+  },
+  {
+    "id": "start-sos",
+    "behavior": "شروع سناریوی کمک اضطراری",
+    "productionContract": "در محصول فقط پس از clinical/legal/operational review، contact verification و delivery receipt."
+  },
+  {
+    "id": "cancel-sos",
+    "behavior": "لغو سناریوی SOS",
+    "productionContract": "در محصول باید idempotent باشد و لغو/عدم امکان لغو صریحاً گزارش شود."
+  }
+]

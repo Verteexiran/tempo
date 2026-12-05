@@ -1,0 +1,130 @@
+[
+  {
+    "title": "۱. محصول، کاربران و دامنه نسخه اول",
+    "priority": "P0 · قبل از MVP",
+    "items": [
+      "تعیین ICP و سناریوی اصلی: کاربر فردی، مراقب/خانواده یا سازمان/کلینیک؛ نسخه اول نباید همه بازارها را هم‌زمان هدف بگیرد.",
+      "تعریف Intended Use: TEMPO در نسخه اول دقیقاً چه کاری انجام می‌دهد و چه کاری انجام نمی‌دهد؛ پایش/آگاهی‌بخشی را از تشخیص/درمان جدا کنید.",
+      "تعریف Persona و نقش‌ها: کاربر اصلی، مراقب با رضایت، پشتیبان، مدیر عملیاتی و reviewer بالینی؛ سطح دسترسی هر نقش مستند شود.",
+      "تصویب MVP scope و non-goals؛ SORA، تشخیص، پیش‌بینی بیماری و SOS تا عبور از gateهای جداگانه خارج از MVP بمانند.",
+      "ساخت Design System و UX/UI نهایی مستقل از این HTML؛ نگاشت Screen ID و action ID حفظ شود."
+    ]
+  },
+  {
+    "title": "۲. ایمنی بالینی و حاکمیت محتوا",
+    "priority": "P0 · قبل از هر ادعای سلامت",
+    "items": [
+      "تعیین clinical owner/advisory reviewer و فرایند تأیید محتوا، هشدارها، شاخص‌ها و متن‌های AI.",
+      "تعریف red-flag policy و مسیر ارجاع ایمن برای علائم پرخطر؛ مدل زبانی به‌تنهایی تصمیم‌گیر تریاژ نباشد.",
+      "مستندسازی فرمول Health Score/Readiness/SORA، population، exclusions، missing-data policy و versioning؛ تا اعتبارسنجی عدد نمایش ندهید.",
+      "تعریف سطح شواهد، عدم قطعیت، داده ناکافی/قدیمی و محدودیت ابزار اندازه‌گیری؛ از causal wording بدون شواهد خودداری شود.",
+      "ثبت خطرهای محصول، severity، likelihood، mitigation، owner و residual risk؛ آزمون human factors و misuse."
+    ]
+  },
+  {
+    "title": "۳. مدل داده و کیفیت سلامت",
+    "priority": "P0 · پیش‌نیاز معماری",
+    "items": [
+      "ایجاد Data Dictionary برای هر metric: شناسه، تعریف، unit، datatype، valid range، source، method، frequency و retention.",
+      "هر رکورد: user ID، source/device ID، observed_at، received_at، timezone/offset، unit، quality, provenance و schema version داشته باشد.",
+      "تفکیک missing، stale، invalid، estimated، user-entered و device-measured؛ هیچ missing به صفر تبدیل نشود.",
+      "تعریف unit normalization، deduplication، source precedence، conflict resolution و اصلاح رکورد با audit trail.",
+      "تعریف حداقل داده و freshness threshold مستقل برای هر الگوریتم/بینش؛ یک آستانه عمومی برای همه شاخص‌ها فرض نشود."
+    ]
+  },
+  {
+    "title": "۴. معماری فنی، API و قابلیت اطمینان",
+    "priority": "P0 · پیش از توسعه کامل",
+    "items": [
+      "نوشتن API Contract برای auth, profile, consent, metrics, devices, sync, notifications, AI, family sharing, documents, export, support و deletion.",
+      "تعریف مدل state machine برای عملیات async: pending, processing, succeeded, failed, retryable, cancelled؛ UI قبل از پاسخ سرور success نشان ندهد.",
+      "استفاده از idempotency keys برای sync، upload، share، invitation و عملیات قابل retry؛ conflict policy چندمنبعی مشخص شود.",
+      "تعریف offline-first behavior: queue، sync checkpoint، retry/backoff، conflict handling و مشخص‌کردن داده محلی/سروری.",
+      "نسخه‌بندی schema، API، الگوریتم و مدل AI؛ migration و backward compatibility مشخص شود.",
+      "تعیین SLO برای uptime، sync latency، crash-free sessions، backup/restore و incident response؛ مقدارها با تیم فنی تصویب شوند."
+    ]
+  },
+  {
+    "title": "۵. حریم خصوصی، امنیت و حفاظت داده",
+    "priority": "P0 · مانع انتشار در صورت عدم تکمیل",
+    "items": [
+      "Threat modeling و data-flow map از جمع‌آوری تا پردازش، AI، خانواده، export، backup و deletion.",
+      "رمزنگاری در انتقال و سکون؛ مدیریت کلید در Keychain/Keystore یا معادل امن؛ secrets هرگز در client bundle قرار نگیرند.",
+      "RBAC/ABAC و authorization سمت سرور در هر درخواست؛ پنهان‌کردن دکمه به‌تنهایی کنترل دسترسی نیست.",
+      "Consent ledger با نسخه متن، هدف، دسته، timestamp، منبع، revoke event و انتشار لغو در تمام سرویس‌ها/caches.",
+      "Audit log برای دسترسی حساس و تغییر مجوز؛ لاگ‌های فنی نباید متن پیام، نام دارو یا PHI غیرضروری ذخیره کنند.",
+      "تعریف retention، حذف از دیتابیس/فایل/مدل/کش/backup، درخواست دسترسی و export؛ استثناهای قانونی مستند شوند.",
+      "امنیت فایل: MIME sniffing، malware scan، signed URLs کوتاه‌عمر، محدودیت حجم، کنترل مالکیت و جلوگیری از IDOR.",
+      "تعریف incident/breach response، backup restore drill، vulnerability disclosure و penetration test پیش از عرضه."
+    ]
+  },
+  {
+    "title": "۶. AI محلی، ارزیابی و کنترل مدل",
+    "priority": "P0 · پیش از فعال‌سازی دستیار شخصی",
+    "items": [
+      "مستندسازی اثبات‌پذیر local inference: مدل، runtime، محل ذخیره وزن‌ها، مسیر شبکه و telemetry؛ عبارت Local-first نباید صرفاً شعار باشد.",
+      "تعریف model registry شامل model version، quantization، prompt version، policy version، device capability و rollback.",
+      "Permission-aware retrieval؛ فیلتر scope قبل از بازیابی و نه فقط بعد از تولید پاسخ اعمال شود.",
+      "ارزیابی groundedness، citation/evidence accuracy، hallucination، refusal، prompt injection، data leakage و performance روی دستگاه‌های هدف.",
+      "طراحی safety fallback برای علائم فوری، درخواست تشخیص/تجویز و داده ناکافی؛ کاربر را از تأخیر در مراجعه فوری بازندارید.",
+      "حافظه دستیار opt-in، قابل مشاهده، قابل حذف و محدود به هدف باشد؛ revoke باید context و cache وابسته را پاک/غیرفعال کند.",
+      "پایش کیفیت بدون جمع‌آوری محتوای حساس غیرضروری؛ گزارش رخداد مدل با شناسه نسخه و حداقل داده."
+    ]
+  },
+  {
+    "title": "۷. اتصال دستگاه و اکوسیستم",
+    "priority": "P1 · قبل از بتای متصل",
+    "items": [
+      "Compatibility matrix شامل سازنده، مدل، firmware، OS version، API capability، مجوزها و تاریخ آخرین آزمون.",
+      "تعریف منابع مورد پشتیبانی و محدودیت نرخ/دقت سازنده؛ یک نام برند به معنی سازگاری همه مدل‌ها نیست.",
+      "آزمون قطع/وصل، پس‌زمینه، battery saver، timezone، ساعت نادرست، داده تکراری و تغییر مالکیت دستگاه.",
+      "تفکیک pairing، authorization، data sync و data freshness در UI؛ اتصال موفق به معنی دریافت داده سالم نیست."
+    ]
+  },
+  {
+    "title": "۸. دسترس‌پذیری، localization و تجربه واقعی",
+    "priority": "P1 · قبل از بتای عمومی",
+    "items": [
+      "آزمون WCAG-oriented contrast، keyboard/focus order، screen reader labels، touch target و zoom/text scaling.",
+      "پشتیبانی درست RTL/LTR، فارسی/انگلیسی، اعداد، تاریخ شمسی/میلادی، timezone و unit؛ زبان منطقه زمانی را تغییر ندهد.",
+      "طراحی برای سالمندان و کاربران دارای محدودیت: زبان ساده، خطای قابل فهم، اهداف لمسی بزرگ و مسیرهای کم‌مرحله.",
+      "تست روی گوشی‌های واقعی با اندازه نمایش، حافظه، CPU و وضعیت شبکه متفاوت؛ فقط شبیه‌ساز کافی نیست.",
+      "تعریف empty/loading/offline/error/permission-denied/stale/partial-success و undo/retry برای هر جریان مهم."
+    ]
+  },
+  {
+    "title": "۹. کسب‌وکار، قیمت‌گذاری و کانال ورود",
+    "priority": "P1 · پیش از تجاری‌سازی",
+    "items": [
+      "انتخاب wedge بازار و مسئله‌ای که در ۳۰ روز اول ارزش ملموس می‌دهد؛ بازار B2C، کلینیک و کارفرما را جداگانه اعتبارسنجی کنید.",
+      "مصاحبه کاربر و pilot محدود با معیار موفقیت از پیش تعریف‌شده؛ ثبت problem-solution fit پیش از توسعه قابلیت‌های زیاد.",
+      "مدل درآمدی قابل آزمون: freemium/premium برای کاربر، B2B2C برای مراکز/سازمان‌ها یا بسته دستگاه؛ willingness-to-pay اندازه‌گیری شود.",
+      "عدم فروش داده سلامت و عدم وابسته‌کردن دسترسی به خدمات اضطراری/اطلاعات ایمنی به پرداخت.",
+      "محاسبه unit economics: هزینه inference محلی/پشتیبانی/زیرساخت/ذخیره‌سازی/اتصال دستگاه، CAC، conversion، churn و gross margin.",
+      "تعریف قیمت و entitlement سمت سرور؛ اشتراک/پرداخت در صفحه P-14 اکنون مفهومی است و نیاز به قرارداد محصول دارد."
+    ]
+  },
+  {
+    "title": "۱۰. عملیات، پشتیبانی و معیارهای رشد",
+    "priority": "P1 · قبل از launch",
+    "items": [
+      "تعریف داشبورد عملیاتی برای crash، failed sync، OTP delivery، export/delete backlog، device errors و AI safety events.",
+      "تعریف owner و SLA پاسخ‌گویی پشتیبانی، دسته‌بندی ticket و فرایند escalation رخدادهای ایمنی/امنیتی.",
+      "شاخص‌های محصول: activation، onboarding completion، consent opt-in by purpose، weekly active use، retention و task completion.",
+      "شاخص‌های کیفیت: data freshness coverage، sync success، duplicate rate، missing data، AI groundedness و unsafe output rate.",
+      "اجرای pilot با رضایت روشن، پروتکل جمع‌آوری بازخورد، معیار توقف و برنامه incident response.",
+      "تعریف release management، feature flags، staged rollout، rollback و changelog قابل فهم."
+    ]
+  },
+  {
+    "title": "۱۱. مقررات، ادعاها و عرضه بازار",
+    "priority": "P0 · پیش از عرضه هر بازار",
+    "items": [
+      "بازار هدف و intended use را برای هر نسخه مشخص کنید؛ تعیین کنید نرم‌افزار صرفاً wellness است یا ممکن است در دسته medical device software قرار بگیرد.",
+      "طبقه‌بندی مقرراتی، privacy, consumer protection, health data hosting و تبلیغات سلامت را برای هر کشور با مشاور متخصص بررسی کنید؛ این HTML تأییدیه قانونی نیست.",
+      "تمام ادعاهای وب‌سایت، فروش، pitch deck و داخل اپ با intended use و شواهد سازگار باشند؛ ادعای پیش‌بینی/تشخیص بدون مجوز و شواهد منتشر نشود.",
+      "قرارداد پردازش داده، vendor/subprocessor list، شرایط استفاده، privacy notice، consent text و سیاست retention منتشر و نسخه‌بندی شوند.",
+      "مستندسازی provenance و شواهد clinical/performance برای الگوریتم‌هایی که بر تصمیم سلامت اثر می‌گذارند."
+    ]
+  }
+]
