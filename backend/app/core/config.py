@@ -1,8 +1,14 @@
 from __future__ import annotations
 
-from typing import Literal, Optional
+from typing import Literal
+
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+def _is_default_secret(value: SecretStr) -> bool:
+    """Return True if a secret is unset or a placeholder default value."""
+    return value.get_secret_value() in ("", "__MISSING__")
 
 
 class Settings(BaseSettings):
@@ -23,11 +29,11 @@ class Settings(BaseSettings):
     # JWT
     JWT_SECRET: SecretStr
     JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_TTL_SECONDS: int = 900       # 15 minutes
+    ACCESS_TOKEN_TTL_SECONDS: int = 900  # 15 minutes
     REFRESH_TOKEN_TTL_SECONDS: int = 2592000  # 30 days
 
     # OTP
-    OTP_TTL_SECONDS: int = 120       # 2 minutes
+    OTP_TTL_SECONDS: int = 120  # 2 minutes
     OTP_MAX_ATTEMPTS: int = 5
     OTP_RESEND_COOLDOWN_SECONDS: int = 60
 
@@ -48,7 +54,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
 
     @model_validator(mode="after")
-    def validate_production_guards(self) -> "Settings":
+    def validate_production_guards(self) -> Settings:
         """Raise on startup if production-mode dev flags are enabled."""
         if self.APP_ENV == "production":
             if self.DEV_OTP_FIXTURE_ENABLED:
@@ -56,17 +62,21 @@ class Settings(BaseSettings):
             if self.SMS_PROVIDER == "mock":
                 raise ValueError("SMS_PROVIDER must be 'kavenegar' in production (or configured)")
             # Check for default/empty secrets
-            if self.PHONE_HASH_PEPPER.get_secret_value() in ("", "__MISSING__"):
+            if _is_default_secret(self.PHONE_HASH_PEPPER):
                 raise ValueError("PHONE_HASH_PEPPER must be set in production")
-            if self.DATA_ENCRYPTION_KEY.get_secret_value() in ("", "__MISSING__"):
+            if _is_default_secret(self.DATA_ENCRYPTION_KEY):
                 raise ValueError("DATA_ENCRYPTION_KEY must be set in production")
-            if self.KAVENEGAR_API_KEY is not None and self.KAVENEGAR_API_KEY.get_secret_value() in ("", "__MISSING__"):
+            if self.KAVENEGAR_API_KEY is not None and _is_default_secret(self.KAVENEGAR_API_KEY):
                 raise ValueError("KAVENEGAR_API_KEY must be set in production")
         return self
 
 
+_settings_cache: Settings | None = None
+
+
 def get_settings() -> Settings:
     """Cached settings getter."""
-    if not hasattr(get_settings, "_settings"):
-        get_settings._settings = Settings()
-    return get_settings._settings
+    global _settings_cache
+    if _settings_cache is None:
+        _settings_cache = Settings()  # type: ignore[call-arg]
+    return _settings_cache

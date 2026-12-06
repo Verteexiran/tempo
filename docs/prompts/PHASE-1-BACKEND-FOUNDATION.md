@@ -18,7 +18,7 @@ CREATE/CHANGE:
 6. app/api/v1/endpoints/health.py: add GET /api/v1/health/ready that checks DB (SELECT 1) and Redis (PING) with 2s timeouts; 200 {"status":"ready"} or 503 problem response listing which dependency failed (names only, no connection strings).
 7. tests: conftest fixtures for a real test database (TEST_DATABASE_URL): run `alembic upgrade head` once per session, wrap each test in a transaction rolled back at the end; fakeredis for Redis. Tests for mixins (timestamps UTC aware), ready endpoint success and failure (dependency override), session rollback.
 Do not add any business tables yet.
-ACCEPTANCE: backend-verify passes; `alembic upgrade head` and `alembic downgrade base` both work against the dev DB.
+ACCEPTANCE: backend-verify passes; `alembic upgrade head` and `alembic downgrade base` both work against the dev DB. Also in backend/pyproject.toml set pytest option `asyncio_default_fixture_loop_scope = "function"` so the pytest-asyncio deprecation warning disappears.
 ```
 Verify and push:
 ```powershell

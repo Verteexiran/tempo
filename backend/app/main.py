@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from fastapi import FastAPI
 
-from app.core.config import get_settings, Settings
 from app.api.v1.router import router as v1_router
+from app.core.config import Settings, get_settings
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -25,7 +25,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(v1_router)
 
     @app.get(settings.API_V1_PREFIX + "/health/live", include_in_schema=False)
-    async def health_live():
+    async def health_live() -> dict[str, str]:
         return {"status": "ok"}
 
     return app

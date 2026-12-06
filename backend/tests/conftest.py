@@ -1,45 +1,38 @@
 """Conftest for TEMPO backend tests."""
-from typing import Any
 
+import httpx
 import pytest
-from httpx import ASGIClient, ASGITransport
-
 from fastapi import FastAPI
 
-
-@pytest.fixture(autouse=True)
-def override_settings(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Automatically override get_settings for each test with test-friendly values."""
-    settings = Any  # placeholder
-
-    def get_test_settings() -> dict[str, Any]:
-        return {
-            "APP_ENV": "test",
-            "DATABASE_URL": "sqlite+async://:memory:",
-            "TEST_DATABASE_URL": "sqlite+async://:memory:",
-            "REDIS_URL": "redis://localhost:6379/0",
-            "JWT_SECRET": "test-secret",
-            "PHONE_HASH_PEPPER": "test-pepper",
-            "DATA_ENCRYPTION_KEY": "test-key",
-            "LOG_LEVEL": "TEST",
-        }
-
-    monkeypatch.setattr("app.core.config.get_settings", lambda: get_test_settings())
+from app.core.config import Settings
 
 
 @pytest.fixture
-def client() -> Any:
-    """HTTP client using httpx.AsyncClient + ASGITransport.
+def settings() -> Settings:
+    """Test settings with valid dummy values (APP_ENV='test', no real secrets)."""
+    return Settings(
+        APP_ENV="test",
+        DATABASE_URL="sqlite+async:///:memory:",
+        TEST_DATABASE_URL="sqlite+async:///:memory:",
+        REDIS_URL="redis://localhost:6379/0",
+        JWT_SECRET="test-secret-do-not-use-in-production",
+        PHONE_HASH_PEPPER="test-pepper-do-not-use-in-production",
+        DATA_ENCRYPTION_KEY="test-key-do-not-use-in-production",
+        LOG_LEVEL="TEST",
+    )
 
-    The autouse override_settings fixture ensures the app uses test settings.
-    """
-    app = FastAPI()
 
-    # Include the v1 router so health endpoint is registered
-    from app.api.v1.router import router as v1_router
-    app.include_router(v1_router)
+@pytest.fixture
+def app(settings: Settings) -> FastAPI:
+    """FastAPI app configured with the test settings."""
+    from app.main import create_app
 
-    transport = ASGITransport(app=app)
-    client = ASGIClient(transport=transport)
-    yield client
-    client.aclose()
+    return create_app(settings)
+
+
+@pytest.fixture
+async def client(app: FastAPI) -> httpx.AsyncClient:
+    """Async HTTP client (ASGI transport) against the test app."""
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        yield client
