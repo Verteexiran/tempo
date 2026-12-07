@@ -15,6 +15,11 @@ _engine: AsyncEngine | None = None
 _session_maker: async_sessionmaker[AsyncSession] | None = None
 
 
+def async_session_factory() -> AsyncSession:
+    """Return a new async session (lazy; requires ``init_db`` to have run)."""
+    return get_session_maker()()
+
+
 def init_db(settings: Settings) -> None:
     """Create the async engine and session factory from Settings."""
     global _engine, _session_maker
@@ -58,7 +63,7 @@ async def get_db() -> AsyncIterator[AsyncSession]:
     try:
         yield session
         await session.commit()
-    except Exception:
+    except BaseException:
         await session.rollback()
         raise
     finally:

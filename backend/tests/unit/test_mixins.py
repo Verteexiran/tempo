@@ -4,53 +4,42 @@ from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import DeclarativeBase
 
-from app.db.base import Base
 from app.db.mixins import SoftDeleteMixin, TimestampMixin, UUIDPrimaryKeyMixin
-from app.db.session import get_engine, get_session_maker, init_db
 
 
-class _ScratchModel(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, Base):
+class _ScratchBase(DeclarativeBase):
+    pass
+
+
+class _ScratchModel(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, _ScratchBase):
     __tablename__ = "tempo_scratch_mixin_test"
 
 
 @pytest.mark.asyncio
-async def test_mixins_timestamps_utc_aware(settings) -> None:
-    """UTC-aware timestamps; updated_at refreshes on update; deleted_at nullable."""
-    init_db(settings)
-    engine = get_engine()
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    try:
-        session_maker = get_session_maker()
-        session: AsyncSession = session_maker()
-        try:
-            instance = _ScratchModel()
-            session.add(instance)
-            await session.commit()
-            assert instance.id is not None
-            assert instance.deleted_at is None
+async def test_mixins_timestamps_utc_aware(db_session) -> None:
+    connection = await db_session.connection()
+    await connection.run_sync(_ScratchBase.metadata.create_all)
+    instance = _ScratchModel()
+    db_session.add(instance)
+    await db_session.flush()
 
-            result = await session.execute(select(_ScratchModel))
-            row = result.scalar_one()
-            assert row.created_at.tzinfo is not None
-            assert row.updated_at.tzinfo is not None
-            assert row.deleted_at is None
+    row = await db_session.scalar(select(_ScratchModel))
+    assert row is not None
+    assert row.id is not None
+    assert row.created_at.tzinfo is not None
+    assert row.created_at.utcoffset() is not None
+    assert row.updated_at.tzinfo is not None
+    assert row.updated_at.utcoffset() is not None
+    assert row.deleted_at is None
 
-            first_updated = row.updated_at
-            row.deleted_at = datetime.now(UTC)
-            await session.commit()
+    first_updated = row.updated_at
+    row.deleted_at = datetime.now(UTC)
+    await db_session.flush()
+    await db_session.refresh(row)
+    assert row.deleted_at is not None
+    assert row.deleted_at.tzinfo is not None
+    assert row.updated_at >= first_updated
 
-            result = await session.execute(select(_ScratchModel))
-            row = result.scalar_one()
-            assert row.deleted_at is not None
-            assert row.deleted_at.tzinfo is not None
-            assert row.updated_at.tzinfo is not None
-            assert row.updated_at >= first_updated
-        finally:
-            await session.close()
-    finally:
-        async with engine.begin() as conn:
-            await conn.run_sync(Base.metadata.drop_all)
-    await engine.dispose()
+    await connection.run_sync(_ScratchBase.metadata.drop_all)

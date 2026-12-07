@@ -55,7 +55,7 @@ TEST_REDIS_URL = (
 )
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(scope="session")
 def alembic_upgrade_head() -> None:
     """Ensure the test database exists and run ``alembic upgrade head`` once per session."""
     if not TEST_DATABASE_URL:
@@ -63,6 +63,10 @@ def alembic_upgrade_head() -> None:
     asyncio.run(_ensure_test_database())
     env = os.environ.copy()
     env["TEMPO_DATABASE_URL"] = TEST_DATABASE_URL
+    env["TEMPO_APP_ENV"] = "test"
+    env["TEMPO_JWT_SECRET"] = "test-secret-do-not-use-in-production"  # noqa: S105
+    env["TEMPO_PHONE_HASH_PEPPER"] = "test-pepper-do-not-use-in-production"
+    env["TEMPO_DATA_ENCRYPTION_KEY"] = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
     result = subprocess.run(  # nosec: creates test DB and runs alembic in tests.
         [sys.executable, "-m", "alembic", "upgrade", "head"],
         cwd=str(BACKEND_DIR),
@@ -87,7 +91,8 @@ async def _ensure_test_database() -> None:
     try:
         exists = await conn.fetchval("SELECT 1 FROM pg_database WHERE datname=$1", url.database)
         if not exists:
-            await conn.execute(f'CREATE DATABASE "{url.database}"')
+            database_name = (url.database or "").replace('"', '""')
+            await conn.execute(f'CREATE DATABASE "{database_name}"')
     finally:
         await conn.close()
 
@@ -102,13 +107,13 @@ def settings() -> Settings:
         REDIS_URL=TEST_REDIS_URL,
         JWT_SECRET="test-secret-do-not-use-in-production",
         PHONE_HASH_PEPPER="test-pepper-do-not-use-in-production",
-        DATA_ENCRYPTION_KEY="test-key-do-not-use-in-production",
-        LOG_LEVEL="TEST",
+        DATA_ENCRYPTION_KEY="MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+        LOG_LEVEL="INFO",
     )
 
 
 @pytest.fixture
-async def db_session() -> AsyncIterator[AsyncSession]:
+async def db_session(alembic_upgrade_head: None) -> AsyncIterator[AsyncSession]:
     """Yield a SQLAlchemy session inside a transaction rolled back after the test."""
     engine = create_async_engine(TEST_DATABASE_URL, pool_pre_ping=True)
     async with engine.connect() as conn:

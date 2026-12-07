@@ -6,12 +6,15 @@
 - Initial project setup, monorepo structure, CI/CD pipeline
 - Screen IDs: Foundational IDs
 
-### Phase 1: Backend Foundation
-- FastAPI application structure
-- Database schema and Alembic migrations
-- Redis integration
-- Authentication and OTP service
-- API endpoints scaffold
+### Phase 1: Backend Foundation ✅
+- [x] FastAPI application structure
+- [x] Database schema and Alembic migrations
+- [x] Redis integration
+- [x] Authentication and OTP service
+- [x] API endpoints scaffold
+- [x] Measurement domain, provenance, deduplication and freshness services
+- [x] Consent-gated measurement and health timeline API
+- [x] Deterministic OpenAPI export and contract test
 
 ### Phase 2: Mobile Foundation
 - Expo project setup

@@ -29,7 +29,8 @@ python -m venv .venv
 ```
 
 The API will be available at http://127.0.0.1:8000
-The health endpoint is at http://127.0.0.1:8000/api/v1/health/live
+The liveness endpoint is at http://127.0.0.1:8000/api/v1/health/live
+The readiness endpoint is at http://127.0.0.1:8000/api/v1/health/ready
 
 ## PostgreSQL and Redis
 
@@ -46,8 +47,44 @@ Stop the services with `.\scripts\dev-down.ps1`.
 ## Running Checks
 
 ```powershell
+# From the repository root
 .\scripts\backend-verify.ps1
 ```
+
+Or, from `backend/`, run the checks individually:
+
+```powershell
+.\.venv\Scripts\python -m ruff check .
+.\.venv\Scripts\python -m ruff format --check .
+.\.venv\Scripts\python -m mypy app
+.\.venv\Scripts\python -m pytest -q
+```
+
+## Database Migrations
+
+Start PostgreSQL with `.\scripts\dev-up.ps1` from the repository root, then
+apply reviewed Alembic migrations from `backend/`:
+
+```powershell
+.\.venv\Scripts\python -m alembic upgrade head
+```
+
+Schema changes must be made through Alembic. Do not use `create_all` outside
+isolated tests.
+
+## OpenAPI
+
+From `backend/`, regenerate and validate the checked-in contract:
+
+```powershell
+.\.venv\Scripts\python scripts\export_openapi.py
+.\.venv\Scripts\python -m pytest tests\api\test_openapi_contract.py -q
+```
+
+The export is deterministic and writes the repository-root
+`docs/api/openapi.json`.
+Contract conventions and screen/action mappings are in
+[`docs/api/README.md`](../docs/api/README.md).
 
 ## Environment Configuration
 
@@ -65,11 +102,12 @@ backend/
     core/              # config, logging, errors, security, redis, middleware, clock
       config.py        # pydantic-settings Settings with production guards
       clock.py         # utc_now() - timezone-aware UTC datetime
-    db/                # base, session, mixins (not yet implemented)
-    models/            # SQLAlchemy models (one file per aggregate)
+    db/                # SQLAlchemy base, async session dependency, timestamp/UUID/soft-delete mixins
+    models/            # User, audit, consent, profile and measurement records
     schemas/           # Pydantic request/response DTOs (v2)
     repositories/      # DB access only, no business rules
     services/          # business rules, no FastAPI imports
+    domain/health/     # pure Python measurement rules and unit conversions
     providers/         # external adapters behind Protocols (sms, push, ai)
     main.py            # create_app() factory only
     asgi.py            # app = create_app() for deployment
@@ -77,11 +115,12 @@ backend/
       v1/
         router.py      # prefix="/api/v1", tags=["v1"]
         endpoints/
-          health.py    # GET /api/v1/health/live -> {"status":"ok"}
-  tests/               # mirrors app/ ; unit/ and api/ ; factories in tests/factories
-    conftest.py        # httpx.AsyncClient + ASGITransport; settings override
+          health.py    # readiness, measurement freshness and timeline
+          measurements.py # consent-gated measurement endpoints
+  alembic/             # Async migrations; upgrade target is Base.metadata
+  tests/               # unit and API tests; PostgreSQL test DB + fakeredis fixtures
     api/
-      test_health.py   # live endpoint test
+      test_health.py   # liveness/readiness dependency checks
     unit/
       test_config.py   # production guard raises for dev flags
   README.md            # this file
@@ -92,6 +131,12 @@ backend/
 - Async everywhere - use async SQLAlchemy + asyncpg, async httpx, async Redis
 - All timestamps are timezone-aware UTC via core/clock.py, never utcnow()
 - IDs are UUID format
+- Apply schema changes with Alembic; do not use create_all outside isolated tests
+- Audit metadata is allow-listed and log output is redacted before rendering
+- Measurements preserve source, observed/received time, timezone offset,
+  quality, entry method, provenance, and correction history
+- Freshness thresholds are configured per metric; unconfigured thresholds are
+  not inferred
 - Money/clinical/legal values are NEVER hardcoded
 - Authorization enforced server-side for every protected route
 - Errors use the shared problem+json envelope from core/errors.py

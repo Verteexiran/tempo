@@ -10,3 +10,6 @@ def utc_now() -> datetime:
     consistency and timezone-awareness.
     """
     return datetime.now(UTC)
+
+
+get_current_utc = utc_now
