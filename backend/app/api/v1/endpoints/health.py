@@ -8,15 +8,17 @@ from datetime import UTC, datetime
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Query
+import structlog
+from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import require_consent
+from app.core.config import Settings
 from app.core.errors import ValidationFailedError, problem_response
-from app.core.redis import get_redis
+from app.core.redis import create_redis_client, get_redis
 from app.db.session import get_db
 from app.models.consent import ConsentType
 from app.models.user import User
@@ -51,6 +53,7 @@ async def health_live() -> dict[str, str]:
     },
 )
 async def health_ready(
+    request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
     redis_client: Annotated[Redis, Depends(get_redis)],
 ) -> dict[str, str] | JSONResponse:
@@ -64,13 +67,42 @@ async def health_ready(
 
     try:
         await asyncio.wait_for(db.execute(select(1)), timeout=2.0)
-    except Exception:
-        failed.append("db")
+    except Exception as exc:
+        structlog.get_logger().warning(
+            "readiness_dependency_failed",
+            dependency="database",
+            error_type=type(exc).__name__,
+        )
+        failed.append("database")
 
     try:
-        await asyncio.wait_for(redis_client.ping(), timeout=2.0)
+        await asyncio.wait_for(redis_client.ping(), timeout=5.0)
     except Exception:
-        failed.append("redis")
+        settings: Settings = request.app.state.settings
+        fresh_redis = create_redis_client(settings)
+        try:
+            await asyncio.wait_for(fresh_redis.ping(), timeout=5.0)
+        except Exception:
+            try:
+                await asyncio.wait_for(
+                    fresh_redis.set("tempo:readiness", "1", ex=1),
+                    timeout=5.0,
+                )
+                value = await asyncio.wait_for(
+                    fresh_redis.get("tempo:readiness"),
+                    timeout=5.0,
+                )
+                if value != "1":
+                    raise RuntimeError("Redis readiness value mismatch")
+            except Exception as probe_exc:
+                structlog.get_logger().warning(
+                    "readiness_dependency_failed",
+                    dependency="redis",
+                    error_type=type(probe_exc).__name__,
+                )
+                failed.append("redis")
+        finally:
+            await fresh_redis.aclose()
 
     if failed:
         errors = [{"dependency": name} for name in failed]

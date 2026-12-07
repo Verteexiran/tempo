@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import SecretStr, model_validator
+from pydantic import AliasChoices, Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,22 +12,31 @@ def _is_default_secret(value: SecretStr) -> bool:
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="TEMPO_")
+    model_config = SettingsConfigDict(env_prefix="TEMPO_", populate_by_name=True)
 
     # Application
-    APP_ENV: Literal["development", "test", "production"] = "development"
+    APP_ENV: Literal["development", "test", "production"] = Field(
+        default="development",
+        validation_alias=AliasChoices("APP_ENV", "TEMPO_APP_ENV"),
+    )
     APP_NAME: str = "TEMPO API"
     API_V1_PREFIX: str = "/api/v1"
 
     # Database
-    DATABASE_URL: str
-    TEST_DATABASE_URL: str | None = None
+    DATABASE_URL: str = Field(validation_alias=AliasChoices("DATABASE_URL", "TEMPO_DATABASE_URL"))
+    TEST_DATABASE_URL: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("TEST_DATABASE_URL", "TEMPO_TEST_DATABASE_URL"),
+    )
 
     # Redis
-    REDIS_URL: str = "redis://localhost:6379/0"
+    REDIS_URL: str = Field(
+        default="redis://localhost:6379/0",
+        validation_alias=AliasChoices("REDIS_URL", "TEMPO_REDIS_URL"),
+    )
 
     # JWT
-    JWT_SECRET: SecretStr
+    JWT_SECRET: SecretStr = Field(validation_alias=AliasChoices("JWT_SECRET", "TEMPO_JWT_SECRET"))
     JWT_ALGORITHM: Literal["HS256", "HS384", "HS512"] = "HS256"
     ACCESS_TOKEN_TTL_SECONDS: int = 900  # 15 minutes
     REFRESH_TOKEN_TTL_SECONDS: int = 2592000  # 30 days
@@ -43,12 +52,28 @@ class Settings(BaseSettings):
     OTP_LOCK_SECONDS: int = 300
 
     # Security
-    PHONE_HASH_PEPPER: SecretStr
-    DATA_ENCRYPTION_KEY: SecretStr
+    PHONE_HASH_PEPPER: SecretStr = Field(
+        validation_alias=AliasChoices("PHONE_HASH_PEPPER", "TEMPO_PHONE_HASH_PEPPER")
+    )
+    DATA_ENCRYPTION_KEY: SecretStr = Field(
+        validation_alias=AliasChoices("DATA_ENCRYPTION_KEY", "TEMPO_DATA_ENCRYPTION_KEY")
+    )
 
     # Development flags
-    DEV_OTP_FIXTURE_ENABLED: bool = False
-    DEV_OTP_FIXTURE_CODE: str | None = None
+    DEV_OTP_FIXTURE_ENABLED: bool = Field(
+        default=False,
+        validation_alias=AliasChoices(
+            "DEV_OTP_FIXTURE_ENABLED",
+            "TEMPO_DEV_OTP_FIXTURE_ENABLED",
+        ),
+    )
+    DEV_OTP_FIXTURE_CODE: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices(
+            "DEV_OTP_FIXTURE_CODE",
+            "TEMPO_DEV_OTP_FIXTURE_CODE",
+        ),
+    )
 
     # Input sanity bounds only; they are not clinical thresholds.
     PROFILE_HEIGHT_MIN_CM: float = 50
@@ -61,7 +86,10 @@ class Settings(BaseSettings):
     FRESHNESS_THRESHOLDS_JSON: str = "{}"
 
     # SMS Provider
-    SMS_PROVIDER: Literal["mock", "kavenegar"] = "mock"
+    SMS_PROVIDER: Literal["mock", "kavenegar"] = Field(
+        default="mock",
+        validation_alias=AliasChoices("SMS_PROVIDER", "TEMPO_SMS_PROVIDER"),
+    )
     KAVENEGAR_API_KEY: SecretStr | None = None
     KAVENEGAR_OTP_TEMPLATE: str | None = None
     KAVENEGAR_BASE_URL: str = "https://api.kavenegar.com/v1"

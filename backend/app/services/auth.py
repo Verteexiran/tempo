@@ -12,7 +12,7 @@ from app.core.errors import RateLimitedError, UnauthorizedError
 from app.core.phone import normalize_iran_mobile
 from app.db.session import async_session_factory
 from app.models.audit import AuditEvent, AuditOutcome
-from app.models.user import AuthSession, User, UserStatus
+from app.models.user import AuthSession, OnboardingState, User, UserStatus
 from app.providers.sms import get_sms_provider
 from app.schemas.auth import DeviceInfo
 from app.services.otp_service import OtpService
@@ -101,7 +101,7 @@ class AuthService:
                     phone_hash=phone_hash,
                     phone_encrypted=encrypt_text(normalized_phone, self._settings),
                     status=UserStatus.pending_onboarding,
-                    onboarding_state="consents",
+                    onboarding_state=OnboardingState.not_started,
                 )
                 session.add(user)
                 await session.flush()

@@ -73,11 +73,6 @@ def require_consent(consent_type: ConsentType, *, active_only: bool = False) -> 
     async def dependency(
         current_user: Annotated[User, Depends(require_active_user)],
     ) -> User:
-        if active_only and current_user.status != UserStatus.active:
-            raise ForbiddenError(
-                detail="An active account is required",
-                code="account.inactive",
-            )
         async with async_session_factory() as session:
             result = await session.execute(
                 select(ConsentRecord)
@@ -93,6 +88,11 @@ def require_consent(consent_type: ConsentType, *, active_only: bool = False) -> 
                 detail="Consent required",
                 code="consent.required",
                 extra={"missing_consent": consent_type.value},
+            )
+        if active_only and current_user.status != UserStatus.active:
+            raise ForbiddenError(
+                detail="An active account is required",
+                code="account.inactive",
             )
         return current_user
 

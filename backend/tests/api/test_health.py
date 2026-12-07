@@ -14,6 +14,15 @@ class _FailingRedis:
     async def ping(self):
         raise Exception("redis down")
 
+    async def set(self, *args, **kwargs):
+        raise Exception("redis down")
+
+    async def get(self, *args, **kwargs):
+        raise Exception("redis down")
+
+    async def aclose(self) -> None:
+        return None
+
 
 async def _failing_execute(*args, **kwargs):
     raise Exception("db down")
@@ -35,7 +44,7 @@ async def test_health_ready_success(client) -> None:
 
 @pytest.mark.asyncio
 async def test_health_ready_db_failure(client, app) -> None:
-    """503 with errors=[{dependency: db}] when the DB check fails."""
+    """503 with errors=[{dependency: database}] when the DB check fails."""
 
     async def failing_db() -> AsyncMock:
         session = AsyncMock()
@@ -48,18 +57,25 @@ async def test_health_ready_db_failure(client, app) -> None:
         assert response.status_code == 503
         body = response.json()
         assert body["code"] == "dependency_unavailable"
-        assert body["errors"] == [{"dependency": "db"}]
+        assert body["errors"] == [{"dependency": "database"}]
     finally:
         app.dependency_overrides.pop(get_db, None)
 
 
 @pytest.mark.asyncio
-async def test_health_ready_redis_failure(client, app) -> None:
+async def test_health_ready_redis_failure(client, app, monkeypatch) -> None:
     """503 with errors=[{dependency: redis}] when the Redis check fails."""
 
     def failing_redis() -> _FailingRedis:
         return _FailingRedis()
 
+    from app.api.v1.endpoints import health as health_module
+
+    monkeypatch.setattr(
+        health_module,
+        "create_redis_client",
+        lambda settings: _FailingRedis(),
+    )
     app.dependency_overrides[get_redis] = failing_redis
     try:
         response = await client.get("/api/v1/health/ready")
@@ -86,7 +102,7 @@ async def test_health_ready_db_timeout(client, app) -> None:
         assert response.status_code == 503
         body = response.json()
         assert body["code"] == "dependency_unavailable"
-        assert body["errors"] == [{"dependency": "db"}]
+        assert body["errors"] == [{"dependency": "database"}]
     finally:
         app.dependency_overrides.pop(get_db, None)
 
