@@ -1,5 +1,12 @@
 from __future__ import annotations
 
+import uuid
+from datetime import timedelta
+
+import jwt
+import pytest
+
+from app.core.clock import utc_now
 from app.core.config import Settings
 from app.services.token_service import (
     TokenService,
@@ -10,7 +17,7 @@ from app.services.token_service import (
 )
 
 
-def _settings(key="test-secret", **overrides):
+def _settings(key="12345678901234567890123456789012", **overrides):
     base = dict(
         APP_ENV="test",
         DATABASE_URL="postgresql+asyncpg://localhost/test",
@@ -53,3 +60,57 @@ def test_token_service_has_methods():
     assert hasattr(svc, "verify_access")
     assert hasattr(svc, "revoke_session")
     assert hasattr(svc, "revoke_all_for_user")
+
+
+def test_jwt_expired_tampered_and_wrong_typ() -> None:
+    settings = _settings()
+    sid = uuid.uuid4()
+    now = utc_now()
+    expired = jwt.encode(
+        {
+            "sub": str(uuid.uuid4()),
+            "sid": str(sid),
+            "jti": str(uuid.uuid4()),
+            "iat": now - timedelta(minutes=20),
+            "exp": now - timedelta(minutes=5),
+            "typ": "access",
+        },
+        settings.JWT_SECRET.get_secret_value(),
+        algorithm="HS256",
+    )
+    with pytest.raises(jwt.InvalidTokenError):
+        _jwt_decode_access(expired, settings)
+
+    valid = _jwt_encode_access(uuid.uuid4(), sid, uuid.uuid4(), settings)
+    with pytest.raises(jwt.InvalidTokenError):
+        _jwt_decode_access(valid[:-1] + ("A" if valid[-1] != "A" else "B"), settings)
+
+    wrong_type = jwt.encode(
+        {
+            "sub": str(uuid.uuid4()),
+            "sid": str(sid),
+            "jti": str(uuid.uuid4()),
+            "iat": now,
+            "exp": now + timedelta(minutes=5),
+            "typ": "refresh",
+        },
+        settings.JWT_SECRET.get_secret_value(),
+        algorithm="HS256",
+    )
+    payload = _jwt_decode_access(wrong_type, settings)
+    assert payload["typ"] == "refresh"
+
+
+def test_jwt_alg_none_is_rejected() -> None:
+    settings = _settings()
+    payload = {
+        "sub": str(uuid.uuid4()),
+        "sid": str(uuid.uuid4()),
+        "jti": str(uuid.uuid4()),
+        "iat": utc_now(),
+        "exp": utc_now() + timedelta(minutes=5),
+        "typ": "access",
+    }
+    token = jwt.encode(payload, key="", algorithm="none")
+    with pytest.raises(jwt.InvalidAlgorithmError):
+        _jwt_decode_access(token, settings)

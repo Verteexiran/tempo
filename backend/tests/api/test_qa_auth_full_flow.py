@@ -51,11 +51,38 @@ async def test_qa_auth_full_flow_fixture_verify_logout(
         )
         assert sessions.status_code == 200
 
-        logout = await client.post(
-            "/api/v1/auth/logout",
-            headers={"Authorization": f"Bearer {access_token}"},
+        refresh = await client.post(
+            "/api/v1/auth/refresh",
+            json={
+                "refresh_token": body["refresh_token"],
+                "device_id": "qa-full-flow",
+            },
         )
-        assert logout.status_code in (200, 202, 204)
+        assert refresh.status_code == 200
+        refresh_body = refresh.json()
+        assert refresh_body["access_token"]
+        assert refresh_body["refresh_token"]
+
+        sessions_after_refresh = await client.get(
+            "/api/v1/auth/sessions",
+            headers={"Authorization": f"Bearer {refresh_body['access_token']}"},
+        )
+        assert sessions_after_refresh.status_code == 200
+
+        logout_all = await client.post(
+            "/api/v1/auth/logout-all",
+            headers={"Authorization": f"Bearer {refresh_body['access_token']}"},
+        )
+        assert logout_all.status_code == 200
+
+        reuse = await client.post(
+            "/api/v1/auth/refresh",
+            json={
+                "refresh_token": body["refresh_token"],
+                "device_id": "qa-full-flow",
+            },
+        )
+        assert reuse.status_code == 401
 
         revoked = await client.get(
             "/api/v1/auth/sessions",
