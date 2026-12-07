@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import CheckConstraint, DateTime, Enum, String, Uuid
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -26,7 +26,12 @@ class ProfileSex(StrEnum):
 class Profile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "profiles"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False, unique=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    )
     display_name: Mapped[str] = mapped_column(String(60), nullable=False)
     birth_date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     sex: Mapped[ProfileSex | None] = mapped_column(

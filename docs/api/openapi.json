@@ -1752,6 +1752,33 @@
         ]
       }
     },
+    "/api/v1/health/live": {
+      "get": {
+        "description": "Liveness probe: returns ``ok`` when the process is running.",
+        "operationId": "health_live",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Live",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness probe",
+        "tags": [
+          "v1",
+          "health"
+        ]
+      }
+    },
     "/api/v1/health/ready": {
       "get": {
         "description": "Readiness probe: checks DB (SELECT 1) and Redis (PING) with 2s timeouts.\n\nReturns ``200 {\"status\":\"ready\"}`` when both dependencies respond,\notherwise ``503`` listing only the dependency names that failed\n(no connection strings).",

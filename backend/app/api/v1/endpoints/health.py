@@ -30,8 +30,9 @@ router = APIRouter()
 
 @router.get(
     "/health/live",
-    include_in_schema=False,
+    tags=["health"],
     summary="Liveness probe",
+    operation_id="health_live",
     response_model=dict[str, str],
 )
 async def health_live() -> dict[str, str]:

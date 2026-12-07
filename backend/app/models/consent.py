@@ -5,7 +5,7 @@ from datetime import datetime
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import CheckConstraint, DateTime, Enum, Index, String, Uuid, func
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, Index, String, Uuid, func
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -51,7 +51,11 @@ class ConsentDocument(TimestampMixin, UUIDPrimaryKeyMixin, Base):
 class ConsentRecord(TimestampMixin, UUIDPrimaryKeyMixin, Base):
     __tablename__ = "consent_records"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
     consent_type: Mapped[ConsentType] = mapped_column(
         Enum(
             ConsentType,
@@ -103,7 +107,11 @@ class ConsentEvent(TimestampMixin, UUIDPrimaryKeyMixin, Base):
         ),
         nullable=False,
     )
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
     previous_decision: Mapped[str] = mapped_column(
         Enum("granted", "revoked", name="previous_decision"), nullable=False
     )

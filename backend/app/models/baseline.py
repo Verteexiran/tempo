@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import CheckConstraint, DateTime, Enum, String, Uuid
+from sqlalchemy import CheckConstraint, DateTime, Enum, ForeignKey, String, Uuid
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -19,7 +19,12 @@ class BaselineEntryMethod(StrEnum):
 class HealthBaseline(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "health_baselines"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False, unique=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        unique=True,
+    )
     height_cm: Mapped[float | None] = mapped_column(nullable=True)
     weight_kg: Mapped[float | None] = mapped_column(nullable=True)
     condition_heart: Mapped[bool] = mapped_column(default=False, nullable=False)
