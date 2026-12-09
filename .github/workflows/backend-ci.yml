@@ -48,7 +48,7 @@ jobs:
 
     env:
       APP_ENV: test
-      DATABASE_URL: postgresql+asyncpg://tempo:tempo_ci@localhost:5432/tempo
+      DATABASE_URL: postgresql+asyncpg://tempo:tempo_ci@localhost:5432/tempo_test
       TEST_DATABASE_URL: postgresql+asyncpg://tempo:tempo_ci@localhost:5432/tempo_test
       REDIS_URL: redis://localhost:6379/0
       JWT_SECRET: ci-only-jwt-secret-0123456789-abcdefghijklmnopqrstuvwxyz-0123456789-ABCDEF
