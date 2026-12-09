@@ -1,33 +1,34 @@
-Set-Location (Split-Path $PSScriptRoot -Parent)
-$ErrorActionPreference = 'Stop'
+# Runs the same checks as CI: ruff, ruff format, mypy, bare pytest. Exits non-zero on the first failure.
+$ErrorActionPreference = 'Continue'
+$Root = Split-Path $PSScriptRoot -Parent
+$Backend = Join-Path $Root 'backend'
+$Py = Join-Path $Backend '.venv\Scripts\python.exe'
+$Pytest = Join-Path $Backend '.venv\Scripts\pytest.exe'
+if (-not (Test-Path $Py)) { Write-Host 'backend\.venv is missing. Create it first (see backend\README.md).'; exit 2 }
 
-$python = Join-Path (Get-Location) 'backend\.venv\Scripts\python.exe'
-if (-not (Test-Path $python)) {
-    throw 'Backend virtual environment not found. Create backend\.venv and install backend development dependencies first.'
-}
-
-Push-Location backend
-try {
-    & $python -m ruff check .
-    if ($LASTEXITCODE -ne 0) {
-        throw "ruff check failed with exit code $LASTEXITCODE."
-    }
-
-    & $python -m ruff format --check .
-    if ($LASTEXITCODE -ne 0) {
-        throw "ruff format --check failed with exit code $LASTEXITCODE."
-    }
-
-    & $python -m mypy app
-    if ($LASTEXITCODE -ne 0) {
-        throw "mypy failed with exit code $LASTEXITCODE."
-    }
-
-    & $python -m pytest -q
-    if ($LASTEXITCODE -ne 0) {
-        throw "pytest failed with exit code $LASTEXITCODE."
+$envFile = Join-Path $Root '.env'
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        if ($_ -match '^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$') {
+            [Environment]::SetEnvironmentVariable($Matches[1], $Matches[2].Trim('"'), 'Process')
+        }
     }
 }
-finally {
-    Pop-Location
+
+Set-Location $Backend
+
+function Invoke-Check([string]$Label, [string]$Exe, [string[]]$CmdArgs) {
+    Write-Host ('>> ' + $Label)
+    & $Exe @CmdArgs
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host ('FAILED: ' + $Label + ' (exit code ' + $LASTEXITCODE + ')')
+        exit $LASTEXITCODE
+    }
 }
+
+Invoke-Check 'ruff check' $Py @('-m', 'ruff', 'check', '.')
+Invoke-Check 'ruff format --check' $Py @('-m', 'ruff', 'format', '--check', '.')
+Invoke-Check 'mypy' $Py @('-m', 'mypy', 'app')
+Invoke-Check 'pytest' $Pytest @('-q')
+Write-Host 'backend-verify: ALL CHECKS PASSED'
+exit 0

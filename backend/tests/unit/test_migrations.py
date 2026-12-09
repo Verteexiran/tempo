@@ -10,7 +10,7 @@ from alembic.migration import MigrationContext
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.db.base import Base
-from tests.conftest import BACKEND_DIR, TEST_DATABASE_URL
+from tests.support import BACKEND_DIR, TEST_DATABASE_URL
 
 
 @pytest.mark.asyncio

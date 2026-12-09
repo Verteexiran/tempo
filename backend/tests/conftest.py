@@ -12,7 +12,6 @@ import os
 import subprocess
 import sys
 from collections.abc import AsyncIterator
-from pathlib import Path
 
 import asyncpg
 import fakeredis.aioredis as fakeredis
@@ -27,32 +26,7 @@ from app.core.config import Settings
 from app.core.redis import get_redis
 from app.db.session import get_db
 from app.main import create_app
-
-BACKEND_DIR = Path(__file__).resolve().parents[1]
-
-
-def _read_env_file() -> dict[str, str]:
-    """Parse the repository-root .env (gitignored, real credentials)."""
-    env_path = BACKEND_DIR.parents[0] / ".env"
-    values: dict[str, str] = {}
-    if env_path.exists():
-        for raw in env_path.read_text(encoding="utf-8").splitlines():
-            line = raw.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            key, _, value = line.partition("=")
-            values[key.strip()] = value.strip().strip('"').strip("'")
-    return values
-
-
-_ROOT_ENV = _read_env_file()
-
-TEST_DATABASE_URL = (
-    _ROOT_ENV.get("TEST_DATABASE_URL") or os.environ.get("TEMPO_TEST_DATABASE_URL") or ""
-)
-TEST_REDIS_URL = (
-    _ROOT_ENV.get("REDIS_URL") or os.environ.get("TEMPO_REDIS_URL") or "redis://localhost:6379/0"
-)
+from tests.support import BACKEND_DIR, TEST_DATABASE_URL, TEST_REDIS_URL
 
 
 @pytest.fixture(scope="session")

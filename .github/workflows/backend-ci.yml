@@ -3,76 +3,93 @@ name: Backend CI
 on:
   push:
     paths:
-      - backend/**
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
-      - backend/**
-  workflow_dispatch:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  lint:
-    name: Lint
+  backend:
     runs-on: ubuntu-latest
-    container:
-      image: python:3.13-slim
+    timeout-minutes: 15
+
     services:
       postgres:
         image: postgres:16
-        ports:
-          - '5432:5432'
         env:
-          POSTGRES_USER: tempo_test
-          POSTGRES_PASSWORD: secret
-          POSTGRES_DB: tempo_test
+          POSTGRES_USER: tempo
+          POSTGRES_PASSWORD: tempo_ci
+          POSTGRES_DB: tempo
+        ports:
+          - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U tempo_test -d tempo_test"
+          --health-cmd "pg_isready -U tempo -d tempo"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
       redis:
         image: redis:7
         ports:
-          - '6379:6379'
+          - 6379:6379
         options: >-
           --health-cmd "redis-cli ping"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+
+    env:
+      APP_ENV: test
+      DATABASE_URL: postgresql+asyncpg://tempo:tempo_ci@localhost:5432/tempo
+      TEST_DATABASE_URL: postgresql+asyncpg://tempo:tempo_ci@localhost:5432/tempo_test
+      REDIS_URL: redis://localhost:6379/0
+      JWT_SECRET: ci-only-jwt-secret-0123456789-abcdefghijklmnopqrstuvwxyz-0123456789-ABCDEF
+      PHONE_HASH_PEPPER: ci-only-pepper-0123456789-abcdefghijklmnopqrstuvwxyz-0123456789
+      DATA_ENCRYPTION_KEY: abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ=
+      SMS_PROVIDER: mock
+      DEV_OTP_FIXTURE_ENABLED: "false"
+
+    defaults:
+      run:
+        working-directory: backend
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          fetch-depth: 0
-      - name: Cache pip
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: pip-${{ runner.os }}-${{ hashFiles('backend/pyproject.toml', 'backend/poetry.lock*') }}
-          restore-keys: |
-            pip-${{ runner.os }}-
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
       - name: Install dependencies
-        working-directory: backend
-        run: pip install .[dev]
-      - name: Ruff check
-        working-directory: backend
-        run: ruff check .
-      - name: Ruff format --check
-        working-directory: backend
-        run: ruff format --check .
-      - name: MyPy
-        working-directory: backend
-        run: mypy app
-      - name: Test with coverage
-        working-directory: backend
-        env:
-          DATABASE_URL: postgresql://tempo_test:secret@localhost:5432/tempo_test
-          REDIS_URL: redis://localhost:6379/0
-          SECRET_KEY: test-secret-key-do-not-use
-          JWT_SECRET: test-jwt-secret-do-not-use
-          ENVIRONMENT: test
         run: |
-          pip install pytest pytest-cov
-          pytest --cov=app --cov=fail-under=80
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Create test database
+        working-directory: .
+        run: PGPASSWORD=tempo_ci psql -h localhost -U tempo -d postgres -c "CREATE DATABASE tempo_test"
+
+      - name: Ruff lint
+        run: ruff check .
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Mypy
+        run: mypy app
+
+      - name: Apply migrations
+        run: alembic upgrade head
+
+      - name: Tests with coverage
+        run: pytest -q --cov=app --cov-report=term --cov-fail-under=80
