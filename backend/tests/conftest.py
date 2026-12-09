@@ -22,11 +22,40 @@ from sqlalchemy import text
 from sqlalchemy.engine.url import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 
-from app.core.config import Settings
-from app.core.redis import get_redis
-from app.db.session import get_db
-from app.main import create_app
-from tests.support import BACKEND_DIR, TEST_DATABASE_URL, TEST_REDIS_URL
+# Import tests.support before any app module so force_test_environment() pins
+# every database/Redis/env var to test values before app code is imported.
+from tests.support import (
+    BACKEND_DIR,
+    TEST_DATABASE_URL,
+    TEST_REDIS_URL,
+    assert_test_database,
+    force_test_environment,
+)
+
+# Force test database/env values before importing any app module so tests can
+# never read or touch the dev database.
+force_test_environment()
+
+from app.core import config as app_config  # noqa: E402
+from app.core.config import Settings  # noqa: E402
+from app.core.redis import get_redis  # noqa: E402
+from app.db.session import get_db  # noqa: E402
+from app.main import create_app  # noqa: E402
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _enforce_test_isolation() -> None:
+    """Clear the cached settings and verify every test targets the test database.
+
+    ``get_settings`` caches in a module global (no ``.cache_clear()``), so reset
+    it directly. This only affects the test process; production behaviour is
+    untouched.
+    """
+    app_config._settings_cache = None
+    settings = app_config.get_settings()
+    assert_test_database(settings.DATABASE_URL)
+    if settings.TEST_DATABASE_URL:
+        assert_test_database(settings.TEST_DATABASE_URL)
 
 
 @pytest.fixture(scope="session")
