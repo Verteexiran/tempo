@@ -57,13 +57,13 @@ export default function App() {
     return (
       <View testID="root" style={styles.root}>
         <Text variant="h1" color="white">
-          {fa.errorTitle}
+          {fa.errors.title}
         </Text>
         <Text variant="body" color="muted">
-          {fa.errorMessage}
+          {fa.errors.generic}
         </Text>
         <Text variant="caption" color="mint" onPress={() => setShowError(false)}>
-          {fa.errorRetry}
+          {fa.common.retry}
         </Text>
       </View>
     )
@@ -73,7 +73,7 @@ export default function App() {
     <View testID="root" style={styles.root}>
       {fontsLoaded ? (
         <Text variant="hero" color="white">
-          {fa.appName}
+          {fa.common.appName}
         </Text>
       ) : (
         <ActivityIndicator size="large" color={theme.colors.mint} />

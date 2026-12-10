@@ -23,7 +23,10 @@
     "react-native": "^0.79.3",
     "react-native-safe-area-context": "^5.11.1",
     "react-native-svg": "^15.16.2",
-    "vazirmatn": "^33.0.3"
+    "vazirmatn": "^33.0.3",
+    "i18next": "^23.16.5",
+    "react-i18next": "^15.1.4",
+    "zustand": "^4.5.5"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",

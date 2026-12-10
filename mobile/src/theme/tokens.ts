@@ -19,6 +19,7 @@ export const colors = {
   mintSoft: '#14392D',
   amber: '#E8C27A',
   danger: '#E58B8B',
+  overlay: 'rgba(0, 0, 0, 0.4)',
 } as const
 
 export type ColorName = keyof typeof colors
@@ -65,6 +66,7 @@ export const spacing = {
   rowPaddingVertical: 12,
   rowPaddingHorizontal: 16,
   rowGap: 10,
+  controlGap: 8,
 } as const
 
 export const radii = {
@@ -85,6 +87,31 @@ export const sizes = {
   iconSize: 20,
   iconStroke: 1.75,
   sparkline: { width: 48, height: 20, stroke: 1.5 },
+  // Overlays
+  bottomSheetHeight: 280,
+  bottomSheetBorderRadius: 16,
+  dialogWidth: 260,
+  dialogPadding: 20,
+  dialogBorderRadius: 16,
+  toastHeight: 52,
+  toastPaddingHorizontal: 16,
+  toastBorderRadius: 12,
+  toastDurationMs: 4000,
+  // Kit sizing used by existing components
+  badgeHeight: 24,
+  badgePaddingVertical: 4,
+  badgePaddingHorizontal: 8,
+  buttonMinHeight: 48,
+  check: 24,
+  toggleTrack: { width: 50, height: 28 },
+  toggleThumb: 20,
+  inputMinHeight: 48,
+  otpCell: 48,
+  otpCellGap: 8,
+  // Metrics
+  metricCellMinHeight: 82,
+  metricCellPadding: 12,
+  metricCellGap: 10,
 } as const
 
 export const borderWidths = {
