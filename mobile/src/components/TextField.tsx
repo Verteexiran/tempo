@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { StyleSheet, TextInput, TextInputChangeEventData, View, ViewStyle } from 'react-native'
+import { StyleSheet, TextInput, View, ViewStyle } from 'react-native'
 
 import { Text } from './Text'
 import { useInteractionState, interactionStyles } from './_interaction'
@@ -52,8 +52,8 @@ export function TextField({
   const { state, bind } = useInteractionState()
   const isDisabled = disabled || readOnly
 
-  const handleChangeText = (text: TextInputChangeEventData | string) => {
-    const raw = typeof text === 'string' ? text : text.text
+  const handleChangeText = (text: string) => {
+    const raw = text
     const normalized = normalizeDigits ? toLatinDigits(raw) : raw
     onChangeText(normalized)
   }

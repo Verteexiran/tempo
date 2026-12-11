@@ -16,7 +16,7 @@
 - [x] Consent-gated measurement and health timeline API
 - [x] Deterministic OpenAPI export and contract test
 
-### Phase 2: Mobile Foundation
+### Phase 2: Mobile Foundation ✅
 - Expo project setup
 - React Navigation structure
 - TanStack Query integration

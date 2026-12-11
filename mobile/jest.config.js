@@ -2,7 +2,13 @@ module.exports = {
   preset: 'jest-expo',
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/src/$1',
-    '^react-native/setup-env$': '<rootDir>/node_modules/react-native/jest/setup.js',
-    '^react-native/asset-registry$': '<rootDir>/node_modules/react-native/jest/setup.js',
+    '^expo-secure-store$': '<rootDir>/src/__mocks__/expo-secure-store.js',
+    '^expo-constants$': '<rootDir>/src/__mocks__/expo-constants.js',
+    '^expo-updates$': '<rootDir>/src/__mocks__/expo-updates.js',
+    '\\.(ttf)$': '<rootDir>/src/__mocks__/asset.js',
+
   },
+  transformIgnorePatterns: [
+    'node_modules/(?!(lucide-react-native|react-native-svg|@react-navigation|expo|@expo|react-native|@unform|@hookform|@react-native))',
+  ],
 }

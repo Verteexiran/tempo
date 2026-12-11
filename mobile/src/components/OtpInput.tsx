@@ -27,7 +27,7 @@ export function OtpInput({
   error,
   testID,
 }: OtpInputProps) {
-  const inputRefs = React.useRef<Array<TextInput | null>>(
+  const inputRefs = React.useRef<Array<React.ElementRef<typeof TextInput> | null>>(
     Array.from({ length: CELL_COUNT }, () => null),
   )
   const [focusIndex, setFocusIndex] = React.useState(0)
