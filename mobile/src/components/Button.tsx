@@ -4,7 +4,8 @@ import { ActivityIndicator, StyleSheet, TouchableOpacity, ViewStyle } from 'reac
 import { Text } from './Text'
 import { useInteractionState, interactionStyles } from './_interaction'
 
-import { radii, sizes, colors, ColorName } from '@/theme/tokens'
+import { radii, sizes, colors, spacing, ColorName } from '@/theme/tokens'
+import { t } from '@/i18n'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'destructive' | 'link'
 
@@ -73,9 +74,9 @@ export function Button({
     ...(border !== undefined ? { borderColor: colors[border], borderWidth: 1 } : {}),
   }
 
-  const pressedA11y = state.pressed ? '، در حال فشرده شدن' : ''
-  const busyA11y = busy ? '، در حال پردازش…' : ''
-  const disabledA11y = isDisabled && !busy ? '، غیرفعال' : ''
+  const pressedA11y = state.pressed ? `${t('common.separator')}${t('a11y.pressed')}` : ''
+  const busyA11y = busy ? `${t('common.separator')}${t('a11y.busy')}` : ''
+  const disabledA11y = isDisabled && !busy ? `${t('common.separator')}${t('a11y.disabled')}` : ''
 
   const computedAccessibilityLabel =
     accessibilityLabel ?? `${label}${pressedA11y}${busyA11y}${disabledA11y}`
@@ -103,5 +104,5 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
-  spinner: { marginRight: 8 },
+  spinner: { marginEnd: spacing.controlGap },
 })

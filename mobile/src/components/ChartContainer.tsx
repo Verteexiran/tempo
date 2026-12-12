@@ -128,10 +128,12 @@ function buildSummary(
     if (value !== undefined && value !== null) {
       parts.push(formatMeasurement(value, unit))
     }
-    if (source) parts.push(`منبع: ${source}`)
-    if (observedAt) parts.push(`آخرین به‌روزرسانی: ${observedAt.toLocaleString()}`)
+    if (source) parts.push(`${t('chart.source')}: ${source}`)
+    if (observedAt) {
+      parts.push(`${t('chart.lastUpdate')}: ${observedAt.toLocaleString()}`)
+    }
   }
-  return parts.join('، ')
+  return parts.join(t('common.separator'))
 }
 
 const styles = StyleSheet.create({

@@ -5,6 +5,7 @@ module.exports = {
     '^expo-secure-store$': '<rootDir>/src/__mocks__/expo-secure-store.js',
     '^expo-constants$': '<rootDir>/src/__mocks__/expo-constants.js',
     '^expo-updates$': '<rootDir>/src/__mocks__/expo-updates.js',
+    '^expo-splash-screen$': '<rootDir>/src/__mocks__/expo-splash-screen.js',
     '\\.(ttf)$': '<rootDir>/src/__mocks__/asset.js',
 
   },

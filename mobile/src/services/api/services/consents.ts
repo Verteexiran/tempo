@@ -30,8 +30,8 @@ export async function getConsentState(): Promise<ConsentStateResponse> {
   try {
     const response = await apiGet('/api/v1/consents')
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching consent state')
@@ -60,8 +60,8 @@ export async function updateConsent(
       source_screen_id: sourceScreenId,
     })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error updating consent')
@@ -78,8 +78,8 @@ export async function revokeConsent(
       source_screen_id: sourceScreenId,
     })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error revoking consent')

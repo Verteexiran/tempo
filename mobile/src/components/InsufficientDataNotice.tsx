@@ -25,7 +25,7 @@ export function InsufficientDataNotice({
     <View
       accessible
       accessibilityRole="none"
-      accessibilityLabel={[title, body].filter(Boolean).join('، ')}
+      accessibilityLabel={[title, body].filter(Boolean).join(t('common.separator'))}
       testID={testID}
       style={[styles.container, style]}>
       <Text variant="caption" color="subtle" style={styles.title}>

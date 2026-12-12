@@ -14,6 +14,7 @@ import { Text } from './Text'
 import { useToastStore } from './useToast'
 
 import { colors, radii, sizes, spacing, borderWidths } from '@/theme/tokens'
+import { t } from '@/i18n'
 
 export type ToastTone = 'success' | 'info' | 'warning' | 'error'
 
@@ -63,9 +64,9 @@ export function StatusBanner({ toast: propToast, onDismiss, testID, style }: Sta
     <View
       accessible
       accessibilityRole="alert"
-      accessibilityLabel={`${toast.type}، ${toast.message}`}
+      accessibilityLabel={`${toast.type}${t('common.separator')}${toast.message}`}
       testID={testID}
-      style={[styles.banner, { borderLeftColor: colors[colorName] }, style]}>
+      style={[styles.banner, { borderStartColor: colors[colorName] }, style]}>
       <View style={styles.iconContainer}>
         <Icon icon={IconComponent} size={sizes.iconSize} color={colorName} />
       </View>
@@ -77,7 +78,7 @@ export function StatusBanner({ toast: propToast, onDismiss, testID, style }: Sta
       <TouchableOpacity
         accessible
         accessibilityRole="button"
-        accessibilityLabel="بستن اعلان"
+        accessibilityLabel={t('a11y.closeNotification')}
         onPress={handleDismiss}
         testID={`${testID ? `${testID}-` : ''}dismiss`}
         style={styles.dismiss}>
@@ -101,7 +102,7 @@ const styles = StyleSheet.create({
     borderColor: colors.hairline,
   } as ViewStyle,
   iconContainer: {
-    marginRight: spacing.controlGap,
+    marginEnd: spacing.controlGap,
   },
   body: {
     flex: 1,

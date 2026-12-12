@@ -21,8 +21,8 @@ export async function getMetricFreshness(metricType: string): Promise<MetricFres
   try {
     const response = await apiGet(`/api/v1/health/freshness?metric=${metricType}`)
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching metric freshness')
@@ -48,14 +48,14 @@ export async function getHealthTimeline(
   next_cursor: string | null
 }> {
   try {
-    const params: Record<string, any> = {}
+    const params: Record<string, string> = {}
     if (cursor) params.cursor = cursor
     if (metricType) params.metric_type = metricType
 
     const response = await apiGet('/api/v1/health/timeline', { ...params })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching health timeline')

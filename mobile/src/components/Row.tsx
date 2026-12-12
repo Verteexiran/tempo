@@ -7,6 +7,7 @@ import { Icon } from './Icon'
 import { interactionStyles } from './_interaction'
 
 import { spacing, sizes } from '@/theme/tokens'
+import { t } from '@/i18n'
 
 interface RowProps {
   tile?: React.ReactNode
@@ -43,7 +44,9 @@ export function Row({
     <TouchableOpacity
       accessible
       accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? [name, desc].filter(Boolean).join('، ')}
+      accessibilityLabel={
+        accessibilityLabel ?? [name, desc].filter(Boolean).join(t('common.separator'))
+      }
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={handlePress}

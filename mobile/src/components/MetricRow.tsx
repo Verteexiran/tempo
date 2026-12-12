@@ -16,7 +16,7 @@ export type MetricStatus = 'good' | 'warn' | 'danger' | 'neutral'
 interface MetricRowProps {
   icon: React.ComponentType<LucideProps>
   name: string
-  value: number | string | null
+  value: number | string | null | undefined
   unit: string
   status?: MetricStatus
   reason?: string
@@ -71,7 +71,7 @@ export function MetricRow({
         accessibilityLabel ??
         [name, hasValue ? String(value) : t('metric.notAvailable'), reason]
           .filter(Boolean)
-          .join('، ')
+          .join(t('common.separator'))
       }
       accessibilityState={{ disabled }}
       disabled={disabled}

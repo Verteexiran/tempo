@@ -4,6 +4,7 @@ import { Modal, StyleSheet, TouchableWithoutFeedback, View, ViewStyle } from 're
 import { useBackHandler } from './_overlay'
 
 import { colors, radii, sizes, spacing } from '@/theme/tokens'
+import { t } from '@/i18n'
 
 interface BottomSheetProps {
   visible: boolean
@@ -41,7 +42,7 @@ export function BottomSheet({
       hardwareAccelerated>
       <TouchableWithoutFeedback
         accessible
-        accessibilityLabel="بستن صفحه پایین"
+        accessibilityLabel={t('a11y.bottomSheetCloseBackdrop')}
         accessibilityRole="button"
         onPress={handleBackdropPress}
         testID={`${testID ? `${testID}-` : ''}backdrop`}
@@ -50,7 +51,7 @@ export function BottomSheet({
           <View
             accessible
             accessibilityRole="none"
-            accessibilityLabel="صفحه پایین"
+            accessibilityLabel={t('a11y.bottomSheet')}
             style={[
               styles.sheet,
               {

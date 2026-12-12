@@ -14,6 +14,9 @@ import vazirmatnRegular from '../assets/fonts/Vazirmatn-Regular.ttf'
 import { RootStackNavigator } from './app/navigation/RootStackNavigator'
 import { queryClient } from './services/api/queries/queryClient'
 import './i18n'
+import { t } from './i18n'
+
+SplashScreen.preventAutoHideAsync()
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
@@ -38,7 +41,7 @@ export default function App() {
   if (fontError) {
     return (
       <View testID="font-error" style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <Text>بارگیری فونت با خطا مواجه شد.</Text>
+        <Text>{t('app.fontError')}</Text>
       </View>
     )
   }

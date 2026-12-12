@@ -23,9 +23,30 @@ export const fa = {
     notAvailable: 'در دسترس نیست.',
     unknown: 'نامشخص',
     retry: 'تلاش دوباره',
+    separator: '، ',
   },
   otp: {
     cell: 'کد ورود',
+  },
+  a11y: {
+    pressed: 'در حال فشرده شدن',
+    busy: 'در حال پردازش…',
+    disabled: 'غیرفعال',
+    focused: 'فوکوس شده',
+    loading: 'در حال بارگذاری',
+    bottomSheetCloseBackdrop: 'بستن صفحه پایین',
+    bottomSheet: 'صفحه پایین',
+    closeNotification: 'بستن اعلان',
+  },
+  chart: {
+    source: 'منبع',
+    lastUpdate: 'آخرین به‌روزرسانی',
+  },
+  registry: {
+    notImplemented: 'این صفحه هنوز پیاده‌سازی نشده است.',
+  },
+  app: {
+    fontError: 'بارگیری فونت با خطا مواجه شد.',
   },
   status: {
     idle: 'غیرفعال',

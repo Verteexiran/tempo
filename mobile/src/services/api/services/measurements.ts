@@ -48,8 +48,8 @@ export async function createMeasurement(
   try {
     const response = await apiPost('/api/v1/measurements', measurement)
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error creating measurement')
@@ -65,14 +65,14 @@ export async function getMeasurements(
   next_cursor: string | null
 }> {
   try {
-    const params: Record<string, any> = {}
+    const params: Record<string, string> = {}
     if (cursor) params.cursor = cursor
     if (metricType) params.metric_type = metricType
 
     const response = await apiGet('/api/v1/measurements', { ...params })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching measurements')
@@ -84,8 +84,8 @@ export async function getMeasurement(id: string): Promise<MeasurementResponse> {
   try {
     const response = await apiGet(`/api/v1/measurements/${id}`)
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching measurement')
@@ -104,8 +104,8 @@ export async function correctMeasurement(
       value_secondary: valueSecondary,
     })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error correcting measurement')
@@ -117,8 +117,8 @@ export async function deleteMeasurement(id: string): Promise<{ detail: string }>
   try {
     const response = await apiDelete(`/api/v1/measurements/${id}`)
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error deleting measurement')
@@ -144,8 +144,8 @@ export async function batchSyncMeasurements(
   try {
     const response = await apiPost('/api/v1/measurements/batch', { items })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error batch syncing measurements')

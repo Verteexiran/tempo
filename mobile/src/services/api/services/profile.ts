@@ -22,8 +22,8 @@ export async function getProfile(): Promise<AuthenticatedUserResponse> {
   try {
     const response = await apiGet('/api/v1/profile')
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching profile')
@@ -35,8 +35,8 @@ export async function updateProfile(update: ProfileUpdate): Promise<Authenticate
   try {
     const response = await apiPut('/api/v1/profile', update)
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error updating profile')
@@ -44,12 +44,12 @@ export async function updateProfile(update: ProfileUpdate): Promise<Authenticate
 }
 
 // Get baseline health data
-export async function getBaseline(): Promise<any> {
+export async function getBaseline(): Promise<Record<string, unknown>> {
   try {
     const response = await apiGet('/api/v1/profile/baseline')
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error fetching baseline')
@@ -57,12 +57,14 @@ export async function getBaseline(): Promise<any> {
 }
 
 // Update baseline health data
-export async function updateBaseline(update: any): Promise<any> {
+export async function updateBaseline(
+  update: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
   try {
     const response = await apiPut('/api/v1/profile/baseline', update)
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error updating baseline')

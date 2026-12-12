@@ -5,6 +5,7 @@ import { Text } from './Text'
 
 import { colors, radii, sizes, spacing } from '@/theme/tokens'
 import { formatRelative } from '@/i18n/formatters'
+import { t } from '@/i18n'
 
 interface StaleDataBadgeProps {
   source: string
@@ -24,7 +25,7 @@ export function StaleDataBadge({ source, observedAt, testID, style }: StaleDataB
     <View
       accessible
       accessibilityRole="text"
-      accessibilityLabel={`${source}، ${age}`}
+      accessibilityLabel={`${source}${t('common.separator')}${age}`}
       testID={testID}
       style={[styles.badge, style]}>
       <Text variant="caption" color="subtle" style={styles.dot} />
@@ -50,7 +51,7 @@ const styles = StyleSheet.create({
     height: sizes.statusDot,
     borderRadius: radii.pill,
     backgroundColor: colors.subtle,
-    marginRight: spacing.controlGap,
+    marginEnd: spacing.controlGap,
   },
   text: {},
 })

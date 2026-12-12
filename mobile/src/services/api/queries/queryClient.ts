@@ -121,9 +121,9 @@ export function createApiMutation<TError = unknown, TData = unknown, TVariables 
         }
 
         return { status: 'succeeded' as const, data: result.data }
-      } catch (error: any) {
+      } catch (error: unknown) {
         if (options.onError) {
-          options.onError(error)
+          options.onError(error as TError)
         }
         return { status: 'failed' as const, error }
       }

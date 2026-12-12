@@ -40,8 +40,8 @@ export async function requestOTP(
   try {
     const response = await apiPost('/api/v1/auth/otp/request', { phone, intent })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error requesting OTP')
@@ -57,8 +57,8 @@ export async function verifyOTP(
   try {
     const response = await apiPost('/api/v1/auth/otp/verify', { phone, code, device })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error verifying OTP')
@@ -72,8 +72,8 @@ export async function refreshAccessToken(
   try {
     const response = await apiPost('/api/v1/auth/refresh', { refresh_token: refreshToken })
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error refreshing token')
@@ -85,8 +85,8 @@ export async function logout(): Promise<{ detail: string }> {
   try {
     const response = await apiPost('/api/v1/auth/logout', {})
     return response
-  } catch (error: any) {
-    if (error.code) {
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
       throw error // ApiError
     }
     throw new Error('Network error logging out')

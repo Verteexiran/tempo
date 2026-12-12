@@ -36,7 +36,7 @@ export function EmptyState({
     <View
       accessible
       accessibilityRole="none"
-      accessibilityLabel={[title, body].filter(Boolean).join('، ')}
+      accessibilityLabel={[title, body].filter(Boolean).join(t('common.separator'))}
       testID={testID}
       style={[styles.container, style]}>
       <View style={styles.iconWrapper}>

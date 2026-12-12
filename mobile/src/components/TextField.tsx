@@ -6,6 +6,7 @@ import { useInteractionState, interactionStyles } from './_interaction'
 
 import { radii, sizes, colors } from '@/theme/tokens'
 import { toLatinDigits } from '@/i18n/digits'
+import { t } from '@/i18n'
 
 export type KeyboardType =
   'default' | 'numeric' | 'phone-pad' | 'email-address' | 'password' | 'number-pad'
@@ -67,11 +68,11 @@ export function TextField({
       label,
       hint,
       showError ? errorText : undefined,
-      state.focused ? 'فوکوس شده' : undefined,
-      isDisabled ? 'غیرفعال' : undefined,
+      state.focused ? t('a11y.focused') : undefined,
+      isDisabled ? t('a11y.disabled') : undefined,
     ]
       .filter(Boolean)
-      .join('، ')
+      .join(t('common.separator'))
 
   const inputStyle: ViewStyle = {
     minHeight: sizes.inputMinHeight,

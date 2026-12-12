@@ -53,7 +53,7 @@ export function Toggle({
           <View
             style={[
               styles.thumb,
-              { left: value ? sizes.toggleTrack.width - sizes.toggleThumb : 0 },
+              { start: value ? sizes.toggleTrack.width - sizes.toggleThumb : 0 },
             ]}
           />
         </View>

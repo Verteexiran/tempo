@@ -2,6 +2,7 @@ import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 
 import { fa } from '../../i18n/fa'
+import { colors } from '../../theme/tokens'
 
 import { getScreenConfig } from './registry'
 
@@ -20,8 +21,8 @@ export function MainTabsNavigator() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#BCEFD3',
-        tabBarInactiveTintColor: '#A9C7B8',
+        tabBarActiveTintColor: colors.mint,
+        tabBarInactiveTintColor: colors.subtle,
       }}>
       <Tab.Screen
         name="home"

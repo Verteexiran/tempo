@@ -1,131 +1,151 @@
-// TEMPO: useAsyncAction hook
-// Runs an async function and exposes status (idle|pending|processing|succeeded|failed|retryable|cancelled|partial),
-// error (ApiError|NetworkError), run, retry, cancel.
-// Success is set ONLY from the resolved authoritative result.
+// TEMPO: useAsyncAction
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type AsyncStatus =
   'idle' | 'pending' | 'processing' | 'succeeded' | 'failed' | 'retryable' | 'cancelled' | 'partial'
 
-export interface ApiError {
+export interface AsyncFailure {
   code: string
   message: string
-  // preserve arbitrary server error data; never log raw values
-  [key: string]: unknown
+  retryable: boolean
+  status?: number
+  fieldErrors?: Record<string, string[]>
+  retryAfterSeconds?: number
 }
 
-export interface NetworkError {
-  name: string
-  message: string
+function asRecord(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {}
+}
+
+export function toAsyncFailure(err: unknown): AsyncFailure {
+  const rec = asRecord(err)
+  const status = typeof rec.status === 'number' ? rec.status : undefined
+  const text =
+    typeof rec.detail === 'string' ? rec.detail : typeof rec.message === 'string' ? rec.message : ''
+  const isNetwork =
+    rec.name === 'NetworkError' || rec.retryable === true || /network request failed/i.test(text)
+  let code = 'UNKNOWN'
+  if (isNetwork) code = 'NETWORK_OFFLINE'
+  else if (typeof rec.code === 'string' && rec.code !== '') code = rec.code
+  const retryable =
+    isNetwork || status === 408 || status === 429 || (status !== undefined && status >= 500)
+  const failure: AsyncFailure = { code, message: text, retryable }
+  if (status !== undefined) failure.status = status
+  if (typeof rec.retryAfterSeconds === 'number') failure.retryAfterSeconds = rec.retryAfterSeconds
+  const rawFieldErrors = rec.fieldErrors
+  if (typeof rawFieldErrors === 'object' && rawFieldErrors !== null) {
+    const fieldErrors: Record<string, string[]> = {}
+    for (const [key, value] of Object.entries(rawFieldErrors as Record<string, unknown>)) {
+      if (Array.isArray(value)) {
+        fieldErrors[key] = value.filter((item): item is string => typeof item === 'string')
+      }
+    }
+    failure.fieldErrors = fieldErrors
+  }
+  return failure
+}
+
+interface AsyncState<R> {
+  status: AsyncStatus
+  result: R | undefined
+  failure: AsyncFailure | null
 }
 
 export interface UseAsyncActionOptions<R> {
-  /** Async function that returns the authoritative result */
-  asyncFn: () => Promise<R>
-  /** Called when the async operation succeeds with the authoritative result */
-  onSuccess?: (result: R) => void
-  /** Called when the async operation fails with an ApiError */
-  onError?: (error: ApiError) => void
-  /** Called when the async operation fails with a NetworkError */
-  onNetworkError?: (error: NetworkError) => void
-  /** Called when the operation is retried */
-  onRetry?: () => void
-  /** Called when the operation is cancelled */
-  onCancel?: () => void
+  classify?: (result: R) => 'succeeded' | 'partial'
 }
 
-/**
- * Runs an async function and exposes status, error, and control methods.
- * - Status vocabulary: idle | pending | processing | succeeded | failed | retryable | cancelled | partial
- * - Success is set ONLY from the resolved authoritative result
- */
-export function useAsyncAction<R>(options: UseAsyncActionOptions<R>) {
-  const { asyncFn, onSuccess, onError, onNetworkError, onRetry, onCancel } = options
+export function useAsyncAction<A extends unknown[], R>(
+  fn: (signal: AbortSignal, ...args: A) => Promise<R>,
+  options?: UseAsyncActionOptions<R>,
+) {
+  const [state, setState] = useState<AsyncState<R>>({
+    status: 'idle',
+    result: undefined,
+    failure: null,
+  })
+  const fnRef = useRef(fn)
+  const optionsRef = useRef(options)
+  const runIdRef = useRef(0)
+  const inFlightRef = useRef(false)
+  const controllerRef = useRef<AbortController | null>(null)
+  const lastArgsRef = useRef<A | null>(null)
+  const mountedRef = useRef(true)
 
-  const [status, setStatus] = useState<AsyncStatus>('idle')
-  const [error, setError] = useState<ApiError | NetworkError | null>(null)
-  const abortControllerRef = useRef<AbortController | null>(null)
-  const lastErrorRef = useRef<ApiError | NetworkError | null>(null)
+  useEffect(() => {
+    fnRef.current = fn
+    optionsRef.current = options
+  })
 
-  const run = useCallback(async () => {
-    if (status === 'processing') return
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      controllerRef.current?.abort()
+    }
+  }, [])
 
-    setStatus('pending')
-    setError(null)
-    lastErrorRef.current = null
-
-    const abortController = new AbortController()
-    abortControllerRef.current = abortController
-
+  const run = useCallback(async (...args: A): Promise<R | undefined> => {
+    if (inFlightRef.current) return undefined
+    runIdRef.current += 1
+    const runId = runIdRef.current
+    inFlightRef.current = true
+    lastArgsRef.current = args
+    const controller = new AbortController()
+    controllerRef.current = controller
+    setState({ status: 'pending', result: undefined, failure: null })
     try {
-      setStatus('processing')
-      const result = await asyncFn()
-      setStatus('succeeded')
-      onSuccess?.(result)
+      const result = await fnRef.current(controller.signal, ...args)
+      if (runId !== runIdRef.current || controller.signal.aborted) return undefined
+      const kind = optionsRef.current?.classify?.(result) ?? 'succeeded'
+      if (mountedRef.current) setState({ status: kind, result, failure: null })
       return result
     } catch (err: unknown) {
-      // Check if cancelled
-      if (abortController.signal.aborted) {
-        setStatus('cancelled')
-        onCancel?.()
-        return undefined
+      if (runId !== runIdRef.current || controller.signal.aborted) return undefined
+      const failure = toAsyncFailure(err)
+      if (mountedRef.current) {
+        setState({
+          status: failure.retryable ? 'retryable' : 'failed',
+          result: undefined,
+          failure,
+        })
       }
-
-      const error = err as { code?: string; message?: string; name?: string }
-      lastErrorRef.current = error.code
-        ? { code: error.code, message: error.message || 'Unknown error' }
-        : { code: 'NETWORK_ERROR', message: error.message || 'Network error occurred' }
-
-      // Distinguish between API errors and network errors
-      if (error.code !== undefined) {
-        // API-level error (server returned a response with an error code)
-        const apiError: ApiError = {
-          code: error.code,
-          message: error.message || 'Unknown error',
-        }
-        setError(apiError)
-        onError?.(apiError)
-        setStatus('failed')
-      } else {
-        // Network error (no response, timeout, etc.)
-        const networkError: NetworkError = {
-          name: 'NetworkError',
-          message: error.message || 'Network error occurred',
-        }
-        setError(networkError)
-        onNetworkError?.(networkError)
-        setStatus('failed')
-      }
+      return undefined
     } finally {
-      // Only reset to idle if not already in a terminal status
-      // (succeeded, failed, retryable, cancelled should persist)
-      if (
-        status !== 'succeeded' &&
-        status !== 'failed' &&
-        status !== 'retryable' &&
-        status !== 'cancelled'
-      ) {
-        setStatus('idle')
-      }
+      if (runId === runIdRef.current) inFlightRef.current = false
     }
-  }, [asyncFn, onSuccess, onError, onNetworkError, onCancel, status])
+  }, [])
 
-  const retry = useCallback(() => {
-    setStatus('pending')
-    setError(null)
-    lastErrorRef.current = null
-    run()
-    onRetry?.()
-  }, [run, onRetry])
+  const retry = useCallback(async (): Promise<R | undefined> => {
+    const args = lastArgsRef.current
+    if (args === null) return undefined
+    return run(...args)
+  }, [run])
 
   const cancel = useCallback(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort()
-    }
-    setStatus('cancelled')
-    onCancel?.()
-  }, [onCancel])
+    if (!inFlightRef.current) return
+    runIdRef.current += 1
+    controllerRef.current?.abort()
+    inFlightRef.current = false
+    if (mountedRef.current) setState({ status: 'cancelled', result: undefined, failure: null })
+  }, [])
 
-  return { status, error, run, retry, cancel }
+  const reset = useCallback(() => {
+    runIdRef.current += 1
+    controllerRef.current?.abort()
+    inFlightRef.current = false
+    if (mountedRef.current) setState({ status: 'idle', result: undefined, failure: null })
+  }, [])
+
+  return {
+    status: state.status,
+    result: state.result,
+    failure: state.failure,
+    isBusy: state.status === 'pending' || state.status === 'processing',
+    run,
+    retry,
+    cancel,
+    reset,
+  }
 }

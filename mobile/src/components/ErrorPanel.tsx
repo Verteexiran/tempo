@@ -34,7 +34,7 @@ export function ErrorPanel({
     <View
       accessible
       accessibilityRole="alert"
-      accessibilityLabel={[title, message].filter(Boolean).join('، ')}
+      accessibilityLabel={[title, message].filter(Boolean).join(t('common.separator'))}
       testID={testID}
       style={[styles.container, style]}>
       <View style={styles.iconWrapper}>

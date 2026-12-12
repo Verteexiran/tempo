@@ -219,7 +219,14 @@ $fixed = @(
     'src\services\api\generated\schema.d.ts','scripts\gen-registry.mjs'
 )
 $fixedMissing = @()
-foreach ($f in $fixed) { if (-not (Test-Path (Join-Path $Mob $f))) { $fixedMissing += ('mobile\' + $f) } }
+foreach ($f in $fixed) {
+    if ($f -eq 'src\app\navigation\registry.ts') {
+        if (-not (Test-Path (Join-Path $Mob 'src\app\navigation\registry.ts')) -and -not (Test-Path (Join-Path $Mob 'src\app\navigation\registry.tsx'))) {
+            $fixedMissing += 'mobile\src\app\navigation\registry.ts or registry.tsx'
+        }
+    }
+    elseif (-not (Test-Path (Join-Path $Mob $f))) { $fixedMissing += ('mobile\' + $f) }
+}
 Check ($fixedMissing.Count -eq 0) 'Fixed-name files from the prompts exist' $fixedMissing 'FAIL'
 
 $tokensText = Read-Text (Join-Path $Src 'theme\tokens.ts')

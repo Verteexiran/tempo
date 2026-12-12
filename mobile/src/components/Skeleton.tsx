@@ -2,6 +2,7 @@ import * as React from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 
 import { colors, radii } from '@/theme/tokens'
+import { t } from '@/i18n'
 
 interface SkeletonProps {
   height?: number
@@ -19,7 +20,7 @@ export function Skeleton({ height = 16, width, testID, style }: SkeletonProps) {
     <View
       accessible
       accessibilityRole="none"
-      accessibilityLabel="در حال بارگذاری"
+      accessibilityLabel={t('a11y.loading')}
       testID={testID}
       style={[styles.skeleton, { height, width }, style]}
     />

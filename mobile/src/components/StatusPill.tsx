@@ -64,6 +64,6 @@ const styles = StyleSheet.create({
     borderWidth: borderWidths.hairline,
     paddingHorizontal: spacing.controlGap,
   },
-  dot: { marginRight: spacing.controlGap },
+  dot: { marginEnd: spacing.controlGap },
   text: {},
 })

@@ -17,11 +17,11 @@
 - [x] Deterministic OpenAPI export and contract test
 
 ### Phase 2: Mobile Foundation ✅
-- Expo project setup
-- React Navigation structure
-- TanStack Query integration
-- Zustand state management
-- Vazirmatn font integration
+- [x] Expo project setup
+- [x] React Navigation structure
+- [x] TanStack Query integration
+- [x] Zustand state management
+- [x] Vazirmatn font integration
 
 ### Phase 3: Onboarding (A-00 to A-11)
 - A-00: App Launch & Session Check

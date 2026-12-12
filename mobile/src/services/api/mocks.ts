@@ -34,9 +34,23 @@ export interface MockMeasurement {
   value_secondary?: number | null
 }
 
+interface MockMeasurementInput {
+  metric_type: string
+  value: number
+  unit: string
+  observed_at: string
+  entry_method?: string
+  source_type?: string
+  source_id?: string | null
+  provenance?: Record<string, unknown>
+  quality?: string
+  schema_version?: string
+  tz_offset_minutes?: number
+}
+
 // Mock data storage (in-memory for dev)
 const mockMeasurementsStore = new Map<string, MockMeasurement>()
-const mockDataStore = new Map<string, any>()
+const mockDataStore = new Map<string, unknown>()
 
 // Generate mock measurement ID
 function generateMockId(): string {
@@ -53,7 +67,7 @@ mockDataStore.set('otp_request', (phone: string, intent: 'signup' | 'login') => 
 
 mockDataStore.set(
   'otp_verify',
-  (phone: string, code: string, device: any, intent: 'signup' | 'login' = 'login') => {
+  (phone: string, code: string, device: unknown, intent: 'signup' | 'login' = 'login') => {
     return {
       access_token: 'mock_access_token_' + Math.random().toString(36).substr(2, 16),
       expires_in: 3600,
@@ -110,7 +124,7 @@ mockDataStore.set('onboarding_advance', (toState: string) => {
 })
 
 // Mock: Measurement create
-mockDataStore.set('measurement_create', (measurement: any) => {
+mockDataStore.set('measurement_create', (measurement: MockMeasurementInput) => {
   const id = generateMockId()
   const mockMeasurement: MockMeasurement = {
     id,
@@ -141,12 +155,12 @@ mockDataStore.set('measurements_list', (cursor?: string, metricType?: string) =>
   let filtered = items
 
   if (metricType) {
-    filtered = filtered.filter((m: any) => m.metric_type === metricType)
+    filtered = filtered.filter((m) => m.metric_type === metricType)
   }
 
   // Sort by observed_at descending (newest first)
   filtered = filtered.sort(
-    (a: any, b: any) => new Date(b.observed_at).getTime() - new Date(a.observed_at).getTime(),
+    (a, b) => new Date(b.observed_at).getTime() - new Date(a.observed_at).getTime(),
   )
 
   return {
@@ -187,7 +201,7 @@ mockDataStore.set('measurement_delete', (id: string) => {
 })
 
 // Mock: Batch sync
-mockDataStore.set('batch_sync', (items: any[]) => {
+mockDataStore.set('batch_sync', (items: unknown[]) => {
   const results = items.map(() => ({ status: 'succeeded', reason: null }))
   return {
     items: results,
@@ -215,11 +229,11 @@ mockDataStore.set('health_timeline', (cursor?: string, metricType?: string) => {
   let filtered = items
 
   if (metricType) {
-    filtered = filtered.filter((m: any) => m.metric_type === metricType)
+    filtered = filtered.filter((m) => m.metric_type === metricType)
   }
 
   filtered = filtered.sort(
-    (a: any, b: any) => new Date(b.observed_at).getTime() - new Date(a.observed_at).getTime(),
+    (a, b) => new Date(b.observed_at).getTime() - new Date(a.observed_at).getTime(),
   )
 
   return {

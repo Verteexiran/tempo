@@ -1,6 +1,8 @@
 import React from 'react'
 import { Text, View } from 'react-native'
 
+import { t } from '../../i18n'
+
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
 
 import type { ComponentType } from 'react'
@@ -28,7 +30,7 @@ function createPlaceholderScreen(screenId: ScreenId): ComponentType<Record<strin
           accessibilityRole="alert"
           testID="release-not-implemented"
           style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text>این صفحه هنوز پیاده‌سازی نشده است.</Text>
+          <Text>{t('registry.notImplemented')}</Text>
         </View>
       )
     }

@@ -48,6 +48,25 @@ export function OtpInput({
 
   const handleChangeText = (index: number) => (text: string) => {
     const normalized = toLatinDigits(text)
+    const pastedDigits = normalized.replace(/[^0-9]/g, '')
+    if (pastedDigits.length > 1) {
+      const next = code.split('')
+      pastedDigits
+        .slice(0, CELL_COUNT)
+        .split('')
+        .forEach((digit, pastedIndex) => {
+          next[pastedIndex] = digit
+        })
+      const nextStr = next.join('').replace(/[^0-9]/g, '')
+      onChange(nextStr.padEnd(CELL_COUNT, '').slice(0, CELL_COUNT))
+      if (nextStr.length >= CELL_COUNT) {
+        onComplete?.(nextStr.slice(0, CELL_COUNT))
+        focusCell(CELL_COUNT - 1)
+      } else {
+        focusCell(Math.min(index + pastedDigits.length, CELL_COUNT - 1))
+      }
+      return
+    }
     const digit = normalized.replace(/[^0-9]/g, '').slice(0, 1)
     const next = code.split('')
     next[index] = digit
