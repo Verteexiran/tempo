@@ -199,6 +199,31 @@ export const fa = {
     consentSaveError: 'ثبت انتخاب‌های رضایت انجام نشد. لطفاً دوباره تلاش کنید.',
     consentVersionsUnavailable: 'نسخه اسناد رضایت در دسترس نیست. لطفاً دوباره تلاش کنید.',
   },
+  // A-06 — Basic Profile Details
+  a06: {
+    title: 'اطلاعات پایه پروفایل',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    displayNameLabel: 'نام نمایشی',
+    displayNamePlaceholder: 'نامی که در TEMPO دیده می‌شود',
+    displayNameRequired: 'وارد کردن نام الزامی است',
+    displayNameMaxLength: 'نام باید حداکثر ۶۰ نویسه باشد',
+    birthDateLabel: 'تاریخ تولد (اختیاری)',
+    birthDatePlaceholder: '۱۳۸۰/۰۱/۰۱',
+    birthDateErrorInvalid: 'تاریخ تولد معتبر نیست',
+    birthDateErrorFuture: 'تاریخ تولد نمی‌تواند در آینده باشد',
+    birthDateErrorAge: 'سن باید بین ۰ و ۱۲۰ سال باشد',
+    sexLabel: 'جنسیت (اختیاری)',
+    sexNotSelected: 'انتخاب نشده',
+    sexFemale: 'زن',
+    sexMale: 'مرد',
+    sexPreferNotToSay: 'ترجیح نمی‌گویم',
+    sexPrefer_not_to_say: 'ترجیح نمی‌گویم',
+    saveProfile: 'ذخیره و ادامه',
+    later: 'بعداً تکمیل می‌کنم',
+    saveError: 'ذخیره اطلاعات انجام نشد',
+    retry: 'تلاش دوباره',
+    nameError: 'لطفاً نام خود را وارد کنید',
+  } as const,
 } as const
 
 export type Strings = typeof fa
