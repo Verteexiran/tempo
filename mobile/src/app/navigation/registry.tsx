@@ -2,10 +2,23 @@ import React from 'react'
 import { Text, View } from 'react-native'
 
 import { t } from '../../i18n'
+import { A00SplashScreen } from '../../features/auth/screens/A00SplashScreen'
+import { A01WelcomeScreen } from '../../features/auth/screens/A01WelcomeScreen'
+import { A02LanguageScreen } from '../../features/auth/screens/A02LanguageScreen'
+import { A03MobileNumberScreen } from '../../features/auth/screens/A03MobileNumberScreen'
+import { A04OtpVerificationScreen } from '../../features/auth/screens/A04OtpVerificationScreen'
 
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
 
 import type { ComponentType } from 'react'
+
+const realScreens: Partial<Record<ScreenId, ComponentType<Record<string, never>>>> = {
+  'A-00': A00SplashScreen,
+  'A-01': A01WelcomeScreen,
+  'A-02': A02LanguageScreen,
+  'A-03': A03MobileNumberScreen,
+  'A-04': A04OtpVerificationScreen,
+}
 
 export type TabId =
   'home' | 'health' | 'assistant' | 'family' | 'profile' | 'auth' | 'devices' | 'other'
@@ -66,7 +79,7 @@ export const screenRegistry = Object.fromEntries(
     return [
       id,
       {
-        component: createPlaceholderScreen(id),
+        component: realScreens[id] ?? createPlaceholderScreen(id),
         module: config.module,
         tab,
         presentation: prefix === 'A' || prefix === 'SOS' ? 'stack' : 'tab',

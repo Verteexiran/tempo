@@ -17,6 +17,8 @@ interface OtpInputProps {
   error?: string
   testID?: string
   accessibilityLabel?: string
+  /** Optional explicit test IDs for the six cells (e.g. otpDigit1..otpDigit6). */
+  cellTestIds?: ReadonlyArray<string>
 }
 
 export function OtpInput({
@@ -26,6 +28,7 @@ export function OtpInput({
   disabled = false,
   error,
   testID,
+  cellTestIds,
 }: OtpInputProps) {
   const inputRefs = React.useRef<Array<React.ElementRef<typeof TextInput> | null>>(
     Array.from({ length: CELL_COUNT }, () => null),
@@ -120,7 +123,7 @@ export function OtpInput({
                     error: !!error,
                   }),
                 ]}
-                testID={`${testID ? `${testID}-` : ''}cell-${index + 1}`}
+                testID={cellTestIds?.[index] ?? `${testID ? `${testID}-` : ''}cell-${index + 1}`}
                 autoFocus={index === 0 && !disabled && !cellValue}
               />
             </View>

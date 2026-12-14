@@ -348,3 +348,11 @@ export function formatMeasurement(
   const valueStr = typeof value === 'number' ? String(value) : value
   return `${toLatinDigits(valueStr)} ${unit}`
 }
+
+export function maskIranianMobile(phone: string): string {
+  const digits = toLatinDigits(phone).replace(/\D/g, '')
+  const nationalNumber = digits.startsWith('98') ? digits.slice(2) : digits
+  const mobile = nationalNumber.startsWith('0') ? nationalNumber.slice(1) : nationalNumber
+  if (!/^9\d{9}$/.test(mobile)) return phone
+  return `+98${mobile.slice(0, 3)}***${mobile.slice(-4)}`
+}

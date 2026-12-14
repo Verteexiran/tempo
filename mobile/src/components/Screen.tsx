@@ -6,12 +6,14 @@ interface ScreenProps {
   children: React.ReactNode
   scroll?: boolean
   contentContainerStyle?: ViewStyle
+  testID?: string
 }
 
-export function Screen({ children, scroll = false, contentContainerStyle }: ScreenProps) {
+export function Screen({ children, scroll = false, contentContainerStyle, testID }: ScreenProps) {
+  const rootTestID = testID ?? 'screen'
   if (scroll) {
     return (
-      <SafeAreaView testID="screen" style={styles.safeArea}>
+      <SafeAreaView testID={rootTestID} style={styles.safeArea}>
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={[styles.padding, contentContainerStyle]}
@@ -23,8 +25,8 @@ export function Screen({ children, scroll = false, contentContainerStyle }: Scre
     )
   }
   return (
-    <SafeAreaView testID="screen" style={styles.safeArea}>
-      <View style={[styles.page, styles.padding]} testID="screen-content">
+    <SafeAreaView testID={rootTestID} style={styles.safeArea}>
+      <View style={[styles.page, styles.padding]} testID={`${rootTestID}-content`}>
         {children}
       </View>
     </SafeAreaView>

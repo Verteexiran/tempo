@@ -6,6 +6,7 @@
 |    | 12/10/2026 | Android debug build attempted after `expo prebuild`; Gradle 9.4.1 failed to resolve `com.android.tools.build:gradle:9.2.1` and reported Kotlin metadata incompatibility (2.2/2.3 vs 2.0). | mobile | open |
 |    | 12/12/2026 | Android debug build final attempt: Gradle failed to resolve `com.android.tools.build:gradle:9.2.1` from Google/Maven repositories. One allowed `npx expo install --fix` attempt then failed npm ERESOLVE: `openapi-typescript@7.13.0` requires TypeScript `^5.x`, while project has `typescript@~6.0.3`. | mobile | open |
 |    |      |      |       |        |
+|    | 12/12/2026 | A-02 English is disabled in v1 (Persian-only). Confirm with product. | mobile | open |
 |    |      |      |       |        |
 |    |      |      |       |        |
 |    |      |      |       |        |

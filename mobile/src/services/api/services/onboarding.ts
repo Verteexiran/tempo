@@ -17,6 +17,10 @@ export type OnboardingAdvance = {
     | 'completed'
 }
 
+export type OnboardingState = {
+  state: string
+}
+
 // Advance onboarding state
 export async function advanceOnboarding(
   toState: OnboardingAdvance['to_state'],
@@ -29,6 +33,19 @@ export async function advanceOnboarding(
       throw error // ApiError
     }
     throw new Error('Network error advancing onboarding')
+  }
+}
+
+// Get current onboarding state for the authenticated user
+export async function getOnboardingState(): Promise<{ state: string }> {
+  try {
+    const response = await apiGet<{ state: string }>('/api/v1/onboarding/state')
+    return response
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
+      throw error // ApiError
+    }
+    throw new Error('Network error getting onboarding state')
   }
 }
 

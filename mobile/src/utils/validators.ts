@@ -22,6 +22,13 @@ export function normalizeIranianMobile(input: string): string | null {
   return /^9\d{9}$/.test(rest) ? `0${rest}` : null
 }
 
+/** Convert a normalized Iranian mobile (09XXXXXXXXX) to E.164 (+989XXXXXXXXX). */
+export function toE164(local: string): string | null {
+  const normalized = normalizeIranianMobile(local)
+  if (normalized === null) return null
+  return `+98${normalized.slice(1)}`
+}
+
 export function normalizeOtp(input: string): string | null {
   const digits = toLatinDigits(input).trim()
   return /^\d{6}$/.test(digits) ? digits : null
