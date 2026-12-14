@@ -7,9 +7,12 @@ import { A01WelcomeScreen } from '../../features/auth/screens/A01WelcomeScreen'
 import { A02LanguageScreen } from '../../features/auth/screens/A02LanguageScreen'
 import { A03MobileNumberScreen } from '../../features/auth/screens/A03MobileNumberScreen'
 import { A04OtpVerificationScreen } from '../../features/auth/screens/A04OtpVerificationScreen'
+import { A06ProfileScreen } from '../../features/onboarding/screens/A06ProfileScreen'
 import { A05ConsentsScreen } from '../../features/onboarding/screens/A05ConsentsScreen'
 import { A07HealthBaselineScreen } from '../../features/onboarding/screens/A07HealthBaselineScreen'
 import { A08PermissionsPrimerScreen } from '../../features/onboarding/screens/A08PermissionsPrimerScreen'
+import { A09DeviceIntroScreen } from '../../features/onboarding/screens/A09DeviceIntroScreen'
+import { A10ReadinessScreen } from '../../features/onboarding/screens/A10ReadinessScreen'
 
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
 
@@ -22,8 +25,11 @@ const realScreens: Partial<Record<ScreenId, ComponentType<Record<string, never>>
   'A-03': A03MobileNumberScreen,
   'A-04': A04OtpVerificationScreen,
   'A-05': A05ConsentsScreen,
+  'A-06': A06ProfileScreen,
   'A-07': A07HealthBaselineScreen,
   'A-08': A08PermissionsPrimerScreen,
+  'A-09': A09DeviceIntroScreen,
+  'A-10': A10ReadinessScreen,
 }
 
 export type TabId =

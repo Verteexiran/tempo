@@ -267,6 +267,44 @@ export const fa = {
     resultBlocked: 'دسترسی مسدود است',
     resultUnavailable: 'دسترسی در دسترس نیست',
   },
+
+  // A-09 — Device Connection Introduction
+  a09: {
+    title: 'مقدمه اتصال دستگاه',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    explanation: 'منابع داده و راه‌های اتصال دستگاه یا پلتفرم سلامت.',
+    phonePlatformLabel: 'پلتفرم سلامت گوشی',
+    phonePlatformDesc: 'داده‌های در دسترس سیستم‌عامل',
+    wearableLabel: 'ساعت یا مچ‌بند',
+    wearableDesc: 'فهرست مدل‌های بررسی‌شده در نسخه عملیاتی',
+    addDevice: 'افزودن دستگاه',
+    continueWithoutDevice: 'ادامه بدون دستگاه',
+    notConnected: 'دستگاه متصل نیست',
+    advanceError: 'راه‌اندازی با خطا مواجه شد. لطفاً دوباره تلاش کنید.',
+  },
+
+  // A-10 — Initial Data Readiness Check
+  a10: {
+    title: 'بررسی اولیه داده',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    sourceLabel: 'منبع داده ثبت شده',
+    permissionLabel: 'مجوز منبع فعال',
+    qualityLabel: 'کیفیت داده تأیید شده',
+    checkAgain: 'بررسی دوباره',
+    continueInsufficient: 'ادامه با داده ناکافی',
+    checking: 'در حال بررسی داده‌ها…',
+    sourceConnected: 'منبع داده موجود است',
+    sourceMissing: 'منبع داده‌ای ثبت نشده است',
+    permissionActive: 'مجوز فعال است',
+    permissionDenied: 'مجوز منبع فعال نیست',
+    qualityConfirmed: 'کیفیت داده تأیید شده است',
+    qualityMissing: 'کیفیت داده تأیید نشده است',
+    qualityStale: 'داده قدیمی است، تازگی تایید نشده',
+    readyTitle: 'داده‌ها تایید شدند',
+    readyBody: 'منبع، مجوز و کیفیت داده تأیید شدند.',
+    noScoreTitle: 'بینش قطعی در دسترس نیست',
+    noScoreBody: 'منبع، زمان، واحد و کیفیت داده باید تأیید شوند قبل از تولید بینش.',
+  },
 } as const
 
 export type Strings = typeof fa

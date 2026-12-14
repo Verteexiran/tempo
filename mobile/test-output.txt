@@ -1,0 +1,2545 @@
+node.exe : FAIL src/features/onboa
+rding/__tests__/A10ReadinessScreen
+.test.tsx
+At E:\Tempo\mobile\node_modules\.b
+in\jest.ps1:24 char:5
++     & "node$exe"  
+"$basedir/../jest/bin/jest.js" 
+$args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : Not 
+   Specified: (FAIL src/featur..  
+  .Screen.test.tsx:String) [],    
+ RemoteException
+    + FullyQualifiedErrorId : Nat 
+   iveCommandError
+ 
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/featu
+res/onboarding/__tests__/A10Readin
+essScreen.test.tsx:7:1)
+
+PASS src/features/onboarding/__tes
+ts__/A09DeviceIntroScreen.test.tsx
+PASS src/components/form/__tests__
+/forms.test.tsx
+PASS src/features/auth/screens/__t
+ests__/A03MobileNumberScreen.test.
+tsx
+PASS src/features/onboarding/__tes
+ts__/A08PermissionsPrimerScreen.te
+st.tsx
+PASS src/components/__tests__/Metr
+ics.test.tsx
+PASS src/features/auth/screens/__t
+ests__/A00SplashScreen.test.tsx
+PASS src/components/form/__tests__
+/FormSelect.test.tsx
+PASS src/features/auth/screens/__t
+ests__/A04OtpVerificationScreen.te
+st.tsx
+PASS src/components/__tests__/Numb
+erWithUnit.test.tsx
+PASS src/services/api/__tests__/cl
+ient.test.ts
+PASS src/utils/__tests__/useAsyncA
+ction.test.ts
+PASS src/components/__tests__/Butt
+onTextFieldOtp.test.tsx
+PASS src/features/onboarding/scree
+ns/__tests__/A05ConsentsScreen.tes
+t.tsx
+PASS src/i18n/__tests__/formatters
+.test.ts
+FAIL src/app/navigation/__tests__/
+registry.test.tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/__tests__/registry.test.
+tsx:6:1)
+
+PASS src/app/navigation/__tests__/
+authGuard.test.ts
+PASS src/components/__tests__/Text
+.test.tsx
+FAIL src/features/onboarding/__tes
+ts__/A06ProfileScreen.test.tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/useNavigation.ts:3:1)
+      at Object.require (src/featu
+res/onboarding/screens/A06ProfileS
+creen.tsx:10:1)
+      at Object.require (src/featu
+res/onboarding/__tests__/A06Profil
+eScreen.test.tsx:6:1)
+
+FAIL src/features/onboarding/__tes
+ts__/A07HealthBaselineScreen.test.
+tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/useNavigation.ts:3:1)
+      at Object.require (src/featu
+res/onboarding/screens/A07HealthBa
+selineScreen.tsx:10:1)
+      at Object.require (src/featu
+res/onboarding/__tests__/A07Health
+BaselineScreen.test.tsx:6:1)
+
+PASS src/features/auth/screens/__t
+ests__/A02LanguageScreen.test.tsx
+PASS src/services/api/__tests__/se
+cureStorage.test.ts
+PASS src/utils/__tests__/validator
+s.test.ts
+PASS src/services/__tests__/permis
+sions.test.ts
+PASS src/features/auth/store/__tes
+ts__/sessionStore.test.ts
+PASS ./App.test.tsx
+PASS src/components/__tests__/no-h
+ardcoded-colors.test.ts
+PASS src/domain/__tests__/preferen
+ces.test.ts
+PASS 
+src/i18n/__tests__/digits.test.ts
+PASS src/features/auth/store/__tes
+ts__/authIntentStore.test.ts
+PASS 
+src/i18n/__tests__/typing.test.ts
+PASS src/services/api/__tests__/mo
+ckFlag.test.ts
+PASS src/__tests__/guards.test.ts
+FAIL src/__tests__/splash.test.ts
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/RootStackNavigator.tsx:5
+:1)
+      at Object.require 
+(src/App.tsx:14:1)
+      at Object.require 
+(src/__tests__/splash.test.ts:3:1)
+
+A worker process has failed to 
+exit gracefully and has been 
+force exited. This is likely 
+caused by tests leaking due to 
+improper teardown. Try running 
+with --detectOpenHandles to find 
+leaks. Active timers can also 
+cause this, ensure that .unref() 
+was called on them.
+Summary of all failing tests
+FAIL src/features/onboarding/__tes
+ts__/A10ReadinessScreen.test.tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/featu
+res/onboarding/__tests__/A10Readin
+essScreen.test.tsx:7:1)
+
+FAIL src/app/navigation/__tests__/
+registry.test.tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/__tests__/registry.test.
+tsx:6:1)
+
+FAIL src/features/onboarding/__tes
+ts__/A06ProfileScreen.test.tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/useNavigation.ts:3:1)
+      at Object.require (src/featu
+res/onboarding/screens/A06ProfileS
+creen.tsx:10:1)
+      at Object.require (src/featu
+res/onboarding/__tests__/A06Profil
+eScreen.test.tsx:6:1)
+
+FAIL src/features/onboarding/__tes
+ts__/A07HealthBaselineScreen.test.
+tsx
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/useNavigation.ts:3:1)
+      at Object.require (src/featu
+res/onboarding/screens/A07HealthBa
+selineScreen.tsx:10:1)
+      at Object.require (src/featu
+res/onboarding/__tests__/A07Health
+BaselineScreen.test.tsx:6:1)
+
+FAIL src/__tests__/splash.test.ts
+  ΓùÅ Test suite failed to run
+
+    SyntaxError: E:\Tempo\mobile\s
+rc\features\onboarding\hooks\useA1
+0Readiness.ts: Unexpected token, 
+expected "," (39:5)
+
+    [0m [90m 37 |[39m
+     [90m 38 |[39m 
+[36mconst[39m 
+labelKeyMap[33m:[39m [33mRecord
+[39m[33m<[39m[33mLabelKey[39m
+[33m,[39m string[33m>[39m 
+[33m=[39m {
+    [31m[1m>[22m[39m[90m 39 
+|[39m   a10[33m.[39msourceLabel
+[33m:[39m 
+[32m'Source'[39m[33m,[39m
+     [90m    |[39m      
+[31m[1m^[22m[39m
+     [90m 40 |[39m   a10[33m.[
+39mpermissionLabel[33m:[39m 
+[32m'Permission'[39m[33m,[39m
+     [90m 41 |[39m   a10[33m.[
+39mqualityLabel[33m:[39m 
+[32m'Quality'[39m[33m,[39m
+     [90m 42 |[39m   a10[33m.[
+39mcheckAgain[33m:[39m 
+[32m'Check 
+Again'[39m[33m,[39m[0m
+
+    [0m [90m 11 |[39m 
+[36mimport[39m { [33mText[39m 
+} [36mfrom[39m 
+[32m'@/components/Text'[39m
+     [90m 12 |[39m 
+[36mimport[39m { 
+useAppNavigation } [36mfrom[39m 
+[32m'@/app/navigation/useNavigati
+on'[39m
+    [31m[1m>[22m[39m[90m 13 
+|[39m [36mimport[39m { 
+useA10Readiness } [36mfrom[39m 
+[32m'@/features/onboarding/hooks/u
+seA10Readiness'[39m
+     [90m    |[39m 
+[31m[1m^[22m[39m
+     [90m 14 |[39m 
+[36mimport[39m { t } 
+[36mfrom[39m [32m'@/i18n'[39m
+     [90m 15 |[39m 
+[36mimport[39m { 
+colors[33m,[39m 
+borderWidths[33m,[39m 
+radii[33m,[39m spacing } 
+[36mfrom[39m 
+[32m'@/theme/tokens'[39m
+     [90m 16 |[39m[0m
+
+      at constructor (node_modules
+/@babel/parser/src/parse-error.ts:
+96:45)
+      at TypeScriptParserMixin.toP
+arseError [as raise] (node_modules
+/@babel/parser/src/tokenizer/index
+.ts:1564:19)
+      at 
+TypeScriptParserMixin.raise [as 
+unexpected] (node_modules/@babel/p
+arser/src/tokenizer/index.ts:1604:
+16)
+      at 
+TypeScriptParserMixin.unexpected 
+[as expect] (node_modules/@babel/p
+arser/src/parser/util.ts:168:12)
+      at 
+TypeScriptParserMixin.expect [as 
+parseObjectLike] (node_modules/@ba
+bel/parser/src/parser/expression.t
+s:2194:14)
+      at TypeScriptParserMixin.par
+seObjectLike [as parseExprAtom] (n
+ode_modules/@babel/parser/src/pars
+er/expression.ts:1283:21)
+      at TypeScriptParserMixin.par
+seExprAtom [as 
+parseExprSubscripts] (node_modules
+/@babel/parser/src/parser/expressi
+on.ts:809:23)
+      at TypeScriptParserMixin.par
+seExprSubscripts [as parseUpdate] 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:788:21)
+      at 
+TypeScriptParserMixin.parseUpdate 
+(node_modules/@babel/parser/src/pa
+rser/expression.ts:750:23)
+      at TypeScriptParserMixin.par
+seMaybeUnary (node_modules/@babel/
+parser/src/plugins/typescript/inde
+x.ts:4272:20)
+      at TypeScriptParserMixin.par
+seMaybeUnary [as 
+parseMaybeUnaryOrPrivate] (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:437:14)
+      at TypeScriptParserMixin.par
+seMaybeUnaryOrPrivate [as 
+parseExprOps] (node_modules/@babel
+/parser/src/parser/expression.ts:4
+49:23)
+      at TypeScriptParserMixin.par
+seExprOps (node_modules/@babel/par
+ser/src/parser/expression.ts:404:2
+3)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:4600:22)
+      at TypeScriptParserMixin.par
+seMaybeConditional (node_modules/@
+babel/parser/src/parser/expression
+.ts:310:21)
+      at TypeScriptParserMixin.par
+seMaybeAssign [as 
+tsParseMaybeAssign] (node_modules/
+@babel/parser/src/plugins/typescri
+pt/index.ts:4099:22)
+      at TypeScriptParserMixin.tsP
+arseMaybeAssign [as 
+parseMaybeAssign] (node_modules/@b
+abel/parser/src/plugins/typescript
+/index.ts:3919:21)
+      at parseMaybeAssign (node_mo
+dules/@babel/parser/src/parser/exp
+ression.ts:259:12)
+      at 
+TypeScriptParserMixin.callback 
+[as allowInAnd] (node_modules/@bab
+el/parser/src/parser/expression.ts
+:3313:16)
+      at 
+TypeScriptParserMixin.allowInAnd 
+[as parseMaybeAssignAllowIn] (node
+_modules/@babel/parser/src/parser/
+expression.ts:258:17)
+      at TypeScriptParserMixin.par
+seMaybeAssignAllowIn [as 
+parseVar] (node_modules/@babel/par
+ser/src/parser/statement.ts:1650:1
+8)
+      at 
+TypeScriptParserMixin.parseVar (no
+de_modules/@babel/parser/src/parse
+r/statement.ts:1309:10)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/plugins/typescript/in
+dex.ts:3215:33)
+      at TypeScriptParserMixin.par
+seVarStatement (node_modules/@babe
+l/parser/src/parser/statement.ts:6
+53:21)
+      at TypeScriptParserMixin.par
+seStatementContent (node_modules/@
+babel/parser/src/plugins/typescrip
+t/index.ts:3350:20)
+      at TypeScriptParserMixin.par
+seStatementContent [as 
+parseStatementLike] (node_modules/
+@babel/parser/src/parser/statement
+.ts:522:17)
+      at TypeScriptParserMixin.par
+seStatementLike [as 
+parseModuleItem] (node_modules/@ba
+bel/parser/src/parser/statement.ts
+:459:17)
+      at TypeScriptParserMixin.par
+seModuleItem [as 
+parseBlockOrModuleBlockBody] (node
+_modules/@babel/parser/src/parser/
+statement.ts:1506:16)
+      at TypeScriptParserMixin.par
+seBlockOrModuleBlockBody [as 
+parseBlockBody] (node_modules/@bab
+el/parser/src/parser/statement.ts:
+1480:10)
+      at TypeScriptParserMixin.par
+seBlockBody [as parseProgram] (nod
+e_modules/@babel/parser/src/parser
+/statement.ts:241:10)
+      at TypeScriptParserMixin.par
+seProgram [as parseTopLevel] (node
+_modules/@babel/parser/src/parser/
+statement.ts:215:25)
+      at TypeScriptParserMixin.par
+seTopLevel (node_modules/@babel/pa
+rser/src/parser/index.ts:83:25)
+      at 
+TypeScriptParserMixin.parse (node_
+modules/@babel/parser/src/plugins/
+typescript/index.ts:4806:20)
+      at parse (node_modules/@babe
+l/parser/src/index.ts:86:38)
+      at parser (node_modules/@bab
+el/core/src/parser/index.ts:29:19)
+          at parser.next 
+(<anonymous>)
+      at normalizeFile (node_modul
+es/@babel/core/src/transformation/
+normalize-file.ts:49:24)
+          at normalizeFile.next 
+(<anonymous>)
+      at run (node_modules/@babel/
+core/src/transformation/index.ts:4
+1:36)
+          at run.next 
+(<anonymous>)
+      at transform (node_modules/@
+babel/core/src/transform.ts:29:20)
+          at transform.next 
+(<anonymous>)
+      at evaluateSync (node_module
+s/gensync/index.js:251:28)
+      at sync (node_modules/gensyn
+c/index.js:89:14)
+      at fn (node_modules/@babel/c
+ore/src/errors/rewrite-stack-trace
+.ts:99:14)
+      at transformSync (node_modul
+es/@babel/core/src/transform.ts:66
+:52)
+      at Object.require (src/featu
+res/onboarding/screens/A10Readines
+sScreen.tsx:13:1)
+      at Object.require (src/app/n
+avigation/registry.tsx:15:1)
+      at Object.require (src/app/n
+avigation/RootStackNavigator.tsx:5
+:1)
+      at Object.require 
+(src/App.tsx:14:1)
+      at Object.require 
+(src/__tests__/splash.test.ts:3:1)
+
+
+Test Suites: 5 failed, 29 passed, 
+34 total
+Tests:       153 passed, 153 total
+Snapshots:   0 total
+Time:        4.209 s
