@@ -8,6 +8,7 @@ import { A02LanguageScreen } from '../../features/auth/screens/A02LanguageScreen
 import { A03MobileNumberScreen } from '../../features/auth/screens/A03MobileNumberScreen'
 import { A04OtpVerificationScreen } from '../../features/auth/screens/A04OtpVerificationScreen'
 import { A05ConsentsScreen } from '../../features/onboarding/screens/A05ConsentsScreen'
+import { A07HealthBaselineScreen } from '../../features/onboarding/screens/A07HealthBaselineScreen'
 
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
 
@@ -20,6 +21,7 @@ const realScreens: Partial<Record<ScreenId, ComponentType<Record<string, never>>
   'A-03': A03MobileNumberScreen,
   'A-04': A04OtpVerificationScreen,
   'A-05': A05ConsentsScreen,
+  'A-07': A07HealthBaselineScreen,
 }
 
 export type TabId =

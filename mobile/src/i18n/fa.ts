@@ -164,16 +164,16 @@ export const fa = {
   },
   // A-05 — Consents & Data Permissions
   a05: {
-    accountTerms: ' رضایت-name_الحساب',
-    accountTermsDescription: 'شرط_های_كلي و_توافق-name',
-    mandatoryAccountTerms: 'ضروري - نمی‌توان_بدونه_آن_پيشرفت_كرد',
-    fullTerms: 'متن_كامـل_رضایت',
+    accountTerms: 'شرایط حساب',
+    accountTermsDescription: 'شرایط کلی و توافق‌نامه',
+    mandatoryAccountTerms: 'ضروری - نمی‌توان بدون آن پیشرفت کرد',
+    fullTerms: 'متن کامل رضایت‌نامه',
     // Optional consent labels
-    healthData: 'داده_های_سلامت',
-    deviceConnection: 'اتصال_دستگاه',
-    aiAnalysis: 'تحليل_هوش_مصنوعي',
-    notifications: 'اعلان_ها',
-    familySharing: 'اشتراک_خانواده',
+    healthData: 'داده‌های سلامت',
+    deviceConnection: 'اتصال دستگاه',
+    aiAnalysis: 'تحلیل هوش مصنوعی',
+    notifications: 'اعلان‌ها',
+    familySharing: 'اشتراک خانواده',
     title: 'رضایت‌ها و مجوزهای داده',
     subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
     explanation: 'هر رضایت جداگانه است و می‌توانید انتخاب‌های اختیاری را بعداً تغییر دهید.',
@@ -224,6 +224,31 @@ export const fa = {
     retry: 'تلاش دوباره',
     nameError: 'لطفاً نام خود را وارد کنید',
   } as const,
+
+  // A-07 — Health Baseline
+  a07: {
+    title: 'خط پایه سلامت',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    baselineHeightLabel: 'قد',
+    baselineHeightPlaceholder: 'مثلاً ۱۷۵',
+    baselineHeightHint: 'سانتیمتر',
+    baselineWeightLabel: 'وزن',
+    baselineWeightPlaceholder: 'مثلاً ۷۰',
+    baselineWeightHint: 'کیلوگرم',
+    condHeartLabel: 'بیماری قلب',
+    condHeartYes: 'دارم',
+    condSleepLabel: 'کاهش کیفیت خواب',
+    condSleepYes: 'دارم',
+    condDiabetesLabel: 'دیابت',
+    condDiabetesYes: 'دارم',
+    condOtherLabel: 'سایر بیماری‌ها',
+    condOtherYes: 'دارم',
+    condOtherHint: 'تنها در حالت محلی ذخیره می‌شود',
+    saveBaseline: 'ذخیره و ادامه',
+    notNow: 'خیر، فعلاً نه',
+    heightErrorInvalid: 'قد نامعتبر است',
+    weightErrorInvalid: 'وزن نامعتبر است',
+  },
 } as const
 
 export type Strings = typeof fa
