@@ -249,6 +249,24 @@ export const fa = {
     heightErrorInvalid: 'قد نامعتبر است',
     weightErrorInvalid: 'وزن نامعتبر است',
   },
+
+  // A-08 — Permissions Primer
+  a08: {
+    title: 'مقدمه مجوزها',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    explanation: 'مجوزهای سیستم‌عامل از رضایت درون‌برنامه جداگانه است.',
+    primerHealthLabel: 'دسترسی داده سلامت',
+    primerActivityLabel: 'دسترسی فعالیت',
+    permNotificationsLabel: 'اعلان‌ها',
+    permLocationLabel: 'موقعیت مکانی (اختیاری)',
+    grantPrimer: 'ثبت انتخاب‌های مجوز',
+    continueLimitedAccess: 'ادامه با دسترسی محدود',
+    osSeparateNote: 'مجوزهای سیستم‌عامل فارسی',
+    resultGranted: 'دسترسی اعطا شد',
+    resultDenied: 'دسترسی رد شد',
+    resultBlocked: 'دسترسی مسدود است',
+    resultUnavailable: 'دسترسی در دسترس نیست',
+  },
 } as const
 
 export type Strings = typeof fa

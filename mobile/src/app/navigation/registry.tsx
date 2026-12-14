@@ -9,6 +9,7 @@ import { A03MobileNumberScreen } from '../../features/auth/screens/A03MobileNumb
 import { A04OtpVerificationScreen } from '../../features/auth/screens/A04OtpVerificationScreen'
 import { A05ConsentsScreen } from '../../features/onboarding/screens/A05ConsentsScreen'
 import { A07HealthBaselineScreen } from '../../features/onboarding/screens/A07HealthBaselineScreen'
+import { A08PermissionsPrimerScreen } from '../../features/onboarding/screens/A08PermissionsPrimerScreen'
 
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
 
@@ -22,6 +23,7 @@ const realScreens: Partial<Record<ScreenId, ComponentType<Record<string, never>>
   'A-04': A04OtpVerificationScreen,
   'A-05': A05ConsentsScreen,
   'A-07': A07HealthBaselineScreen,
+  'A-08': A08PermissionsPrimerScreen,
 }
 
 export type TabId =

@@ -9,6 +9,11 @@ export default {
   android: {
     package: ANDROID_PACKAGE_ID,
     supportsRtl: true,
+    permissions: [
+      'android.permission.POST_NOTIFICATIONS',
+      'android.permission.ACTIVITY_RECOGNITION',
+      'android.permission.ACCESS_COARSE_LOCATION',
+    ],
   },
   plugins: [['expo-dev-client', {}]],
   extra: {
