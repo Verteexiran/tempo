@@ -1,32 +1,27 @@
 // Onboarding service module - thin wrappers from the OpenAPI schema
 
 import type { ApiError } from '@/services/api/client'
+import type { components, paths } from '@/services/api/generated/schema'
 
 import { apiPost, apiGet } from '@/services/api/client'
 
-// Types from the API schema
-export type OnboardingAdvance = {
-  to_state:
-    | 'not_started'
-    | 'consents'
-    | 'profile'
-    | 'baseline'
-    | 'permissions'
-    | 'devices'
-    | 'readiness'
-    | 'completed'
-}
-
-export type OnboardingState = {
-  state: string
-}
+export type OnboardingAdvance = components['schemas']['OnboardingAdvance']
+export type OnboardingState =
+  paths['/api/v1/onboarding/state']['get']['responses'][200]['content']['application/json'] & {
+    state: string
+  }
+type OnboardingAdvanceResponse =
+  paths['/api/v1/onboarding/advance']['post']['responses'][200]['content']['application/json']
 
 // Advance onboarding state
 export async function advanceOnboarding(
   toState: OnboardingAdvance['to_state'],
-): Promise<{ status: string }> {
+): Promise<OnboardingAdvanceResponse> {
   try {
-    const response = await apiPost('/api/v1/onboarding/advance', { to_state: toState })
+    const response = await apiPost<OnboardingAdvanceResponse, OnboardingAdvance>(
+      '/api/v1/onboarding/advance',
+      { to_state: toState },
+    )
     return response
   } catch (error: unknown) {
     if (typeof error === 'object' && error !== null && 'code' in error) {
@@ -37,9 +32,9 @@ export async function advanceOnboarding(
 }
 
 // Get current onboarding state for the authenticated user
-export async function getOnboardingState(): Promise<{ state: string }> {
+export async function getOnboardingState(): Promise<OnboardingState> {
   try {
-    const response = await apiGet<{ state: string }>('/api/v1/onboarding/state')
+    const response = await apiGet<OnboardingState>('/api/v1/onboarding/state')
     return response
   } catch (error: unknown) {
     if (typeof error === 'object' && error !== null && 'code' in error) {

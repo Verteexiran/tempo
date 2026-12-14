@@ -162,6 +162,43 @@ export const fa = {
     resendDisabledCountdown: 'امکان ارسال مجدد پس از {seconds} ثانیه',
     devTestOnlyHint: 'کد تایید آزمایشی (فقط در محیط توسعه)',
   },
+  // A-05 — Consents & Data Permissions
+  a05: {
+    accountTerms: ' رضایت-name_الحساب',
+    accountTermsDescription: 'شرط_های_كلي و_توافق-name',
+    mandatoryAccountTerms: 'ضروري - نمی‌توان_بدونه_آن_پيشرفت_كرد',
+    fullTerms: 'متن_كامـل_رضایت',
+    // Optional consent labels
+    healthData: 'داده_های_سلامت',
+    deviceConnection: 'اتصال_دستگاه',
+    aiAnalysis: 'تحليل_هوش_مصنوعي',
+    notifications: 'اعلان_ها',
+    familySharing: 'اشتراک_خانواده',
+    title: 'رضایت‌ها و مجوزهای داده',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    explanation: 'هر رضایت جداگانه است و می‌توانید انتخاب‌های اختیاری را بعداً تغییر دهید.',
+    accountTermsTitle: 'شرایط حساب',
+    accountTermsPurpose: 'پذیرش شرایط حساب برای ایجاد و استفاده از حساب کاربری ضروری است.',
+    required: 'ضروری',
+    requiredTermsError: 'برای ادامه، پذیرش شرایط حساب ضروری است.',
+    healthDataTitle: 'داده‌های سلامت',
+    healthDataPurpose: 'اجازه استفاده از داده‌های سلامت در قابلیت‌های سلامت تمپو.',
+    deviceConnectionTitle: 'اتصال دستگاه',
+    deviceConnectionPurpose:
+      'اجازه استفاده از داده‌های دستگاه‌های متصل؛ مجوز سیستم‌عامل جداگانه است.',
+    aiAnalysisTitle: 'تحلیل هوشمند',
+    aiAnalysisPurpose: 'اجازه استفاده از داده‌ها برای تحلیل‌های دستیار هوشمند.',
+    notificationsTitle: 'اعلان‌ها و یادآورها',
+    notificationsPurpose: 'اجازه استفاده از اعلان‌ها و یادآورها؛ مجوز سیستم‌عامل جداگانه است.',
+    familySharingTitle: 'اشتراک‌گذاری با خانواده',
+    familySharingPurpose: 'اجازه اشتراک‌گذاری داده‌های انتخاب‌شده با اعضای خانواده.',
+    optional: 'اختیاری',
+    saveAndContinue: 'ثبت انتخاب‌ها و ادامه',
+    viewFullTerms: 'مشاهده متن کامل رضایت',
+    consentLoadError: 'دریافت انتخاب‌های رضایت با خطا مواجه شد.',
+    consentSaveError: 'ثبت انتخاب‌های رضایت انجام نشد. لطفاً دوباره تلاش کنید.',
+    consentVersionsUnavailable: 'نسخه اسناد رضایت در دسترس نیست. لطفاً دوباره تلاش کنید.',
+  },
 } as const
 
 export type Strings = typeof fa
