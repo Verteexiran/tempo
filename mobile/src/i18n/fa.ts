@@ -305,6 +305,19 @@ export const fa = {
     noScoreTitle: 'بینش قطعی در دسترس نیست',
     noScoreBody: 'منبع، زمان، واحد و کیفیت داده باید تأیید شوند قبل از تولید بینش.',
   },
+  // A-11 — Onboarding Complete
+  a11: {
+    title: 'تکمیل راه‌اندازی',
+    subtitle: 'ثبت‌نام و راه‌اندازی اولیه',
+    phoneLabel: 'شماره موبایل',
+    displayNameLabel: 'نام_display',
+    deviceStateLabel: 'وضعیت دستگاه',
+    aiPermissionLabel: 'مجوز تحلیل هوش مصنوعی',
+    notSet: 'ثبت نشده',
+    goToDashboard: 'رفتن به داشبورد',
+    success: 'تکمیل موفق',
+    failure: 'تکمیل با خطا',
+    retry: 'تلاش مجدد',
+  },
 } as const
-
 export type Strings = typeof fa

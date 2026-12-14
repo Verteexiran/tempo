@@ -12,6 +12,8 @@ export type OnboardingState =
   }
 type OnboardingAdvanceResponse =
   paths['/api/v1/onboarding/advance']['post']['responses'][200]['content']['application/json']
+export type OnboardingCompleteResponse =
+  paths['/api/v1/onboarding/complete']['post']['responses'][200]['content']['application/json']
 
 // Advance onboarding state
 export async function advanceOnboarding(
@@ -41,6 +43,20 @@ export async function getOnboardingState(): Promise<OnboardingState> {
       throw error // ApiError
     }
     throw new Error('Network error getting onboarding state')
+  }
+}
+
+export async function completeOnboarding(): Promise<OnboardingCompleteResponse> {
+  try {
+    return await apiPost<OnboardingCompleteResponse, Record<string, never>>(
+      '/api/v1/onboarding/complete',
+      {},
+    )
+  } catch (error: unknown) {
+    if (typeof error === 'object' && error !== null && 'code' in error) {
+      throw error // ApiError
+    }
+    throw new Error('Network error completing onboarding')
   }
 }
 
