@@ -85,6 +85,8 @@ describe('Screen Registry - real screens (not PlaceholderScreen)', () => {
       ['A-06', 'save-profile'],
       ['A-09', 'dvc-03-row'],
       ['A-10', 'checkSource'],
+      ['H-00', 'navigate-H-01'],
+      ['H-06', 'sync-now'],
     ]
     for (const [id, realChildTestId] of cases) {
       const config = getScreenConfig(id)

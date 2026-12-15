@@ -14,6 +14,8 @@ import { A08PermissionsPrimerScreen } from '../../features/onboarding/screens/A0
 import { A09DeviceIntroScreen } from '../../features/onboarding/screens/A09DeviceIntroScreen'
 import { A10ReadinessScreen } from '../../features/onboarding/screens/A10ReadinessScreen'
 import { A11OnboardingCompleteScreen } from '../../features/onboarding/screens/A11OnboardingCompleteScreen'
+import { H00HomeDashboardScreen } from '../../features/home/screens/H00HomeDashboardScreen'
+import { H06DataFreshnessScreen } from '../../features/home/screens/H06DataFreshnessScreen'
 
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
 
@@ -32,6 +34,8 @@ const realScreens: Partial<Record<ScreenId, ComponentType<Record<string, never>>
   'A-09': A09DeviceIntroScreen,
   'A-10': A10ReadinessScreen,
   'A-11': A11OnboardingCompleteScreen,
+  'H-00': H00HomeDashboardScreen,
+  'H-06': H06DataFreshnessScreen,
 }
 
 export type TabId =
