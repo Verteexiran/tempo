@@ -15,6 +15,9 @@ import { A09DeviceIntroScreen } from '../../features/onboarding/screens/A09Devic
 import { A10ReadinessScreen } from '../../features/onboarding/screens/A10ReadinessScreen'
 import { A11OnboardingCompleteScreen } from '../../features/onboarding/screens/A11OnboardingCompleteScreen'
 import { H00HomeDashboardScreen } from '../../features/home/screens/H00HomeDashboardScreen'
+import { H01DailyBriefScreen } from '../../features/home/screens/H01DailyBriefScreen'
+import { H02InsightDetailScreen } from '../../features/home/screens/H02InsightDetailScreen'
+import { H03RecommendationDetailScreen } from '../../features/home/screens/H03RecommendationDetailScreen'
 import { H06DataFreshnessScreen } from '../../features/home/screens/H06DataFreshnessScreen'
 
 import { allScreenIds, ScreenIdMap, type ScreenId } from './generated/screens'
@@ -35,6 +38,9 @@ const realScreens: Partial<Record<ScreenId, ComponentType<Record<string, never>>
   'A-10': A10ReadinessScreen,
   'A-11': A11OnboardingCompleteScreen,
   'H-00': H00HomeDashboardScreen,
+  'H-01': H01DailyBriefScreen,
+  'H-02': H02InsightDetailScreen,
+  'H-03': H03RecommendationDetailScreen,
   'H-06': H06DataFreshnessScreen,
 }
 

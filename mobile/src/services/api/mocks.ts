@@ -223,6 +223,60 @@ mockDataStore.set('metric_freshness', (metricType: string) => {
   }
 })
 
+// Mock: Daily brief data
+mockDataStore.set('daily_brief', () => {
+  return {
+    summary: null,
+    factors: {
+      sleep: null,
+      activity: null,
+      heart_rate: null,
+      data_freshness: null,
+    },
+    recommendation: null,
+  }
+})
+
+// Mock: Insight detail data
+mockDataStore.set('insight_detail', () => {
+  return {
+    status: null,
+    statement: null,
+    evidence: {
+      contributing_factor: null,
+      source: null,
+      received_at: null,
+      quality_coverage: null,
+    },
+    warning: null,
+  }
+})
+
+// Mock: Recommendation detail data
+mockDataStore.set('recommendation_detail', () => {
+  return {
+    status: null,
+    text: null,
+    reason: null,
+    current_action: null,
+  }
+})
+
+// Mock: Mark recommendation done
+mockDataStore.set('mark_recommendation_done', () => {
+  return { success: true }
+})
+
+// Mock: Defer recommendation
+mockDataStore.set('defer_recommendation', () => {
+  return { success: true, reminderScheduled: false }
+})
+
+// Mock: Dismiss recommendation
+mockDataStore.set('dismiss_recommendation', () => {
+  return { success: true }
+})
+
 // Mock: Health timeline
 mockDataStore.set('health_timeline', (cursor?: string, metricType?: string) => {
   const items = Array.from(mockMeasurementsStore.values())
