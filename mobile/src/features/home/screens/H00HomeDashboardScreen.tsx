@@ -1,11 +1,15 @@
 import React from 'react'
 import { StyleSheet, View } from 'react-native'
+import { Activity, Heart, Moon, RotateCcw } from 'lucide-react-native'
 
 import type { ScreenId } from '@/app/navigation/generated/screens'
 
+import { MetricCell } from '@/components/MetricCell'
+import { MetricGrid } from '@/components/MetricGrid'
 import { Row } from '@/components/Row'
 import { Screen } from '@/components/Screen'
 import { Text } from '@/components/Text'
+import { useMetricFreshness } from '@/features/home/hooks/useMetricFreshness'
 import { useAppNavigation } from '@/app/navigation/useNavigation'
 import { t } from '@/i18n'
 import { borderWidths, colors, radii, spacing } from '@/theme/tokens'
@@ -19,6 +23,7 @@ type HomeDestination = {
 
 export function H00HomeDashboardScreen() {
   const navigation = useAppNavigation()
+  const { data: metricFreshness, error: freshnessError } = useMetricFreshness()
   const indicatorDestinations: readonly HomeDestination[] = [
     {
       target: 'S-05',
@@ -108,6 +113,40 @@ export function H00HomeDashboardScreen() {
         onPress={() => navigation.navigate(destination.target)}
       />
     ))
+  const metricTiles = [
+    {
+      metric: 'sleep',
+      testID: 'metric-sleep',
+      target: 'S-05',
+      name: t('home.sleep'),
+      unavailable: t('home.sleepUnavailable'),
+      icon: Moon,
+    },
+    {
+      metric: 'heart_rate',
+      testID: 'metric-heart_rate',
+      target: 'S-04',
+      name: t('home.heartRate'),
+      unavailable: t('home.heartRateUnavailable'),
+      icon: Heart,
+    },
+    {
+      metric: 'activity',
+      testID: 'metric-activity',
+      target: 'S-06',
+      name: t('home.activity'),
+      unavailable: t('home.activityUnavailable'),
+      icon: Activity,
+    },
+    {
+      metric: 'recovery',
+      testID: 'metric-recovery',
+      target: 'S-07',
+      name: t('home.recovery'),
+      unavailable: t('home.recoveryUnavailable'),
+      icon: RotateCcw,
+    },
+  ] as const
 
   return (
     <Screen testID="H-00" scroll>
@@ -137,7 +176,39 @@ export function H00HomeDashboardScreen() {
           <Text variant="h2" color="white">
             {t('home.todayIndicators')}
           </Text>
-          {renderDestinations(indicatorDestinations)}
+          {freshnessError && (
+            <Text variant="caption" color="danger" testID="metric-freshness-error">
+              {t('errors.generic')}
+            </Text>
+          )}
+          <MetricGrid testID="today-indicators-grid">
+            {metricTiles.map((metric) => {
+              const freshness = metricFreshness?.find((item) => item.metric === metric.metric)
+              const reason =
+                freshness?.freshness === 'fresh'
+                  ? t('home.metricFreshValueUnavailable')
+                  : freshness?.freshness === 'stale'
+                    ? t('home.metricStale')
+                    : metric.unavailable
+              const navigationTestID = indicatorDestinations.find(
+                (destination) => destination.target === metric.target,
+              )?.testID
+
+              return (
+                <View key={metric.metric} testID={metric.testID} style={styles.metricTile}>
+                  <MetricCell
+                    icon={metric.icon}
+                    name={metric.name}
+                    value={null}
+                    unit=""
+                    reason={reason}
+                    testID={navigationTestID}
+                    onPress={() => navigation.navigate(metric.target)}
+                  />
+                </View>
+              )
+            })}
+          </MetricGrid>
         </View>
 
         <View style={styles.section}>{renderDestinations(detailDestinations)}</View>
@@ -157,6 +228,7 @@ const styles = StyleSheet.create({
   content: { flex: 1, gap: spacing.sectionGap },
   heading: { gap: spacing.controlGap },
   section: { gap: spacing.controlGap },
+  metricTile: { flex: 1 },
   statusCard: {
     gap: spacing.rowGap,
     borderWidth: borderWidths.hairline,

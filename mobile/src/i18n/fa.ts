@@ -328,6 +328,8 @@ export const fa = {
     todayIndicators: 'شاخص‌های امروز',
     sleep: 'خواب',
     sleepUnavailable: 'داده معتبر خواب در دسترس نیست.',
+    metricFreshValueUnavailable: 'داده به‌روز است؛ مقدار شاخص در دسترس نیست.',
+    metricStale: 'داده شاخص قدیمی است.',
     heartRate: 'ضربان قلب',
     heartRateUnavailable: 'داده معتبر ضربان قلب در دسترس نیست.',
     activity: 'فعالیت',

@@ -30,6 +30,10 @@ jest.mock('lucide-react-native', () => ({
   Watch: () => null,
   Plus: () => null,
   ChevronRight: () => null,
+  Activity: () => null,
+  Heart: () => null,
+  Moon: () => null,
+  RotateCcw: () => null,
 }))
 
 describe('Screen Registry - ID Resolution', () => {

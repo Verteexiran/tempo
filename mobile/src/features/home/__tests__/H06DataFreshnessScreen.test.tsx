@@ -21,19 +21,26 @@ describe('H06DataFreshnessScreen', () => {
     jest.clearAllMocks()
   })
 
-  it('renders source and freshness as unknown rather than claiming unverified states', async () => {
+  it('renders unknown status and keeps sync disabled until a source is available', async () => {
     await render(<H06DataFreshnessScreen />)
 
     expect(screen.getByTestId('H-06')).toBeTruthy()
+    expect(screen.getByTestId('navigate-P-04')).toBeTruthy()
+    expect(screen.getByTestId('navigate-DVC-04')).toBeTruthy()
+    expect(screen.getByTestId('navigate-P-05')).toBeTruthy()
     expect(screen.getByText(t('home.networkStatusUnknown'))).toBeTruthy()
     expect(screen.getByText(t('home.deviceStatusUnknown'))).toBeTruthy()
     expect(screen.getByText(t('home.osPermissionUnknown'))).toBeTruthy()
     expect(screen.getByTestId('last-sync-time').props.children).toBe(t('home.lastSyncUnknown'))
+    expect(screen.getByTestId('sync-now')).toBeTruthy()
+    expect(screen.getByTestId('sync-now')).toBeDisabled()
+    expect(screen.getByText(t('home.syncUnavailableHint'))).toBeTruthy()
   })
 
-  it('navigates to privacy, device, permission, and sync history destinations', async () => {
+  it('navigates to each status destination and sync history', async () => {
     await render(<H06DataFreshnessScreen />)
 
+    expect(screen.getByText(t('home.viewSyncHistory'))).toBeTruthy()
     const destinations = [
       ['navigate-P-04', 'P-04'],
       ['navigate-DVC-04', 'DVC-04'],
@@ -48,14 +55,23 @@ describe('H06DataFreshnessScreen', () => {
     expect(mockNavigate).toHaveBeenCalledTimes(destinations.length)
   })
 
-  it('keeps device sync unavailable until a real source integration exists', async () => {
+  it('does not navigate or claim success when sync is unavailable', async () => {
     await render(<H06DataFreshnessScreen />)
 
-    const syncButton = screen.getByTestId('sync-now')
-    expect(syncButton.props.accessibilityState.disabled).toBe(true)
-    expect(screen.getByText(t('home.syncUnavailableHint'))).toBeTruthy()
-    await fireEvent.press(syncButton)
+    await fireEvent.press(screen.getByTestId('sync-now'))
     expect(mockNavigate).not.toHaveBeenCalled()
     expect(screen.queryByText(t('status.succeeded'))).toBeNull()
+  })
+
+  it('renders the data freshness title', async () => {
+    await render(<H06DataFreshnessScreen />)
+
+    expect(screen.getByText(t('home.dataFreshnessTitle'))).toBeTruthy()
+  })
+
+  it('renders sync unavailable hint when no data', async () => {
+    await render(<H06DataFreshnessScreen />)
+
+    expect(screen.getByText(t('home.syncUnavailableHint'))).toBeTruthy()
   })
 })
