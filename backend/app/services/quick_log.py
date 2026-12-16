@@ -51,12 +51,15 @@ class QuickLogService:
         log_type: str | None = None,
         cursor: uuid.UUID | None = None,
         limit: int = 50,
-    ) -> dict:
+    ) -> dict[str, object]:
         """List quick log entries for a user."""
         async with async_session_factory() as session:
             repo = QuickLogRepository(session)
             entries, has_more = await repo.list_by_user(
-                user_id, log_type=log_type, cursor=cursor, limit=limit,
+                user_id,
+                log_type=log_type,
+                cursor=cursor,
+                limit=limit,
             )
             items = [
                 QuickLogResponse(

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,11 +12,11 @@ from app.models.user import User
 from app.schemas.quick_log import QuickLogCreate, QuickLogResponse
 from app.services.quick_log import QuickLogService
 
-router = APIRouter(tags=["quick_logs"])
+router = APIRouter(prefix="/quick-logs", tags=["quick_logs"])
 
 
 @router.post(
- "",
+    "",
     response_model=QuickLogResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Create a quick health log entry",
@@ -42,7 +42,7 @@ async def create_quick_log(
 
 
 @router.get(
- "",
+    "",
     response_model=list[QuickLogResponse],
     summary="List quick health log entries",
     responses={401: {"description": "Unauthorized"}, 403: {"description": "Consent required"}},
@@ -50,7 +50,9 @@ async def create_quick_log(
 async def list_quick_logs(
     current_user: Annotated[User, Depends(require_active_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
-    log_type: str | None = Query(default=None, description="Filter by type (symptom/measurement/note)"),
+    log_type: str | None = Query(
+        default=None, description="Filter by type (symptom/measurement/note)"
+    ),
     cursor: str | None = Query(default=None, description="Cursor for pagination"),
     limit: int = Query(default=50, ge=1, le=100),
 ) -> list[QuickLogResponse]:
@@ -63,4 +65,4 @@ async def list_quick_logs(
         cursor=cursor_uuid,
         limit=limit,
     )
-    return result["items"]
+    return cast(list[QuickLogResponse], result["items"])

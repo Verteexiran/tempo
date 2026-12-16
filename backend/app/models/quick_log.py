@@ -45,9 +45,7 @@ class QuickLogEntry(TimestampMixin, UUIDPrimaryKeyMixin, Base):
     )
     value_text: Mapped[str | None] = mapped_column(String(255), nullable=True)
     note: Mapped[str | None] = mapped_column(String(1024), nullable=True)
-    observed_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False
-    )
+    observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     tz_offset_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
     source: Mapped[str] = mapped_column(
         Enum(

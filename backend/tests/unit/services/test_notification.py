@@ -5,6 +5,8 @@ from uuid import uuid4
 import pytest
 
 from app.core.clock import utc_now
+from app.core.errors import NotFoundError
+from app.db.session import async_session_factory
 from app.models.notification import Notification, NotificationCategory, NotificationType
 from app.models.user import OnboardingState, User, UserStatus
 from app.repositories.notification import NotificationRepository
@@ -51,7 +53,7 @@ class TestNotificationService:
 
     async def test_list_for_user(self):
         """Test listing notifications for a user."""
-        async with __import__("app.db.session", fromlist=["async_session_factory"]).async_session_factory() as session:
+        async with async_session_factory() as session:
             repo = NotificationRepository(session)
             service = NotificationService(repo)
 
@@ -69,7 +71,7 @@ class TestNotificationService:
 
     async def test_get_by_id_ownership(self):
         """Test getting a notification with ownership check."""
-        async with __import__("app.db.session", fromlist=["async_session_factory"]).async_session_factory() as session:
+        async with async_session_factory() as session:
             repo = NotificationRepository(session)
             service = NotificationService(repo)
 
@@ -95,15 +97,12 @@ class TestNotificationService:
 
             # Test get_by_id with wrong owner should raise
             wrong_user_id = uuid4()
-            try:
+            with pytest.raises(NotFoundError):
                 await service.get_by_id(notif.id, wrong_user_id)
-                raise AssertionError("Should have raised NotFoundError")
-            except Exception:
-                pass  # Expected
 
     async def test_mark_opened(self):
         """Test marking a notification as opened."""
-        async with __import__("app.db.session", fromlist=["async_session_factory"]).async_session_factory() as session:
+        async with async_session_factory() as session:
             repo = NotificationRepository(session)
             service = NotificationService(repo)
 
@@ -128,7 +127,7 @@ class TestNotificationService:
 
     async def test_acknowledge_idempotent(self):
         """Test that acknowledging a notification is idempotent."""
-        async with __import__("app.db.session", fromlist=["async_session_factory"]).async_session_factory() as session:
+        async with async_session_factory() as session:
             repo = NotificationRepository(session)
             service = NotificationService(repo)
 

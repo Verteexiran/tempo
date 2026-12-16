@@ -90,7 +90,7 @@ class RecommendationRepository:
         }:
             return None
 
-        rec.status = status
+        rec.status = RecommendationStatus(status)
         if reason is not None:
             rec.reason = reason
         if status == RecommendationStatus.deferred and remind_at is not None:

@@ -740,41 +740,37 @@
         "title": "MeasurementResponse",
         "type": "object"
       },
-      "MetricFreshness": {
+      "NotificationListItem": {
+        "description": "Summary item for notification list endpoints.",
         "properties": {
-          "freshness": {
-            "title": "Freshness",
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "category": {
+            "title": "Category",
             "type": "string"
           },
-          "last_observed_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Last Observed At"
-          },
-          "last_received_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Last Received At"
-          },
-          "metric": {
-            "title": "Metric",
+          "id": {
+            "title": "Id",
             "type": "string"
           },
-          "quality": {
+          "is_read": {
+            "title": "Is Read",
+            "type": "boolean"
+          },
+          "notification_id": {
+            "title": "Notification Id",
+            "type": "string"
+          },
+          "opened_at": {
             "anyOf": [
               {
                 "type": "string"
@@ -783,7 +779,109 @@
                 "type": "null"
               }
             ],
-            "title": "Quality"
+            "title": "Opened At"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "notification_id",
+          "category",
+          "type",
+          "title",
+          "is_read"
+        ],
+        "title": "NotificationListItem",
+        "type": "object"
+      },
+      "NotificationResponse": {
+        "description": "Output schema for a notification.",
+        "properties": {
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_read": {
+            "title": "Is Read",
+            "type": "boolean"
+          },
+          "notification_id": {
+            "title": "Notification Id",
+            "type": "string"
+          },
+          "opened_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opened At"
+          },
+          "preview": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preview"
+          },
+          "received_at": {
+            "title": "Received At",
+            "type": "string"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
           },
           "source_id": {
             "anyOf": [
@@ -796,34 +894,31 @@
             ],
             "title": "Source Id"
           },
-          "source_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Type"
+          "title": {
+            "title": "Title",
+            "type": "string"
           },
-          "threshold_seconds": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Threshold Seconds"
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
           }
         },
         "required": [
-          "metric",
-          "freshness"
+          "id",
+          "user_id",
+          "category",
+          "type",
+          "title",
+          "notification_id",
+          "is_read",
+          "created_at",
+          "received_at"
         ],
-        "title": "MetricFreshness",
+        "title": "NotificationResponse",
         "type": "object"
       },
       "OTRequest": {
@@ -965,30 +1060,6 @@
         "title": "Page[MeasurementResponse]",
         "type": "object"
       },
-      "Page_TimelineEvent_": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/TimelineEvent"
-            },
-            "title": "Items",
-            "type": "array"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          }
-        },
-        "title": "Page[TimelineEvent]",
-        "type": "object"
-      },
       "ProfileUpdate": {
         "properties": {
           "birth_date": {
@@ -1035,6 +1106,249 @@
           }
         },
         "title": "ProfileUpdate",
+        "type": "object"
+      },
+      "QuickLogCreate": {
+        "description": "Input for creating a quick log entry.",
+        "properties": {
+          "dedupe_key": {
+            "description": "Idempotency key to prevent duplicates",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Dedupe Key",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 1024,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional description/note",
+            "title": "Note"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "source": {
+            "description": "One of: user_entered, device, import",
+            "title": "Source",
+            "type": "string"
+          },
+          "type": {
+            "description": "One of: symptom, measurement, note",
+            "title": "Type",
+            "type": "string"
+          },
+          "tz_offset_minutes": {
+            "description": "Timezone offset in minutes from UTC",
+            "title": "Tz Offset Minutes",
+            "type": "integer"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional value (e.g. BP reading, severity score)",
+            "title": "Value Text"
+          }
+        },
+        "required": [
+          "user_id",
+          "type",
+          "observed_at",
+          "tz_offset_minutes",
+          "source",
+          "dedupe_key"
+        ],
+        "title": "QuickLogCreate",
+        "type": "object"
+      },
+      "QuickLogResponse": {
+        "description": "Output schema for a quick log entry.",
+        "properties": {
+          "dedupe_key": {
+            "title": "Dedupe Key",
+            "type": "string"
+          },
+          "entered_at": {
+            "title": "Entered At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "received_at": {
+            "title": "Received At",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "tz_offset_minutes": {
+            "title": "Tz Offset Minutes",
+            "type": "integer"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          },
+          "value_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Text"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "type",
+          "observed_at",
+          "tz_offset_minutes",
+          "source",
+          "entered_at",
+          "received_at",
+          "dedupe_key"
+        ],
+        "title": "QuickLogResponse",
+        "type": "object"
+      },
+      "RecommendationGet": {
+        "description": "Output schema for a recommendation.",
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "remind_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remind At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "type",
+          "title",
+          "status",
+          "created_at"
+        ],
+        "title": "RecommendationGet",
+        "type": "object"
+      },
+      "RecommendationListItem": {
+        "description": "Summary item for recommendation lists.",
+        "properties": {
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "status",
+          "created_at"
+        ],
+        "title": "RecommendationListItem",
         "type": "object"
       },
       "SessionInfo": {
@@ -1127,117 +1441,6 @@
           "active_count"
         ],
         "title": "SessionsListResponse",
-        "type": "object"
-      },
-      "TimelineEvent": {
-        "properties": {
-          "deleted_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Deleted At"
-          },
-          "device_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Device Id"
-          },
-          "entry_method": {
-            "title": "Entry Method",
-            "type": "string"
-          },
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "metric_type": {
-            "title": "Metric Type",
-            "type": "string"
-          },
-          "observed_at": {
-            "format": "date-time",
-            "title": "Observed At",
-            "type": "string"
-          },
-          "provenance": {
-            "additionalProperties": true,
-            "title": "Provenance",
-            "type": "object"
-          },
-          "quality": {
-            "title": "Quality",
-            "type": "string"
-          },
-          "received_at": {
-            "format": "date-time",
-            "title": "Received At",
-            "type": "string"
-          },
-          "source_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Id"
-          },
-          "source_type": {
-            "title": "Source Type",
-            "type": "string"
-          },
-          "tz_offset_minutes": {
-            "title": "Tz Offset Minutes",
-            "type": "integer"
-          },
-          "unit": {
-            "title": "Unit",
-            "type": "string"
-          },
-          "value": {
-            "title": "Value",
-            "type": "number"
-          },
-          "value_secondary": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Value Secondary"
-          }
-        },
-        "required": [
-          "id",
-          "metric_type",
-          "observed_at",
-          "received_at",
-          "tz_offset_minutes",
-          "value",
-          "unit",
-          "source_type",
-          "entry_method",
-          "quality",
-          "provenance"
-        ],
-        "title": "TimelineEvent",
         "type": "object"
       },
       "TokenRefresh": {
@@ -1719,158 +1922,6 @@
         ]
       }
     },
-    "/api/v1/health/freshness": {
-      "get": {
-        "description": "Freshness for every configured metric.\n\nMetrics without configured thresholds report ``unconfigured``; metrics\nwithout data report ``missing``. Thresholds are never guessed.",
-        "operationId": "health_freshness_api_v1_health_freshness_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/MetricFreshness"
-                  },
-                  "title": "Response Health Freshness Api V1 Health Freshness Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "consent.required"
-          }
-        },
-        "summary": "Per-metric data freshness",
-        "tags": [
-          "v1",
-          "health"
-        ]
-      }
-    },
-    "/api/v1/health/live": {
-      "get": {
-        "description": "Liveness probe: returns ``ok`` when the process is running.",
-        "operationId": "health_live",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "title": "Response Health Live",
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Successful Response"
-          }
-        },
-        "summary": "Liveness probe",
-        "tags": [
-          "v1",
-          "health"
-        ]
-      }
-    },
-    "/api/v1/health/ready": {
-      "get": {
-        "description": "Readiness probe: checks DB (SELECT 1) and Redis (PING) with 2s timeouts.\n\nReturns ``200 {\"status\":\"ready\"}`` when both dependencies respond,\notherwise ``503`` listing only the dependency names that failed\n(no connection strings).",
-        "operationId": "health_ready_api_v1_health_ready_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "title": "Response 200 Health Ready Api V1 Health Ready Get",
-                  "type": "object"
-                }
-              }
-            },
-            "description": "Service is ready"
-          },
-          "503": {
-            "description": "One or more dependencies are unavailable"
-          }
-        },
-        "summary": "Readiness probe",
-        "tags": [
-          "v1",
-          "health"
-        ]
-      }
-    },
-    "/api/v1/health/timeline": {
-      "get": {
-        "description": "Merged chronological measurement events for the current user.",
-        "operationId": "health_timeline_api_v1_health_timeline_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 20,
-              "maximum": 100,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "cursor",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Cursor"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Page_TimelineEvent_"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "consent.required"
-          },
-          "422": {
-            "description": "Validation failed"
-          }
-        },
-        "summary": "Merged chronological health events",
-        "tags": [
-          "v1",
-          "health"
-        ]
-      }
-    },
     "/api/v1/measurements": {
       "get": {
         "operationId": "list_measurements_api_v1_measurements_get",
@@ -2250,6 +2301,276 @@
         ]
       }
     },
+    "/api/v1/notifications": {
+      "get": {
+        "description": "List notifications for the current user with filtering.",
+        "operationId": "list_notifications_api_v1_notifications_get",
+        "parameters": [
+          {
+            "description": "Filter by category",
+            "in": "query",
+            "name": "category",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by category",
+              "title": "Category"
+            }
+          },
+          {
+            "description": "Filter by read state",
+            "in": "query",
+            "name": "is_read",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by read state",
+              "title": "Is Read"
+            }
+          },
+          {
+            "description": "Cursor for pagination",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Cursor for pagination",
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationListItem"
+                  },
+                  "title": "Response List Notifications Api V1 Notifications Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List notifications with category and unread filters",
+        "tags": [
+          "v1",
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{notification_id}": {
+      "get": {
+        "description": "Get a notification by its ID.",
+        "operationId": "get_notification_api_v1_notifications__notification_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "title": "Notification Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required or not owned"
+          },
+          "404": {
+            "description": "Notification not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get a notification by ID",
+        "tags": [
+          "v1",
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{notification_id}/acknowledge": {
+      "post": {
+        "description": "Acknowledge a notification (idempotent - sets acknowledged_at).",
+        "operationId": "acknowledge_notification_api_v1_notifications__notification_id__acknowledge_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "title": "Notification Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required or not owned"
+          },
+          "404": {
+            "description": "Notification not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Acknowledge a notification (idempotent)",
+        "tags": [
+          "v1",
+          "notifications"
+        ]
+      }
+    },
+    "/api/v1/notifications/{notification_id}/open": {
+      "post": {
+        "description": "Mark a notification as opened (sets opened_at and is_read).",
+        "operationId": "mark_notification_opened_api_v1_notifications__notification_id__open_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "title": "Notification Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required or not owned"
+          },
+          "404": {
+            "description": "Notification not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mark a notification as opened",
+        "tags": [
+          "v1",
+          "notifications"
+        ]
+      }
+    },
     "/api/v1/onboarding/advance": {
       "post": {
         "operationId": "onboarding_advance_api_v1_onboarding_advance_post",
@@ -2498,6 +2819,363 @@
         "tags": [
           "v1",
           "profile"
+        ]
+      }
+    },
+    "/api/v1/quick-logs": {
+      "get": {
+        "description": "List quick health log entries for the current user.",
+        "operationId": "list_quick_logs_api_v1_quick_logs_get",
+        "parameters": [
+          {
+            "description": "Filter by type (symptom/measurement/note)",
+            "in": "query",
+            "name": "log_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by type (symptom/measurement/note)",
+              "title": "Log Type"
+            }
+          },
+          {
+            "description": "Cursor for pagination",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Cursor for pagination",
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/QuickLogResponse"
+                  },
+                  "title": "Response List Quick Logs Api V1 Quick Logs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List quick health log entries",
+        "tags": [
+          "v1",
+          "quick_logs"
+        ]
+      },
+      "post": {
+        "description": "Create a new quick health log entry.\n\nType: symptom|measurement|note\nValue text is free-form; not parsed into measurements.\nIdempotent via dedupe_key.",
+        "operationId": "create_quick_log_api_v1_quick_logs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuickLogCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuickLogResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Invalid input (e.g. bad dedupe key format)"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create a quick health log entry",
+        "tags": [
+          "v1",
+          "quick_logs"
+        ]
+      }
+    },
+    "/api/v1/recommendations": {
+      "get": {
+        "description": "List recommendations for the current user.",
+        "operationId": "list_recommendations_api_v1_recommendations_get",
+        "parameters": [
+          {
+            "description": "Filter by status",
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by status",
+              "title": "Status"
+            }
+          },
+          {
+            "description": "Cursor for pagination",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Cursor for pagination",
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RecommendationListItem"
+                  },
+                  "title": "Response List Recommendations Api V1 Recommendations Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List recommendations for the current user",
+        "tags": [
+          "v1",
+          "recommendations"
+        ]
+      }
+    },
+    "/api/v1/recommendations/{recommendation_id}": {
+      "get": {
+        "description": "Get a recommendation by its ID.",
+        "operationId": "get_recommendation_api_v1_recommendations__recommendation_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recommendation_id",
+            "required": true,
+            "schema": {
+              "title": "Recommendation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationGet"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required or not owned"
+          },
+          "404": {
+            "description": "Recommendation not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get a recommendation by ID",
+        "tags": [
+          "v1",
+          "recommendations"
+        ]
+      }
+    },
+    "/api/v1/recommendations/{recommendation_id}/transition": {
+      "post": {
+        "description": "Transition a recommendation's state.\n\nValid actions:\n- done: mark as completed\n- defer: defer with optional remind_at\n- dismiss: dismiss with optional reason",
+        "operationId": "transition_recommendation_api_v1_recommendations__recommendation_id__transition_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recommendation_id",
+            "required": true,
+            "schema": {
+              "title": "Recommendation Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationGet"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "Invalid transition or parameters"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Consent required or not owned"
+          },
+          "404": {
+            "description": "Recommendation not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transition a recommendation state (done/deferred/dismissed)",
+        "tags": [
+          "v1",
+          "recommendations"
         ]
       }
     }

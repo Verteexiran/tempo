@@ -9,7 +9,11 @@ class RecommendationTransition(TempoBaseModel):
     """Input for transitioning a recommendation state."""
 
     status: str = Field(..., description="One of: done, deferred, dismissed")
-    reason: str | None = Field(default=None, max_length=510, description="Optional reason for dismiss/defer")
+    reason: str | None = Field(
+        default=None,
+        max_length=510,
+        description="Optional reason for dismiss/defer",
+    )
     remind_at: str | None = Field(
         default=None,
         description="ISO datetime for defer reminder (required when status=deferred)",

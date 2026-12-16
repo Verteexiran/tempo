@@ -17,15 +17,20 @@ class TestQuickLogAPI:
 
     def test_create_quick_log_unauthenticated(self):
         """Create a quick log without authentication should fail."""
-        response = self.client.post("/api/v1/quick_logs/",
-                                     json={"type": "symptom", "value_text": "test",
-                                           "observed_at": "2026-12-15T14:30:00+03:00",
-                                           "tz_offset_minutes": 330,
-                                           "source": "user_entered",
-                                           "dedupe_key": "test-001"})
+        response = self.client.post(
+            "/api/v1/quick-logs/",
+            json={
+                "type": "symptom",
+                "value_text": "test",
+                "observed_at": "2026-12-15T14:30:00+03:00",
+                "tz_offset_minutes": 330,
+                "source": "user_entered",
+                "dedupe_key": "test-001",
+            },
+        )
         assert response.status_code == 401
 
     def test_list_quick_logs_unauthenticated(self):
         """List quick logs without authentication should fail."""
-        response = self.client.get("/api/v1/quick_logs/")
+        response = self.client.get("/api/v1/quick-logs/")
         assert response.status_code == 401

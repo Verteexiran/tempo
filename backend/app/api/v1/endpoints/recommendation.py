@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Query, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,7 +12,7 @@ from app.models.user import User
 from app.schemas.recommendation import RecommendationGet, RecommendationListItem
 from app.services.recommendation import RecommendationService
 
-router = APIRouter(tags=["recommendations"])
+router = APIRouter(prefix="/recommendations", tags=["recommendations"])
 
 
 @router.get(
@@ -37,7 +37,7 @@ async def list_recommendations(
         cursor=cursor_uuid,
         limit=limit,
     )
-    return result["items"]
+    return cast(list[RecommendationListItem], result["items"])
 
 
 @router.get(
@@ -60,6 +60,7 @@ async def get_recommendation(
         rid = uuid.UUID(recommendation_id)
     except ValueError:
         from fastapi import HTTPException
+
         raise HTTPException(status_code=400, detail="Invalid recommendation ID") from None
 
     service = RecommendationService()
@@ -80,7 +81,7 @@ async def get_recommendation(
 )
 async def transition_recommendation(
     recommendation_id: str,
-    payload: dict,
+    payload: dict[str, object],
     current_user: Annotated[User, Depends(require_active_user)],
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> RecommendationGet:
@@ -95,15 +96,17 @@ async def transition_recommendation(
         rid = uuid.UUID(recommendation_id)
     except ValueError:
         from fastapi import HTTPException
+
         raise HTTPException(status_code=400, detail="Invalid recommendation ID") from None
 
     service = RecommendationService()
-    status = payload.get("status")
-    reason = payload.get("reason")
-    remind_at = payload.get("remind_at")
+    status = cast(str, payload.get("status"))
+    reason = cast(str | None, payload.get("reason"))
+    remind_at = cast(str | None, payload.get("remind_at"))
 
     if status not in ("done", "deferred", "dismissed"):
         from fastapi import HTTPException
+
         raise HTTPException(status_code=400, detail="Invalid status value") from None
 
     result = await service.transition(

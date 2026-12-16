@@ -11,7 +11,7 @@ import asyncio
 import os
 import subprocess
 import sys
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterator
 
 import asyncpg
 import fakeredis.aioredis as fakeredis
@@ -39,7 +39,7 @@ force_test_environment()
 from app.core import config as app_config  # noqa: E402
 from app.core.config import Settings  # noqa: E402
 from app.core.redis import get_redis  # noqa: E402
-from app.db.session import get_db  # noqa: E402
+from app.db.session import get_db, init_db  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 
@@ -113,6 +113,41 @@ def settings() -> Settings:
         DATA_ENCRYPTION_KEY="MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
         LOG_LEVEL="INFO",
     )
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _init_db() -> Iterator[None]:
+    """Init DB and run alembic head for unit tests."""
+    init_db(
+        Settings(
+            APP_ENV="test",
+            DATABASE_URL=TEST_DATABASE_URL,
+            TEST_DATABASE_URL=TEST_DATABASE_URL,
+            REDIS_URL=TEST_REDIS_URL,
+            JWT_SECRET="test-secret-do-not-use-in-production",
+            PHONE_HASH_PEPPER="test-pepper-do-not-use-in-production",
+            DATA_ENCRYPTION_KEY="MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=",
+            LOG_LEVEL="INFO",
+        )
+    )
+    env = os.environ.copy()
+    env["TEMPO_DATABASE_URL"] = TEST_DATABASE_URL
+    env["TEMPO_APP_ENV"] = "test"
+    env["TEMPO_JWT_SECRET"] = "test-secret-do-not-use-in-production"  # noqa: S105
+    env["TEMPO_PHONE_HASH_PEPPER"] = "test-pepper-do-not-use-in-production"
+    env["TEMPO_DATA_ENCRYPTION_KEY"] = "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
+    subprocess.run(  # nosec: runs alembic against the test database in tests.
+        [sys.executable, "-m", "alembic", "upgrade", "head"],
+        cwd=str(BACKEND_DIR),
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    try:
+        yield
+    finally:
+        pass
 
 
 @pytest.fixture

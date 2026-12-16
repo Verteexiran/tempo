@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from typing import Annotated
+from typing import Annotated, cast
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,7 +12,7 @@ from app.models.user import User
 from app.schemas.notification import NotificationListItem, NotificationResponse
 from app.services.notification import NotificationService
 
-router = APIRouter(tags=["notifications"])
+router = APIRouter(prefix="/notifications", tags=["notifications"])
 
 
 @router.get(
@@ -31,14 +31,15 @@ async def list_notifications(
 ) -> list[NotificationListItem]:
     """List notifications for the current user with filtering."""
     service = NotificationService()
+    cursor_uuid = uuid.UUID(cursor) if cursor else None
     result = await service.list_for_user(
         current_user.id,
         category=category,
         is_read=is_read,
-        cursor=cursor,
+        cursor=cursor_uuid,
         limit=limit,
     )
-    return result["items"]
+    return cast(list[NotificationListItem], result["items"])
 
 
 @router.get(
@@ -61,6 +62,7 @@ async def get_notification(
         nid = uuid.UUID(notification_id)
     except ValueError:
         from fastapi import HTTPException
+
         raise HTTPException(status_code=400, detail="Invalid notification ID") from None
 
     service = NotificationService()
@@ -87,6 +89,7 @@ async def mark_notification_opened(
         nid = uuid.UUID(notification_id)
     except ValueError:
         from fastapi import HTTPException
+
         raise HTTPException(status_code=400, detail="Invalid notification ID") from None
 
     service = NotificationService()
@@ -113,6 +116,7 @@ async def acknowledge_notification(
         nid = uuid.UUID(notification_id)
     except ValueError:
         from fastapi import HTTPException
+
         raise HTTPException(status_code=400, detail="Invalid notification ID") from None
 
     service = NotificationService()

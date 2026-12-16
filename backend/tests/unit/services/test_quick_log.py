@@ -1,5 +1,6 @@
 """Unit tests for Quick Log Service."""
 
+from datetime import datetime
 from uuid import uuid4
 
 import pytest
@@ -44,7 +45,7 @@ class TestQuickLogService:
                 type=QuickLogType.symptom,
                 value_text="Test symptom",
                 note=None,
-                observed_at=__import__("datetime").datetime(2026, 12, 15, 14, 30, 0),
+                observed_at=datetime(2026, 12, 15, 14, 30, 0),
                 tz_offset_minutes=+330,
                 source="user_entered",
                 dedupe_key="test-dedupe-001",
@@ -53,17 +54,29 @@ class TestQuickLogService:
             await session.flush()
 
             # First create
-            result1 = await service.create(quick, type="symptom", value_text="Test symptom",
-                                           note=None, observed_at=__import__("datetime").datetime(2026, 12, 15, 14, 30, 0),
-                                           tz_offset_minutes=+330, source="user_entered",
-                                           dedupe_key="test-dedupe-001")
+            result1 = await service.create(
+                quick,
+                type="symptom",
+                value_text="Test symptom",
+                note=None,
+                observed_at=datetime(2026, 12, 15, 14, 30, 0),
+                tz_offset_minutes=+330,
+                source="user_entered",
+                dedupe_key="test-dedupe-001",
+            )
             assert result1 is not None
 
             # Second create with same dedupe_key should return existing
-            result2 = await service.create(quick, type="symptom", value_text="Test symptom",
-                                           note=None, observed_at=__import__("datetime").datetime(2026, 12, 15, 14, 30, 0),
-                                           tz_offset_minutes=+330, source="user_entered",
-                                           dedupe_key="test-dedupe-001")
+            result2 = await service.create(
+                quick,
+                type="symptom",
+                value_text="Test symptom",
+                note=None,
+                observed_at=datetime(2026, 12, 15, 14, 30, 0),
+                tz_offset_minutes=+330,
+                source="user_entered",
+                dedupe_key="test-dedupe-001",
+            )
             assert result2 is result1  # Same object (idempotent)
 
     async def test_list_for_user(self):

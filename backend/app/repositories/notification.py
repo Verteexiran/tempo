@@ -68,6 +68,7 @@ class NotificationRepository:
         if notification is None:
             return None
         from app.core.clock import utc_now
+
         notification.opened_at = utc_now()
         notification.is_read = True
         await self._session.flush()
@@ -85,6 +86,7 @@ class NotificationRepository:
             # Already acknowledged - idempotent, return current state
             return notification
         from app.core.clock import utc_now
+
         notification.acknowledged_at = utc_now()
         await self._session.flush()
         return notification

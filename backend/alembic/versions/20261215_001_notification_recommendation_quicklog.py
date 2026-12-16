@@ -1,10 +1,11 @@
-"""empty migration
+"""Create notification, recommendation, and quick-log tables.
 
 Revision ID: 20261215_001
-Revises: 
+Revises: ae4aee3b90da
 Create Date: 2026-12-15 00:00:00
 
 """
+
 from __future__ import annotations
 
 import sqlalchemy as sa
@@ -13,7 +14,7 @@ from alembic import op
 
 # revision identifiers, used by Alembic.
 revision = "20261215_001"
-down_revision = None
+down_revision = "ae4aee3b90da"
 branch_labels = None
 depends_on = None
 
@@ -34,23 +35,26 @@ def upgrade() -> None:
         sa.Column("acknowledged_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("resolved_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("source_id", sa.String(length=128), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
-        sa.Column("received_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "received_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("notification_id", name="uq_notifications_notification_id"),
     )
-    op.create_index(
-        "ix_notifications_user_category", "notifications", ["user_id", "category"]
-    )
-    op.create_index(
-        "ix_notifications_user_read", "notifications", ["user_id", "is_read"]
-    )
-    op.create_index(
-        "ix_notifications_user_opened", "notifications", ["user_id", "opened_at"]
-    )
+    op.create_index("ix_notifications_user_category", "notifications", ["user_id", "category"])
+    op.create_index("ix_notifications_user_read", "notifications", ["user_id", "is_read"])
+    op.create_index("ix_notifications_user_opened", "notifications", ["user_id", "opened_at"])
     op.create_check_constraint(
-        "ck_notification_category", "notifications",
-        "category IN ('daily_brief', 'device', 'health', 'reminder', 'system')"
+        "ck_notification_category",
+        "notifications",
+        "category IN ('daily_brief', 'device', 'health', 'reminder', 'system')",
     )
     op.create_check_constraint(
         "ck_notification_type", "notifications", "type IN ('info', 'warning', 'success')"
@@ -65,7 +69,12 @@ def upgrade() -> None:
         sa.Column("reason", sa.String(length=510), nullable=True),
         sa.Column("status", sa.String(), nullable=False),
         sa.Column("remind_at", sa.DateTime(timezone=True), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -74,9 +83,7 @@ def upgrade() -> None:
         "recommendations",
         ["user_id", "status"],
     )
-    op.create_index(
-        "ix_recommendations_user_type", "recommendations", ["user_id", "type"]
-    )
+    op.create_index("ix_recommendations_user_type", "recommendations", ["user_id", "type"])
     op.create_check_constraint(
         "ck_recommendation_status",
         "recommendations",
@@ -98,23 +105,30 @@ def upgrade() -> None:
         sa.Column("observed_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("tz_offset_minutes", sa.Integer(), nullable=False),
         sa.Column("source", sa.String(), nullable=False),
-        sa.Column("entered_at", sa.DateTime(timezone=True), nullable=False),
-        sa.Column("received_at", sa.DateTime(timezone=True), nullable=False),
+        sa.Column(
+            "created_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "updated_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "entered_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
+        sa.Column(
+            "received_at", sa.DateTime(timezone=True), server_default=sa.func.now(), nullable=False
+        ),
         sa.Column("dedupe_key", sa.String(length=64), nullable=False),
+        sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("dedupe_key", name="uq_quick_logs_dedupe_key"),
     )
-    op.create_index(
-        "ix_quick_logs_user_type", "quick_logs", ["user_id", "type"]
-    )
-    op.create_index(
-        "ix_quick_logs_user_dedupe", "quick_logs", ["user_id", "dedupe_key"]
-    )
+    op.create_index("ix_quick_logs_user_type", "quick_logs", ["user_id", "type"])
+    op.create_index("ix_quick_logs_user_dedupe", "quick_logs", ["user_id", "dedupe_key"])
     op.create_check_constraint(
         "ck_quick_log_type", "quick_logs", "type IN ('symptom', 'measurement', 'note')"
     )
     op.create_check_constraint(
-        "ck_quick_log_dedupe_key", "quick_logs",
-        "dedupe_key IS NOT NULL AND dedupe_key != ''"
+        "ck_quick_log_dedupe_key", "quick_logs", "dedupe_key IS NOT NULL AND dedupe_key != ''"
     )
     # ### end Alembic commands ###
 
