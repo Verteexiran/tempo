@@ -12,7 +12,7 @@ from app.models.user import User
 from app.schemas.recommendation import RecommendationGet, RecommendationListItem
 from app.services.recommendation import RecommendationService
 
-router = APIRouter(prefix="/recommendations", tags=["recommendations"])
+router = APIRouter(tags=["recommendations"])
 
 
 @router.get(

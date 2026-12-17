@@ -1,10 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
 
-from sqlalchemy.ext.asyncio import AsyncSession
 from structlog import get_logger
 
 from app.core.clock import utc_now
@@ -17,7 +14,7 @@ logger = get_logger(__name__)
 
 
 class NotificationService:
-    def __init__(self, repo: 'NotificationRepository | None' = None) -> None:
+    def __init__(self, repo: NotificationRepository | None = None) -> None:
         self._repo = repo
 
     async def list_for_user(
@@ -28,7 +25,7 @@ class NotificationService:
         cursor: uuid.UUID | None = None,
         limit: int = 50,
     ) -> dict[str, object]:
-        async with self._session_or_create() as session:
+        async with async_session_factory() as session:
             repo = NotificationRepository(session)
             notifications, has_more = await repo.list_by_user(
                 user_id,
