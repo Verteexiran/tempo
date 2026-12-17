@@ -1,47 +1,45 @@
 """Unit tests for Notification Service."""
 
+from datetime import datetime, UTC
+
 from uuid import uuid4
 
 import pytest
 
+from fastapi import FastAPI
 from app.core.clock import utc_now
-from app.core.errors import NotFoundError
-from app.db.session import async_session_factory
+
+from app.api.deps import require_active_user
+from app.db.session import async_session_factory, get_db
+from app.main import create_app
 from app.models.notification import Notification, NotificationCategory, NotificationType
-from app.models.user import OnboardingState, User, UserStatus
 from app.repositories.notification import NotificationRepository
 from app.services.notification import NotificationService
+from app.schemas.notification import NotificationListItem, NotificationResponse
+from app.models.user import OnboardingState
 
 
 class TestNotificationRepository:
     """Tests for NotificationRepository."""
 
-    @pytest.fixture
-    def session(self):
-        # In real tests, this would be an actual AsyncSession
-        # Here we test the interface
-        pass
-
-    async def test_list_by_user_with_filters(self):
+    async def test_list_by_user_with_filters(self, db_session) -> None:
         """Test listing notifications with category and read filters."""
-        from app.db.session import async_session_factory
-
-        async with async_session_factory() as session:
-            repo = NotificationRepository(session)
-            # Test that the repository methods exist and have correct signatures
-            assert hasattr(repo, "list_by_user")
-            assert hasattr(repo, "create")
-            assert hasattr(repo, "get_by_id")
-            assert hasattr(repo, "mark_opened")
-            assert hasattr(repo, "acknowledge")
+        repo = NotificationRepository(db_session)
+        assert hasattr(repo, "list_by_user")
+        assert hasattr(repo, "create")
+        assert hasattr(repo, "get_by_id")
+        assert hasattr(repo, "mark_opened")
+        assert hasattr(repo, "acknowledge")
 
 
 class TestNotificationService:
     """Tests for NotificationService."""
 
     @pytest.fixture(autouse=True)
-    def setup_user(self):
+    async def setup_user(self, db_session) -> None:
         """Set up a test user for each test."""
+        from app.models.user import User, UserStatus
+
         self.user_id = uuid4()
         self.user = User(
             id=self.user_id,
@@ -50,106 +48,100 @@ class TestNotificationService:
             status=UserStatus.active,
             onboarding_state=OnboardingState.completed,
         )
+        db_session.add(self.user)
+        await db_session.flush()
 
-    async def test_list_for_user(self):
+    async def test_list_for_user(self, db_session) -> None:
         """Test listing notifications for a user."""
-        async with async_session_factory() as session:
-            repo = NotificationRepository(session)
-            service = NotificationService(repo)
+        service = NotificationService()
+        result = await service.list_for_user(
+            self.user_id,
+            category=None,
+            is_read=None,
+            cursor=None,
+            limit=50,
+        )
+        assert "items" in result
+        assert "next_cursor" in result
+        assert "unread_count" in result
 
-            # Test list_for_user with various filters
-            result = await service.list_for_user(
-                self.user_id,
-                category=None,
-                is_read=None,
-                cursor=None,
-                limit=50,
-            )
-            assert "items" in result
-            assert "next_cursor" in result
-            assert "unread_count" in result
-
-    async def test_get_by_id_ownership(self):
+    async def test_get_by_id_ownership(self, db_session) -> None:
         """Test getting a notification with ownership check."""
-        async with async_session_factory() as session:
-            repo = NotificationRepository(session)
-            service = NotificationService(repo)
+        from app.core.errors import NotFoundError
 
-            # Create a test notification
-            notif = Notification(
-                id=uuid4(),
-                user_id=self.user_id,
-                category=NotificationCategory.daily_brief,
-                type=NotificationType.info,
-                title="Test notification",
-                notification_id="N-TEST",
-                is_read=False,
-                created_at=utc_now(),
-                received_at=utc_now(),
-            )
-            session.add(notif)
-            await session.flush()
+        service = NotificationService()
 
-            # Test get_by_id with correct owner
-            result = await service.get_by_id(notif.id, self.user_id)
-            assert result is not None
-            assert result.id == str(notif.id)
+        # Create a test notification
+        notif = Notification(
+            id=uuid4(),
+            user_id=self.user_id,
+            category=NotificationCategory.daily_brief,
+            type=NotificationType.info,
+            title="Test notification",
+            notification_id="N-TEST",
+            is_read=False,
+            created_at=utc_now(),
+            received_at=utc_now(),
+        )
+        db_session.add(notif)
+        await db_session.flush()
 
-            # Test get_by_id with wrong owner should raise
-            wrong_user_id = uuid4()
-            with pytest.raises(NotFoundError):
-                await service.get_by_id(notif.id, wrong_user_id)
+        # Test get_by_id with correct owner
+        result = await service.get_by_id(notif.id, self.user_id)
+        assert result is not None
+        assert result.id == str(notif.id)
 
-    async def test_mark_opened(self):
+        # Test get_by_id with wrong owner should raise
+        wrong_user_id = uuid4()
+        with pytest.raises(NotFoundError):
+            await service.get_by_id(notif.id, wrong_user_id)
+
+    async def test_mark_opened(self, db_session) -> None:
         """Test marking a notification as opened."""
-        async with async_session_factory() as session:
-            repo = NotificationRepository(session)
-            service = NotificationService(repo)
+        service = NotificationService()
 
-            notif = Notification(
-                id=uuid4(),
-                user_id=self.user_id,
-                category=NotificationCategory.reminder,
-                type=NotificationType.info,
-                title="Test open",
-                notification_id="N-OPEN",
-                is_read=False,
-                created_at=utc_now(),
-                received_at=utc_now(),
-            )
-            session.add(notif)
-            await session.flush()
+        notif = Notification(
+            id=uuid4(),
+            user_id=self.user_id,
+            category=NotificationCategory.reminder,
+            type=NotificationType.info,
+            title="Test open",
+            notification_id="N-OPEN",
+            is_read=False,
+            created_at=utc_now(),
+            received_at=utc_now(),
+        )
+        db_session.add(notif)
+        await db_session.flush()
 
-            result = await service.mark_opened(notif.id, self.user_id)
-            assert result is not None
-            assert result.is_read is True
-            assert result.opened_at is not None
+        result = await service.mark_opened(notif.id, self.user_id)
+        assert result is not None
+        assert result.is_read is True
+        assert result.opened_at is not None
 
-    async def test_acknowledge_idempotent(self):
+    async def test_acknowledge_idempotent(self, db_session) -> None:
         """Test that acknowledging a notification is idempotent."""
-        async with async_session_factory() as session:
-            repo = NotificationRepository(session)
-            service = NotificationService(repo)
+        service = NotificationService()
 
-            notif = Notification(
-                id=uuid4(),
-                user_id=self.user_id,
-                category=NotificationCategory.system,
-                type=NotificationType.info,
-                title="Test acknowledge",
-                notification_id="N-ACK",
-                is_read=False,
-                created_at=utc_now(),
-                received_at=utc_now(),
-            )
-            session.add(notif)
-            await session.flush()
+        notif = Notification(
+            id=uuid4(),
+            user_id=self.user_id,
+            category=NotificationCategory.system,
+            type=NotificationType.info,
+            title="Test acknowledge",
+            notification_id="N-ACK",
+            is_read=False,
+            created_at=utc_now(),
+            received_at=utc_now(),
+        )
+        db_session.add(notif)
+        await db_session.flush()
 
-            # First acknowledge
-            result1 = await service.acknowledge(notif.id, self.user_id)
-            assert result1.acknowledged_at is not None
+        # First acknowledge
+        result1 = await service.acknowledge(notif.id, self.user_id)
+        assert result1.acknowledged_at is not None
 
-            # Second acknowledge (idempotent - should not fail)
-            result2 = await service.acknowledge(notif.id, self.user_id)
-            assert result2.acknowledged_at is not None  # Still set
-            assert result1.id == result2.id
+        # Second acknowledge (idempotent - should not fail)
+        result2 = await service.acknowledge(notif.id, self.user_id)
+        assert result2.acknowledged_at is not None  # Still set
+        assert result1.id == result2.id

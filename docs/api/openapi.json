@@ -740,6 +740,92 @@
         "title": "MeasurementResponse",
         "type": "object"
       },
+      "MetricFreshness": {
+        "properties": {
+          "freshness": {
+            "title": "Freshness",
+            "type": "string"
+          },
+          "last_observed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Observed At"
+          },
+          "last_received_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Received At"
+          },
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality"
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
+          },
+          "source_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Type"
+          },
+          "threshold_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold Seconds"
+          }
+        },
+        "required": [
+          "metric",
+          "freshness"
+        ],
+        "title": "MetricFreshness",
+        "type": "object"
+      },
       "NotificationListItem": {
         "description": "Summary item for notification list endpoints.",
         "properties": {
@@ -1058,6 +1144,30 @@
           }
         },
         "title": "Page[MeasurementResponse]",
+        "type": "object"
+      },
+      "Page_TimelineEvent_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineEvent"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "title": "Page[TimelineEvent]",
         "type": "object"
       },
       "ProfileUpdate": {
@@ -1441,6 +1551,117 @@
           "active_count"
         ],
         "title": "SessionsListResponse",
+        "type": "object"
+      },
+      "TimelineEvent": {
+        "properties": {
+          "deleted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "entry_method": {
+            "title": "Entry Method",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "metric_type": {
+            "title": "Metric Type",
+            "type": "string"
+          },
+          "observed_at": {
+            "format": "date-time",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "provenance": {
+            "additionalProperties": true,
+            "title": "Provenance",
+            "type": "object"
+          },
+          "quality": {
+            "title": "Quality",
+            "type": "string"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
+          },
+          "source_type": {
+            "title": "Source Type",
+            "type": "string"
+          },
+          "tz_offset_minutes": {
+            "title": "Tz Offset Minutes",
+            "type": "integer"
+          },
+          "unit": {
+            "title": "Unit",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          },
+          "value_secondary": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value Secondary"
+          }
+        },
+        "required": [
+          "id",
+          "metric_type",
+          "observed_at",
+          "received_at",
+          "tz_offset_minutes",
+          "value",
+          "unit",
+          "source_type",
+          "entry_method",
+          "quality",
+          "provenance"
+        ],
+        "title": "TimelineEvent",
         "type": "object"
       },
       "TokenRefresh": {
@@ -1919,6 +2140,158 @@
         "tags": [
           "v1",
           "consents"
+        ]
+      }
+    },
+    "/api/v1/health/freshness": {
+      "get": {
+        "description": "Freshness for every configured metric.\n\nMetrics without configured thresholds report ``unconfigured``; metrics\nwithout data report ``missing``. Thresholds are never guessed.",
+        "operationId": "health_freshness_api_v1_health_freshness_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MetricFreshness"
+                  },
+                  "title": "Response Health Freshness Api V1 Health Freshness Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "consent.required"
+          }
+        },
+        "summary": "Per-metric data freshness",
+        "tags": [
+          "v1",
+          "health"
+        ]
+      }
+    },
+    "/api/v1/health/live": {
+      "get": {
+        "description": "Liveness probe: returns ``ok`` when the process is running.",
+        "operationId": "health_live",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Live",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Liveness probe",
+        "tags": [
+          "v1",
+          "health"
+        ]
+      }
+    },
+    "/api/v1/health/ready": {
+      "get": {
+        "description": "Readiness probe: checks DB (SELECT 1) and Redis (PING) with 2s timeouts.\n\nReturns ``200 {\"status\":\"ready\"}`` when both dependencies respond,\notherwise ``503`` listing only the dependency names that failed\n(no connection strings).",
+        "operationId": "health_ready_api_v1_health_ready_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response 200 Health Ready Api V1 Health Ready Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Service is ready"
+          },
+          "503": {
+            "description": "One or more dependencies are unavailable"
+          }
+        },
+        "summary": "Readiness probe",
+        "tags": [
+          "v1",
+          "health"
+        ]
+      }
+    },
+    "/api/v1/health/timeline": {
+      "get": {
+        "description": "Merged chronological measurement events for the current user.",
+        "operationId": "health_timeline_api_v1_health_timeline_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_TimelineEvent_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "consent.required"
+          },
+          "422": {
+            "description": "Validation failed"
+          }
+        },
+        "summary": "Merged chronological health events",
+        "tags": [
+          "v1",
+          "health"
         ]
       }
     },

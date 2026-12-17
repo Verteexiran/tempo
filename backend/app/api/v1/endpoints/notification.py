@@ -12,7 +12,7 @@ from app.models.user import User
 from app.schemas.notification import NotificationListItem, NotificationResponse
 from app.services.notification import NotificationService
 
-router = APIRouter(tags=["notifications"])
+router = APIRouter(prefix="/notifications", tags=["notifications"])
 
 
 @router.get(

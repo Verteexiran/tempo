@@ -13,31 +13,30 @@ from app.services.quick_log import QuickLogService
 class TestQuickLogRepository:
     """Tests for QuickLogRepository."""
 
-    async def test_list_by_user_with_type(self):
+    async def test_list_by_user_with_type(self, db_session) -> None:
         """Test listing quick logs with type filter."""
         from app.db.session import async_session_factory
 
-        async with async_session_factory() as session:
-            repo = QuickLogRepository(session)
-            assert hasattr(repo, "list_by_user")
-            assert hasattr(repo, "create")
+        repo = QuickLogRepository(db_session)
+        assert hasattr(repo, "list_by_user")
+        assert hasattr(repo, "create")
 
 
 class TestQuickLogService:
     """Tests for QuickLogService."""
 
     @pytest.fixture(autouse=True)
-    def setup_user(self):
+    def setup_user(self, db_session) -> None:
         """Set up a test user for each test."""
         self.user_id = uuid4()
 
-    async def test_create_idempotent(self):
+    async def test_create_idempotent(self, db_session) -> None:
         """Test that creating a quick log with same dedupe_key is idempotent."""
         from app.db.session import async_session_factory
 
         async with async_session_factory() as session:
             repo = QuickLogRepository(session)
-            service = QuickLogService(repo)
+            service = QuickLogService()
 
             quick = QuickLogEntry(
                 id=uuid4(),
@@ -79,13 +78,13 @@ class TestQuickLogService:
             )
             assert result2 is result1  # Same object (idempotent)
 
-    async def test_list_for_user(self):
+    async def test_list_for_user(self, db_session) -> None:
         """Test listing quick logs for a user."""
         from app.db.session import async_session_factory
 
         async with async_session_factory() as session:
             repo = QuickLogRepository(session)
-            service = QuickLogService(repo)
+            service = QuickLogService()
 
             result = await service.list_for_user(
                 self.user_id,

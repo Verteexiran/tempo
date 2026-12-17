@@ -12,7 +12,7 @@ from app.models.user import User
 from app.schemas.quick_log import QuickLogCreate, QuickLogResponse
 from app.services.quick_log import QuickLogService
 
-router = APIRouter(tags=["quick_logs"])
+router = APIRouter(prefix="/quick-logs", tags=["quick_logs"])
 
 
 @router.post(
