@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
+from sqlalchemy.ext.asyncio import AsyncSession
 from structlog import get_logger
 
 from app.core.clock import utc_now
@@ -14,8 +17,16 @@ logger = get_logger(__name__)
 
 
 class NotificationService:
-    def __init__(self, repo: NotificationRepository | None = None) -> None:
-        self._repo = repo
+    def __init__(self, session: AsyncSession | None = None) -> None:
+        self._session = session
+
+    @asynccontextmanager
+    async def _session_ctx(self) -> AsyncIterator[AsyncSession]:
+        if self._session is not None:
+            yield self._session
+        else:
+            async with async_session_factory() as session:
+                yield session
 
     async def list_for_user(
         self,
@@ -25,7 +36,7 @@ class NotificationService:
         cursor: uuid.UUID | None = None,
         limit: int = 50,
     ) -> dict[str, object]:
-        async with async_session_factory() as session:
+        async with self._session_ctx() as session:
             repo = NotificationRepository(session)
             notifications, has_more = await repo.list_by_user(
                 user_id,
@@ -57,7 +68,7 @@ class NotificationService:
     async def get_by_id(
         self, notification_id: uuid.UUID, user_id: uuid.UUID
     ) -> NotificationResponse:
-        async with async_session_factory() as session:
+        async with self._session_ctx() as session:
             repo = NotificationRepository(session)
             notification = await repo.get_by_id(notification_id)
             if notification is None or notification.user_id != user_id:
@@ -91,7 +102,7 @@ class NotificationService:
     async def mark_opened(
         self, notification_id: uuid.UUID, user_id: uuid.UUID
     ) -> NotificationResponse:
-        async with async_session_factory() as session:
+        async with self._session_ctx() as session:
             repo = NotificationRepository(session)
             notification = await repo.mark_opened(notification_id)
             if notification is None or notification.user_id != user_id:
@@ -123,7 +134,7 @@ class NotificationService:
     async def acknowledge(
         self, notification_id: uuid.UUID, user_id: uuid.UUID
     ) -> NotificationResponse:
-        async with async_session_factory() as session:
+        async with self._session_ctx() as session:
             repo = NotificationRepository(session)
             notification = await repo.acknowledge(notification_id)
             if notification is None or notification.user_id != user_id:

@@ -1,22 +1,15 @@
 """Unit tests for Notification Service."""
 
-from datetime import datetime, UTC
-
 from uuid import uuid4
 
 import pytest
 
-from fastapi import FastAPI
 from app.core.clock import utc_now
-
-from app.api.deps import require_active_user
-from app.db.session import async_session_factory, get_db
-from app.main import create_app
+from app.core.errors import NotFoundError
 from app.models.notification import Notification, NotificationCategory, NotificationType
+from app.models.user import OnboardingState, User, UserStatus
 from app.repositories.notification import NotificationRepository
 from app.services.notification import NotificationService
-from app.schemas.notification import NotificationListItem, NotificationResponse
-from app.models.user import OnboardingState
 
 
 class TestNotificationRepository:
@@ -38,8 +31,6 @@ class TestNotificationService:
     @pytest.fixture(autouse=True)
     async def setup_user(self, db_session) -> None:
         """Set up a test user for each test."""
-        from app.models.user import User, UserStatus
-
         self.user_id = uuid4()
         self.user = User(
             id=self.user_id,
@@ -53,7 +44,7 @@ class TestNotificationService:
 
     async def test_list_for_user(self, db_session) -> None:
         """Test listing notifications for a user."""
-        service = NotificationService()
+        service = NotificationService(session=db_session)
         result = await service.list_for_user(
             self.user_id,
             category=None,
@@ -67,11 +58,8 @@ class TestNotificationService:
 
     async def test_get_by_id_ownership(self, db_session) -> None:
         """Test getting a notification with ownership check."""
-        from app.core.errors import NotFoundError
+        service = NotificationService(session=db_session)
 
-        service = NotificationService()
-
-        # Create a test notification
         notif = Notification(
             id=uuid4(),
             user_id=self.user_id,
@@ -86,19 +74,17 @@ class TestNotificationService:
         db_session.add(notif)
         await db_session.flush()
 
-        # Test get_by_id with correct owner
         result = await service.get_by_id(notif.id, self.user_id)
         assert result is not None
         assert result.id == str(notif.id)
 
-        # Test get_by_id with wrong owner should raise
         wrong_user_id = uuid4()
         with pytest.raises(NotFoundError):
             await service.get_by_id(notif.id, wrong_user_id)
 
     async def test_mark_opened(self, db_session) -> None:
         """Test marking a notification as opened."""
-        service = NotificationService()
+        service = NotificationService(session=db_session)
 
         notif = Notification(
             id=uuid4(),
@@ -121,7 +107,7 @@ class TestNotificationService:
 
     async def test_acknowledge_idempotent(self, db_session) -> None:
         """Test that acknowledging a notification is idempotent."""
-        service = NotificationService()
+        service = NotificationService(session=db_session)
 
         notif = Notification(
             id=uuid4(),
@@ -137,11 +123,9 @@ class TestNotificationService:
         db_session.add(notif)
         await db_session.flush()
 
-        # First acknowledge
         result1 = await service.acknowledge(notif.id, self.user_id)
         assert result1.acknowledged_at is not None
 
-        # Second acknowledge (idempotent - should not fail)
         result2 = await service.acknowledge(notif.id, self.user_id)
-        assert result2.acknowledged_at is not None  # Still set
+        assert result2.acknowledged_at is not None
         assert result1.id == result2.id
